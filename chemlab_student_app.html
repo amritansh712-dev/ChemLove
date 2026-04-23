@@ -1,0 +1,1082 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--muted-bg:#f1f5f9;
+  --primary:#3b82f6;--primary-light:#eff6ff;--primary-dark:#1d4ed8;
+  --green:#16a34a;--green-light:#f0fdf4;
+  --red:#dc2626;--red-light:#fef2f2;
+  --orange:#ea580c;--purple:#7c3aed;--pink:#db2777;--teal:#0d9488;--yellow:#ca8a04;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.05);
+  --shadow-lg:0 10px 25px rgba(0,0,0,0.08),0 4px 6px rgba(0,0,0,0.04);
+  --radius:12px;
+}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+h1,h2,h3{line-height:1.2}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* Layout */
+.app{min-height:100vh;display:flex;flex-direction:column}
+.page{display:none;flex:1;flex-direction:column}
+.page.active{display:flex}
+header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{background:linear-gradient(135deg,var(--primary),#6366f1);border-radius:10px;padding:8px;display:flex}
+.logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--primary),#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav{display:flex;gap:4px}
+nav a{padding:6px 14px;border-radius:8px;font-size:0.875rem;font-weight:500;color:var(--muted);transition:all 0.15s;cursor:pointer}
+nav a:hover,nav a.active{background:var(--primary-light);color:var(--primary)}
+.main{max-width:1200px;margin:0 auto;padding:40px 24px;flex:1;width:100%}
+footer{background:var(--muted-bg);border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--muted);font-size:0.875rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;font-size:0.9rem;font-weight:600;transition:all 0.15s;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff;border:none}.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-ghost{background:transparent;color:var(--muted);border:none}.btn-ghost:hover{background:var(--muted-bg);color:var(--text)}
+.btn-sm{padding:6px 14px;font-size:0.8rem;border-radius:8px}
+.btn-lg{padding:14px 28px;font-size:1rem;border-radius:12px}
+.btn-danger:hover{background:#fee2e2;color:var(--red);border-color:#fca5a5}
+
+/* Cards */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:700;letter-spacing:0.03em;text-transform:uppercase}
+.badge-condensation{background:#f3e8ff;color:#7c3aed}
+.badge-substitution{background:#dcfce7;color:#15803d}
+.badge-rearrangement{background:#fff7ed;color:#c2410c}
+.badge-oxidation{background:#fef2f2;color:#dc2626}
+.badge-reduction{background:#eff6ff;color:#1d4ed8}
+.badge-addition{background:#fdf4ff;color:#a21caf}
+.badge-elimination{background:#fff1f2;color:#be123c}
+.badge-esterification{background:#fdf2f8;color:#c026d3}
+.badge-coupling{background:#eef2ff;color:#4338ca}
+.badge-diazotization{background:#fefce8;color:#a16207}
+.badge-decarboxylation{background:#f0fdf4;color:#166534}
+.badge-isomerization{background:#ecfeff;color:#0e7490}
+.badge-other{background:#f8fafc;color:#475569}
+.badge-class{background:var(--muted-bg);color:var(--muted)}
+
+/* HOME PAGE */
+.hero{text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,#eff6ff 0%,transparent 70%);z-index:0}
+.hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--primary-light);border:1.5px solid #bfdbfe;border-radius:99px;font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:24px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin-bottom:20px;letter-spacing:-0.03em}
+.hero-gradient{background:linear-gradient(135deg,var(--primary) 0%,#6366f1 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;color:var(--muted);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--primary)}
+.stat-label{font-size:0.8rem;color:var(--muted);font-weight:500}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:64px}
+.feature-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:24px;display:flex;gap:16px;transition:all 0.2s}
+.feature-card:hover{border-color:#bfdbfe;box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.feature-icon{flex-shrink:0;width:48px;height:48px;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.feature-icon svg{width:22px;height:22px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feature h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+.feature p{font-size:0.875rem;color:var(--muted);line-height:1.6}
+
+/* REACTIONS PAGE */
+.page-header{margin-bottom:32px;text-align:center}
+.page-header h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:8px}
+.page-header p{color:var(--muted);font-size:1rem}
+.filters{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
+.filters input,.filters select{padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.875rem;background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s}
+.filters input:focus,.filters select:focus{border-color:var(--primary)}
+.filters input{flex:1;min-width:200px}
+.reactions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.reaction-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:20px;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;gap:12px}
+.reaction-card:hover{border-color:var(--primary);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.reaction-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.reaction-card-top h3{font-size:0.95rem;font-weight:700;line-height:1.3}
+.reaction-eq{background:var(--muted-bg);border-radius:10px;padding:12px;font-family:"JetBrains Mono",monospace;font-size:0.78rem;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eq-reactants{color:var(--text);font-weight:600}
+.eq-products{color:var(--primary);font-weight:600}
+.eq-arrow{color:var(--primary);flex-shrink:0}
+.reaction-card-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border)}
+.no-results{text-align:center;padding:60px 24px;color:var(--muted)}
+.no-results h3{font-size:1.2rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+
+/* REACTION DETAIL */
+.back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:0.875rem;font-weight:500;margin-bottom:28px;padding:6px 0;cursor:pointer;transition:color 0.15s}
+.back-btn:hover{color:var(--primary)}
+.back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.detail-header{margin-bottom:28px}
+.detail-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.detail-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-0.02em}
+.eq-box{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:28px;margin-bottom:24px;overflow-x:auto}
+.eq-visual{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:1.3rem;font-weight:700;white-space:nowrap}
+.eq-visual .reactants-side{color:var(--text)}
+.eq-visual .products-side{color:var(--primary)}
+.eq-visual .arrow-section{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--primary)}
+.eq-visual .conditions-label{font-size:0.7rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:0.05em;font-family:"DM Sans",sans-serif;max-width:160px;text-align:center;white-space:normal}
+.eq-visual .arrow-line{width:80px;height:2px;background:var(--primary);position:relative}
+.eq-visual .arrow-line::after{content:"";position:absolute;right:-6px;top:-4px;width:10px;height:10px;border-top:2px solid var(--primary);border-right:2px solid var(--primary);transform:rotate(45deg)}
+.detail-section{margin-bottom:24px}
+.detail-section h2{font-size:1.1rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.detail-section h2 svg{width:18px;height:18px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mechanism-steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step-num{flex-shrink:0;width:28px;height:28px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;margin-top:2px}
+.step-content{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:14px;flex:1;font-size:0.9rem;color:var(--text);line-height:1.6}
+.applications-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #bbf7d0;border-radius:14px;padding:20px}
+.applications-box p{font-size:0.9rem;color:#166534;line-height:1.7}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.related-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s}
+.related-card:hover{border-color:var(--primary);transform:translateY(-1px)}
+.related-card .type{font-size:0.75rem;color:var(--muted);font-weight:500;margin-bottom:4px}
+.related-card .name{font-size:0.9rem;font-weight:700}
+
+/* INTERACTIVE LAB */
+.lab-layout{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.lab-layout{grid-template-columns:1fr}}
+.shelf{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:20px;position:sticky;top:80px}
+.shelf h2{font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.shelf h2 svg{width:18px;height:18px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.elements-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:65vh;overflow-y:auto;padding-right:4px}
+.element-card{padding:12px;border-radius:10px;border:1.5px solid;cursor:grab;user-select:none;text-align:center;transition:all 0.15s}
+.element-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.element-card:active{cursor:grabbing}
+.element-card.metal{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.element-card.nonmetal{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.element-card.compound{background:#f3e8ff;border-color:#ddd6fe;color:#6d28d9}
+.element-card.acid{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.element-card.base{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.element-symbol{font-size:1.3rem;font-weight:800;font-family:"JetBrains Mono",monospace;display:block;line-height:1.2}
+.element-name{font-size:0.65rem;font-weight:600;opacity:0.85;margin-top:2px;display:block}
+.element-card.dragging{opacity:0.4;transform:scale(0.95)}
+
+/* Drop Zone */
+.drop-zone{border-radius:20px;border:2.5px dashed var(--border);min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;transition:all 0.25s;position:relative;background:var(--bg)}
+.drop-zone.idle{border-color:var(--border)}
+.drop-zone.active,.drop-zone.partial{border-color:var(--primary);background:var(--primary-light);border-style:solid}
+.drop-zone.invalid{border-color:var(--red);background:var(--red-light);border-style:solid}
+.drop-zone.success{border-color:var(--green);background:var(--green-light);border-style:solid}
+.drop-zone-empty{text-align:center;opacity:0.5;pointer-events:none}
+.drop-zone-empty svg{width:56px;height:56px;fill:none;stroke:var(--muted);stroke-width:1.5;margin-bottom:16px}
+.drop-zone-empty h3{font-size:1rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.drop-zone-empty p{font-size:0.85rem;color:var(--muted);max-width:280px}
+.drop-zone-actions{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.dropped-elements{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:20px;width:100%}
+.dropped-el{position:relative;background:var(--card);border:2px solid var(--primary);border-radius:12px;padding:12px 20px;font-size:1.3rem;font-weight:800;font-family:"JetBrains Mono",monospace;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.dropped-el .remove-btn{position:absolute;top:-8px;right:-8px;width:20px;height:20px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.15s;cursor:pointer;border:none;font-size:10px;font-family:inherit}
+.dropped-el:hover .remove-btn{opacity:1}
+.plus-sep{font-size:1.2rem;color:var(--muted);font-weight:600;align-self:center}
+.feedback-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;font-size:0.875rem;font-weight:600;border:1.5px solid}
+.feedback-pill.info{background:var(--card);border-color:var(--border);color:var(--text)}
+.feedback-pill.error{background:var(--red-light);border-color:#fca5a5;color:var(--red)}
+.feedback-pill.partial{background:var(--primary-light);border-color:#bfdbfe;color:var(--primary-dark)}
+.feedback-pill.success-pill{background:var(--green-light);border-color:#bbf7d0;color:var(--green)}
+.feedback-pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Reaction Result */
+.reaction-result{width:100%}
+.result-header{text-align:center;margin-bottom:20px}
+.result-title{font-size:1.4rem;font-weight:800;margin:8px 0 4px}
+.result-conditions{font-size:0.85rem;color:var(--muted)}
+.reaction-animation{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px}
+.animation-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;min-height:60px}
+.chem-chip{padding:10px 18px;border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:1.1rem;font-weight:700;border:1.5px solid}
+.chem-chip.reactant{background:var(--muted-bg);border-color:var(--border);color:var(--text)}
+.chem-chip.product{background:var(--green-light);border-color:#bbf7d0;color:var(--green);animation:popIn 0.4s ease both}
+.chem-chip.hidden{display:none}
+@keyframes popIn{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+.anim-arrow{color:var(--primary);display:flex;align-items:center}
+.anim-arrow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flask-spinner{animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.anim-plus{font-size:1.1rem;color:var(--muted);font-weight:600}
+.equation-card{background:var(--primary-light);border:1.5px solid #bfdbfe;border-radius:14px;padding:20px}
+.equation-label{font-size:0.7rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px}
+.equation-text{font-family:"JetBrains Mono",monospace;font-size:1.1rem;font-weight:700;color:var(--text);word-break:break-all}
+.explanation-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:20px;margin-top:12px}
+.explanation-label{font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px}
+.explanation-text{font-size:0.9rem;color:var(--text);line-height:1.7}
+
+/* Elements count badge */
+.el-count{font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:16px;text-align:center}
+
+/* Loading */
+.loading{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:60px;color:var(--muted)}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 0.7s linear infinite}
+
+/* CTA section */
+.cta-section{background:linear-gradient(135deg,var(--primary-light),#e0e7ff);border:1.5px solid #bfdbfe;border-radius:20px;padding:48px;text-align:center;margin-top:48px}
+.cta-section h2{font-size:1.8rem;font-weight:800;margin-bottom:10px}
+.cta-section p{color:var(--muted);margin-bottom:24px}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.35s ease both}
+
+.hint-text{font-size:0.82rem;color:var(--muted);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="navigate('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/><circle cx="12" cy="16" r="1.5" fill="#fff" stroke="none"/></svg>
+      </div>
+      <span class="logo-text">ChemLab</span>
+    </div>
+    <nav>
+      <a id="nav-home" class="active" onclick="navigate('home')">Home</a>
+      <a id="nav-reactions" onclick="navigate('reactions')">Reactions</a>
+      <a id="nav-lab" onclick="navigate('lab')">Virtual Lab</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="main">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          For Class 9–12 Students
+        </div>
+        <h1>Remove Fear from<br><span class="hero-gradient">Chemistry</span></h1>
+        <p>Learn reactions through hands-on experiments, visual explanations, and step-by-step mechanisms.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary btn-lg" onclick="navigate('reactions')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Explore Reactions
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="navigate('lab')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/></svg>
+            Try Virtual Lab
+          </button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Reactions</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Grade Levels</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Interactive</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/></svg></div>
+        <div class="feature">
+          <h3>Comprehensive Reactions Database</h3>
+          <p>Access 20+ chemistry reactions covering the Class 9–12 NCERT curriculum with detailed explanations, conditions, and applications.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="feature">
+          <h3>Interactive Virtual Lab</h3>
+          <p>Drag and drop elements into the flask to perform chemical reactions in real time. See equations and products instantly.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="feature">
+          <h3>Step-by-Step Learning</h3>
+          <p>Every reaction includes a detailed mechanism breakdown, conditions explained, and real-world applications to cement your understanding.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta-section">
+      <h2>Ready to start learning?</h2>
+      <p>Join students making chemistry their favourite subject</p>
+      <button class="btn btn-primary btn-lg" onclick="navigate('lab')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/></svg>
+        Launch Interactive Lab
+      </button>
+    </div>
+  </div>
+  <footer>
+    <p>© 2026 ChemLab · Making chemistry fun for Class 9–12 students</p>
+  </footer>
+</div>
+
+<!-- REACTIONS PAGE -->
+<div id="page-reactions" class="page">
+  <div class="main">
+    <div class="page-header">
+      <h1>Reactions Database</h1>
+      <p>Filter and explore 20+ chemical reactions with mechanisms and explanations</p>
+    </div>
+    <div class="filters">
+      <input id="search-input" type="text" placeholder="🔍  Search by name, reactant, product..." oninput="filterReactions()"/>
+      <select id="class-filter" onchange="filterReactions()">
+        <option value="all">All Classes</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+        <option value="11">Class 11</option>
+        <option value="12">Class 12</option>
+      </select>
+      <select id="type-filter" onchange="filterReactions()">
+        <option value="all">All Types</option>
+        <option value="Substitution">Substitution</option>
+        <option value="Oxidation">Oxidation</option>
+        <option value="Reduction">Reduction</option>
+        <option value="Addition">Addition</option>
+        <option value="Elimination">Elimination</option>
+        <option value="Condensation">Condensation</option>
+        <option value="Coupling">Coupling</option>
+        <option value="Esterification">Esterification</option>
+        <option value="Diazotization">Diazotization</option>
+        <option value="Rearrangement">Rearrangement</option>
+        <option value="Decarboxylation">Decarboxylation</option>
+      </select>
+    </div>
+    <div id="reactions-grid" class="reactions-grid"></div>
+  </div>
+  <footer>
+    <p>© 2026 ChemLab · Making chemistry fun for Class 9–12 students</p>
+  </footer>
+</div>
+
+<!-- REACTION DETAIL PAGE -->
+<div id="page-detail" class="page">
+  <div class="main">
+    <div class="back-btn" onclick="navigate('reactions')">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Reactions
+    </div>
+    <div id="detail-content"></div>
+  </div>
+  <footer>
+    <p>© 2026 ChemLab · Making chemistry fun for Class 9–12 students</p>
+  </footer>
+</div>
+
+<!-- LAB PAGE -->
+<div id="page-lab" class="page">
+  <div class="main">
+    <div class="page-header">
+      <h1>Virtual Lab</h1>
+      <p>Drag elements into the flask to discover reactions</p>
+    </div>
+    <div class="lab-layout">
+      <!-- Element Shelf -->
+      <div class="shelf">
+        <h2>
+          <svg viewBox="0 0 24 24"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/></svg>
+          Chemical Shelf
+        </h2>
+        <div class="elements-grid" id="elements-grid"></div>
+      </div>
+      <!-- Experiment Zone -->
+      <div id="drop-zone" class="drop-zone idle" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+        <div class="drop-zone-actions" id="dz-actions" style="display:none">
+          <button class="btn btn-sm btn-outline btn-danger" onclick="resetLab()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.17"/></svg>
+            Clear Flask
+          </button>
+        </div>
+        <div id="dz-empty" class="drop-zone-empty">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/></svg>
+          <h3>Ready for Experiment</h3>
+          <p>Drag elements from the shelf into this flask to combine them</p>
+        </div>
+        <div id="dz-content" style="display:none;width:100%;flex-direction:column;align-items:center">
+          <div id="el-count" class="el-count"></div>
+          <div id="dropped-elements" class="dropped-elements"></div>
+          <div id="feedback-area"></div>
+          <div id="result-area"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>© 2026 ChemLab · Making chemistry fun for Class 9–12 students</p>
+  </footer>
+</div>
+
+</div><!-- end .app -->
+
+<script>
+// ============================================================
+// DATA: Full reactions database (replaces PocketBase)
+// ============================================================
+const REACTIONS = [
+  {
+    id:"r1", name:"Wurtz Reaction", class_level:11,
+    reactants:"CH₃Cl,Na",
+    products:"C₂H₆,NaCl",
+    equation:"2CH₃Cl + 2Na → C₂H₆ + 2NaCl",
+    conditions:"Dry ether",
+    explanation:"Two alkyl halide molecules react with sodium metal in dry ether. The sodium donates electrons to the carbon-halogen bond, forming a carbanion intermediate. Two carbanion species couple together, forming a new C–C bond and releasing sodium chloride. This is a classic coupling reaction to form alkanes.",
+    applications:"Used in synthesis of symmetric alkanes in the laboratory. Important in understanding C–C bond formation."
+  },
+  {
+    id:"r2", name:"Friedel-Crafts Alkylation", class_level:12,
+    reactants:"C₆H₆,CH₃Cl,AlCl₃",
+    products:"C₆H₅CH₃,HCl",
+    equation:"C₆H₆ + CH₃Cl → C₆H₅CH₃ + HCl (AlCl₃ catalyst)",
+    conditions:"Anhydrous AlCl₃",
+    explanation:"AlCl₃ acts as a Lewis acid and forms a carbocation (CH₃⁺) from CH₃Cl. The highly electrophilic carbocation attacks the electron-rich benzene ring. A sigma complex (arenium ion) forms, then loses H⁺ to restore aromaticity. The result is toluene.",
+    applications:"Industrial production of ethylbenzene for styrene manufacture. Synthesis of alkylbenzenes in perfumes and detergents."
+  },
+  {
+    id:"r3", name:"Sandmeyer Reaction", class_level:12,
+    reactants:"C₆H₅NH₂,HNO₂,HCl,CuCl",
+    products:"C₆H₅Cl,N₂",
+    equation:"C₆H₅N₂⁺Cl⁻ + CuCl → C₆H₅Cl + N₂ + CuCl₂",
+    conditions:"0–5°C, then CuCl",
+    explanation:"Aniline is first diazotised with NaNO₂/HCl at 0–5°C to form a diazonium salt. The unstable diazonium ion is then treated with cuprous chloride (CuCl) in a copper-catalysed substitution, replacing the –N₂⁺ group with –Cl while releasing nitrogen gas.",
+    applications:"Important method for introducing halogens onto aromatic rings. Used in dye synthesis and pharmaceutical manufacturing."
+  },
+  {
+    id:"r4", name:"Rosenmund Reduction", class_level:12,
+    reactants:"CH₃COCl,H₂",
+    products:"CH₃CHO,HCl",
+    equation:"CH₃COCl + H₂ → CH₃CHO + HCl (Pd/BaSO₄)",
+    conditions:"Pd/BaSO₄, H₂ gas, toluene",
+    explanation:"The acid chloride is hydrogenated over a poisoned palladium catalyst (Pd on BaSO₄). The catalyst is partially deactivated by BaSO₄ and quinoline to prevent over-reduction to the alcohol. One mole of H₂ selectively reduces the –COCl to –CHO, releasing HCl.",
+    applications:"Selective synthesis of aldehydes from acid chlorides. The poisoning prevents full reduction. Used in fine chemicals and fragrance industry."
+  },
+  {
+    id:"r5", name:"Clemmensen Reduction", class_level:12,
+    reactants:"CH₃COCH₃,Zn",
+    products:"CH₃CH₂CH₃,ZnO",
+    equation:"CH₃COCH₃ + 4[H] → CH₃CH₂CH₃ + H₂O (Zn-Hg, conc. HCl)",
+    conditions:"Zn amalgam, conc. HCl, reflux",
+    explanation:"The carbonyl group (C=O) of a ketone is reduced to a methylene group (–CH₂–) using zinc amalgam in concentrated HCl. The zinc surface generates nascent hydrogen which attacks the carbonyl. Water is eliminated and the C=O is replaced by C–H bonds, lowering oxidation state by two.",
+    applications:"Reduces ketones to alkanes without affecting C=C double bonds. Used in steroid synthesis and conversion of Friedel-Crafts ketones to alkylbenzenes."
+  },
+  {
+    id:"r6", name:"Etard Reaction", class_level:11,
+    reactants:"C₆H₅CH₃,K₂Cr₂O₇",
+    products:"C₆H₅CHO,Cr₂O₃",
+    equation:"C₆H₅CH₃ + [O] → C₆H₅CHO (CrO₂Cl₂, CS₂)",
+    conditions:"Chromyl chloride CrO₂Cl₂, CS₂",
+    explanation:"The methyl group of toluene is oxidised directly to an aldehyde using chromyl chloride in carbon disulfide. A chromium ester complex (Etard complex) forms first, then is hydrolysed to give benzaldehyde. This is selective — the ring is unaffected.",
+    applications:"Selective oxidation of methyl groups on aromatic rings to aldehydes. Useful in perfumery (benzaldehyde synthesis)."
+  },
+  {
+    id:"r7", name:"Reimer-Tiemann Reaction", class_level:12,
+    reactants:"C₆H₅OH,CHCl₃,NaOH",
+    products:"C₆H₄OHCHO,NaCl",
+    equation:"C₆H₅OH + CHCl₃ + NaOH → 2-HOC₆H₄CHO + NaCl + H₂O",
+    conditions:"NaOH (aq), CHCl₃, heat",
+    explanation:"NaOH deprotonates CHCl₃ to form a highly reactive dichlorocarbene (:CCl₂). The phenoxide ion (from phenol + NaOH) acts as a nucleophile and attacks the carbene at the ortho position. After hydrolysis of the intermediate, an aldehyde group (–CHO) is introduced onto the ring.",
+    applications:"Classic method to introduce formyl groups onto phenols. Salicylaldehyde (2-hydroxybenzaldehyde) is produced this way — used in perfumes."
+  },
+  {
+    id:"r8", name:"Kolbe's Reaction", class_level:12,
+    reactants:"C₆H₅OH,CO₂,NaOH",
+    products:"C₆H₄OHCOOH",
+    equation:"C₆H₅ONa + CO₂ → C₆H₄(OH)COONa → C₆H₄(OH)COOH",
+    conditions:"CO₂ under pressure, 125°C, then H⁺",
+    explanation:"Sodium phenoxide is heated with CO₂ under pressure. CO₂, being electrophilic, attacks the ortho position of the phenoxide ring. After acidification, salicylic acid (2-hydroxybenzoic acid) is obtained. This is a classic electrophilic substitution on a phenoxide anion.",
+    applications:"Industrial synthesis of salicylic acid, the precursor to aspirin (acetylsalicylic acid)."
+  },
+  {
+    id:"r9", name:"Fries Rearrangement", class_level:12,
+    reactants:"C₆H₅OH,CH₃COCl,AlCl₃",
+    products:"HOC₆H₄COCH₃",
+    equation:"Phenyl acetate → o-/p-Hydroxyacetophenone (AlCl₃, heat)",
+    conditions:"AlCl₃, heat",
+    explanation:"Phenyl esters rearrange in the presence of AlCl₃ to hydroxyaryl ketones. The ester is converted to an acylium–AlCl₃ complex, which then undergoes intramolecular electrophilic attack on the phenyl ring at ortho or para positions. The product is a hydroxy ketone.",
+    applications:"Synthesis of hydroxyaryl ketones used in flavours, pharmaceuticals, and sunscreen molecules."
+  },
+  {
+    id:"r10", name:"Aldol Condensation", class_level:12,
+    reactants:"CH₃CHO,NaOH",
+    products:"CH₃CH(OH)CH₂CHO",
+    equation:"2CH₃CHO → CH₃CH(OH)CH₂CHO (NaOH, H₂O)",
+    conditions:"Dilute NaOH, room temperature",
+    explanation:"NaOH abstracts an alpha-H from acetaldehyde to form an enolate. The enolate acts as a nucleophile and attacks the carbonyl carbon of a second acetaldehyde molecule. This gives a beta-hydroxy aldehyde (aldol product). On heating, water is eliminated to form an alpha,beta-unsaturated aldehyde (condensation product).",
+    applications:"Key reaction in biological metabolism (glycolysis/gluconeogenesis). Used in synthesis of perfumes, flavours, and pharmaceuticals."
+  },
+  {
+    id:"r11", name:"Diazotization of Aniline", class_level:12,
+    reactants:"C₆H₅NH₂,HNO₂,HCl",
+    products:"C₆H₅N₂Cl",
+    equation:"C₆H₅NH₂ + NaNO₂ + HCl → C₆H₅N₂⁺Cl⁻ + NaCl + H₂O",
+    conditions:"0–5°C, NaNO₂/HCl",
+    explanation:"Aniline is dissolved in excess HCl. Sodium nitrite is added below 5°C, generating nitrous acid (HNO₂) in situ. Nitrous acid nitrosonates the amine: the lone pair of nitrogen attacks NO⁺, forming an N-nitroso intermediate, which rearranges and loses water to give the diazonium ion (–N≡N⁺).",
+    applications:"The diazonium salt is an intermediate in azo dye synthesis, Sandmeyer reaction, and pharmaceutical manufacturing."
+  },
+  {
+    id:"r12", name:"Iodoform Test (Oxidation)", class_level:12,
+    reactants:"CH₃COCH₃,I₂,NaOH",
+    products:"CHI₃,CH₃COONa",
+    equation:"CH₃COCH₃ + 3I₂ + 4NaOH → CHI₃ + CH₃COONa + 3NaI + 3H₂O",
+    conditions:"NaOH (aq), I₂",
+    explanation:"NaOH generates hypoiodite (IO⁻), which iodinates the methyl group next to the carbonyl three times (triiodomethyl group forms). The resulting –CI₃ group is a good leaving group, and NaOH cleaves the bond to give iodoform (CHI₃) — a yellow precipitate — and sodium acetate.",
+    applications:"Qualitative test for methyl ketones and secondary alcohols with CH₃–CHOH– group. Iodoform smells antiseptic; historically used as antiseptic."
+  },
+  {
+    id:"r13", name:"Finkelstein Reaction", class_level:12,
+    reactants:"CH₃Cl,NaI",
+    products:"CH₃I,NaCl",
+    equation:"CH₃Cl + NaI → CH₃I + NaCl (acetone)",
+    conditions:"Dry acetone, heat",
+    explanation:"This is an SN2 nucleophilic substitution. NaI is soluble in acetone while NaCl is not. Iodide ion displaces chloride from the methyl chloride by backside attack. NaCl precipitates driving the equilibrium forward (Le Chatelier's principle).",
+    applications:"Preparation of alkyl iodides from alkyl chlorides/bromides. Iodides are more reactive in many organic reactions."
+  },
+  {
+    id:"r14", name:"Swarts Reaction", class_level:12,
+    reactants:"CH₃Cl,AgF",
+    products:"CH₃F,AgCl",
+    equation:"CH₃Cl + AgF → CH₃F + AgCl",
+    conditions:"AgF or SbF₃, heat",
+    explanation:"Silver fluoride or antimony trifluoride replaces chlorine with fluorine via nucleophilic substitution. The driving force is the insolubility and stability of AgCl (or SbCl₃) formed. Fluoride is small and very electronegative, forming a strong C–F bond.",
+    applications:"Used in preparation of organofluorine compounds, refrigerants (Freons), and pharmaceuticals. C–F bond imparts metabolic stability to drugs."
+  },
+  {
+    id:"r15", name:"Perkin Condensation", class_level:12,
+    reactants:"C₆H₅CHO,CH₃COCl",
+    products:"C₆H₅CH=CHCOOH",
+    equation:"C₆H₅CHO + (CH₃CO)₂O → C₆H₅CH=CHCOOH + CH₃COOH",
+    conditions:"Sodium acetate, acetic anhydride, heat",
+    explanation:"Sodium acetate generates an enolate (nucleophile) from acetic anhydride. This enolate attacks the benzaldehyde carbonyl. After an aldol-type addition, water is eliminated (from the OH and adjacent alpha-H). The product is cinnamic acid — an alpha,beta-unsaturated carboxylic acid.",
+    applications:"Synthesis of cinnamic acid and its derivatives. Cinnamic acid is used in perfumes, flavours, and as a starting material for pharmaceuticals."
+  },
+  {
+    id:"r16", name:"Benzoin Condensation", class_level:12,
+    reactants:"C₆H₅CHO,CHCl₃",
+    products:"C₆H₅CHOHCOC₆H₅",
+    equation:"2C₆H₅CHO → C₆H₅CH(OH)COC₆H₅ (KCN catalyst)",
+    conditions:"KCN (aq-ethanolic), heat",
+    explanation:"Cyanide ion acts as nucleophilic catalyst. CN⁻ attacks one benzaldehyde molecule to form a cyanohydrin anion (the umpolung intermediate). This nucleophile attacks the carbonyl of a second benzaldehyde, and CN⁻ is then expelled to give benzoin.",
+    applications:"Synthesis of benzoin for use in pharmaceuticals, fragrance, and as a photoinitiator in polymer chemistry."
+  },
+  {
+    id:"r17", name:"Cannizzaro Reaction", class_level:12,
+    reactants:"HCHO,NaOH",
+    products:"CH₃OH,HCOONa",
+    equation:"2HCHO + NaOH → CH₃OH + HCOONa",
+    conditions:"Conc. NaOH, no alpha-H",
+    explanation:"In concentrated NaOH, two molecules of formaldehyde undergo simultaneous oxidation and reduction (disproportionation). One molecule is oxidised to formate (reducing agent), and the other is reduced to methanol (oxidising agent). Requires an aldehyde with no alpha-H so aldol condensation cannot compete.",
+    applications:"Industrial production of methanol and formic acid. Key in understanding redox reactions of carbonyl compounds."
+  },
+  {
+    id:"r18", name:"Hofmann Bromamide Reaction", class_level:12,
+    reactants:"CH₃COCl,NaOH,Br₂",
+    products:"CH₃NH₂,CO₂",
+    equation:"RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O",
+    conditions:"Br₂, NaOH (aq), heat",
+    explanation:"Bromine in NaOH converts the amide to an N-bromoamide. Base removes the remaining N–H to form an anion. A 1,2-shift (rearrangement) of the R group from C to N occurs (with loss of bromide), forming an isocyanate intermediate. Water then hydrolyses the isocyanate to give an amine with one fewer carbon.",
+    applications:"Preparation of primary amines from amides, with carbon chain shortening by one. Used in synthesis of amino acids and pharmaceuticals."
+  },
+  {
+    id:"r19", name:"Mendius Reduction", class_level:12,
+    reactants:"C₆H₅CN,Na",
+    products:"C₆H₅CH₂NH₂",
+    equation:"RCN + 2[H₂] → RCH₂NH₂ (Na + C₂H₅OH or H₂/Ni)",
+    conditions:"Na/C₂H₅OH or H₂/Ni",
+    explanation:"The nitrile (–C≡N) is reduced in two steps: first to an imine (–CH=NH), then to a primary amine (–CH₂–NH₂). Sodium in ethanol generates nascent hydrogen (Na + C₂H₅OH → NaOC₂H₅ + H). The amine has one more carbon than the corresponding acid from which CN was derived.",
+    applications:"Preparation of primary amines from nitriles. Useful in synthesis of amino acids and pharmaceutical intermediates."
+  },
+  {
+    id:"r20", name:"Gattermann-Koch Reaction", class_level:12,
+    reactants:"C₆H₆,CO",
+    products:"C₆H₅CHO",
+    equation:"C₆H₆ + CO + HCl → C₆H₅CHO + HCl (AlCl₃/CuCl)",
+    conditions:"CO + HCl, AlCl₃ + CuCl, high pressure",
+    explanation:"Carbon monoxide and HCl in the presence of AlCl₃ and CuCl form formyl cation (HCO⁺), which is a powerful electrophile. This electrophile undergoes Friedel-Crafts type attack on the benzene ring, introducing a –CHO group. The result is benzaldehyde.",
+    applications:"Direct formylation of arenes to give aromatic aldehydes. Industrial route to benzaldehyde for flavouring and chemical synthesis."
+  },
+  {
+    id:"r21", name:"Combustion of Methane", class_level:9,
+    reactants:"CH₄,O₂",
+    products:"CO₂,H₂O",
+    equation:"CH₄ + 2O₂ → CO₂ + 2H₂O",
+    conditions:"Ignition, excess O₂",
+    explanation:"Methane undergoes complete combustion in the presence of excess oxygen. The C–H bonds are broken and new C=O and O–H bonds form, releasing a large amount of heat energy (exothermic). This is a free-radical chain reaction at high temperature.",
+    applications:"Natural gas (mainly methane) used for cooking, heating, and electricity generation worldwide. CNG in vehicles."
+  },
+  {
+    id:"r22", name:"Halogenation of Methane (Free Radical)", class_level:11,
+    reactants:"CH₄,Cl₂",
+    products:"CH₃Cl,HCl",
+    equation:"CH₄ + Cl₂ → CH₃Cl + HCl (hν or heat)",
+    conditions:"UV light or high temperature",
+    explanation:"A free radical substitution reaction. UV light or heat homolyticaly cleaves Cl₂ into two Cl• radicals (initiation). A chlorine radical abstracts H from CH₄ forming CH₃• and HCl (propagation step 1). CH₃• then reacts with Cl₂ to give CH₃Cl and another Cl• (propagation step 2). The chain continues until termination.",
+    applications:"Industrial production of chloromethanes (CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄) as solvents and intermediates."
+  }
+];
+
+// ============================================================
+// ELEMENTS available in the lab
+// ============================================================
+const ELEMENTS = [
+  {symbol:"CH₄", name:"Methane", formula:"CH₄", type:"compound"},
+  {symbol:"C₆H₆", name:"Benzene", formula:"C₆H₆", type:"compound"},
+  {symbol:"C₆H₅OH", name:"Phenol", formula:"C₆H₅OH", type:"compound"},
+  {symbol:"C₆H₅NH₂", name:"Aniline", formula:"C₆H₅NH₂", type:"compound"},
+  {symbol:"CH₃Cl", name:"Methyl Chloride", formula:"CH₃Cl", type:"compound"},
+  {symbol:"CH₃COCl", name:"Acetyl Chloride", formula:"CH₃COCl", type:"compound"},
+  {symbol:"CHCl₃", name:"Chloroform", formula:"CHCl₃", type:"compound"},
+  {symbol:"HCHO", name:"Formaldehyde", formula:"HCHO", type:"compound"},
+  {symbol:"CH₃CHO", name:"Acetaldehyde", formula:"CH₃CHO", type:"compound"},
+  {symbol:"CH₃COCH₃", name:"Acetone", formula:"CH₃COCH₃", type:"compound"},
+  {symbol:"C₆H₅CHO", name:"Benzaldehyde", formula:"C₆H₅CHO", type:"compound"},
+  {symbol:"C₆H₅CN", name:"Benzonitrile", formula:"C₆H₅CN", type:"compound"},
+  {symbol:"O₂", name:"Oxygen", formula:"O₂", type:"nonmetal"},
+  {symbol:"Cl₂", name:"Chlorine", formula:"Cl₂", type:"nonmetal"},
+  {symbol:"Br₂", name:"Bromine", formula:"Br₂", type:"nonmetal"},
+  {symbol:"I₂", name:"Iodine", formula:"I₂", type:"nonmetal"},
+  {symbol:"Na", name:"Sodium", formula:"Na", type:"metal"},
+  {symbol:"Zn", name:"Zinc", formula:"Zn", type:"metal"},
+  {symbol:"Cu", name:"Copper", formula:"Cu", type:"metal"},
+  {symbol:"Ag", name:"Silver", formula:"Ag", type:"metal"},
+  {symbol:"HCl", name:"Hydrochloric Acid", formula:"HCl", type:"acid"},
+  {symbol:"HNO₂", name:"Nitrous Acid", formula:"HNO₂", type:"acid"},
+  {symbol:"H₂SO₄", name:"Sulfuric Acid", formula:"H₂SO₄", type:"acid"},
+  {symbol:"NaOH", name:"Sodium Hydroxide", formula:"NaOH", type:"base"},
+  {symbol:"KOH", name:"Potassium Hydroxide", formula:"KOH", type:"base"},
+  {symbol:"NaNO₂", name:"Sodium Nitrite", formula:"NaNO₂", type:"compound"},
+  {symbol:"AgNO₃", name:"Silver Nitrate", formula:"AgNO₃", type:"compound"},
+  {symbol:"NaI", name:"Sodium Iodide", formula:"NaI", type:"compound"},
+  {symbol:"AgF", name:"Silver Fluoride", formula:"AgF", type:"compound"},
+  {symbol:"AlCl₃", name:"Aluminium Chloride", formula:"AlCl₃", type:"compound"},
+  {symbol:"K₂Cr₂O₇", name:"Potassium Dichromate", formula:"K₂Cr₂O₇", type:"compound"},
+  {symbol:"CO₂", name:"Carbon Dioxide", formula:"CO₂", type:"compound"},
+  {symbol:"CO", name:"Carbon Monoxide", formula:"CO", type:"compound"},
+  {symbol:"H₂", name:"Hydrogen", formula:"H₂", type:"nonmetal"},
+  {symbol:"H₂O", name:"Water", formula:"H₂O", type:"compound"},
+];
+
+// ============================================================
+// Reaction matching logic
+// ============================================================
+function matchReaction(droppedFormulas) {
+  if (!droppedFormulas.length) return {match:null, partial:false};
+
+  const selCount = {};
+  droppedFormulas.forEach(f => { selCount[f] = (selCount[f]||0)+1; });
+  const selTotal = droppedFormulas.length;
+
+  let bestPartial = null;
+  let bestScore = 0;
+
+  for (const rxn of REACTIONS) {
+    const rxnReactants = rxn.reactants.split(',').map(s=>s.trim());
+    const rxnCount = {};
+    rxnReactants.forEach(r => { rxnCount[r] = (rxnCount[r]||0)+1; });
+    const rxnTotal = rxnReactants.length;
+
+    // Check if every dropped element is valid in this reaction and count matches
+    let valid = true;
+    let matchScore = 0;
+    for (const [sym, cnt] of Object.entries(selCount)) {
+      if (!rxnCount[sym] || cnt > rxnCount[sym]) { valid = false; break; }
+      matchScore += cnt;
+    }
+    if (!valid) continue;
+
+    if (selTotal === rxnTotal) {
+      // Exact match — all reactants present in correct quantities
+      return {match: rxn, partial: false};
+    }
+    // Partial — dropped elements are a valid subset
+    const score = matchScore / rxnTotal;
+    if (score > bestScore) { bestScore = score; bestPartial = rxn; }
+  }
+
+  return {match: null, partial: bestPartial !== null, partialRxn: bestPartial};
+}
+
+// ============================================================
+// Helper functions
+// ============================================================
+function getReactionType(name) {
+  const n = name.toLowerCase();
+  if (n.includes('condensation')||n.includes('aldol')||n.includes('benzoin')||n.includes('perkin')||n.includes('cannizzaro')) return 'Condensation';
+  if (n.includes('substitution')||n.includes('finkelstein')||n.includes('balz')||n.includes('swarts')||n.includes('halogenation')) return 'Substitution';
+  if (n.includes('rearrangement')||n.includes('fries')||n.includes('hofmann')) return 'Rearrangement';
+  if (n.includes('oxidation')||n.includes('etard')||n.includes('iodoform')) return 'Oxidation';
+  if (n.includes('reduction')||n.includes('clemmensen')||n.includes('rosenmund')||n.includes('mendius')) return 'Reduction';
+  if (n.includes('esterification')) return 'Esterification';
+  if (n.includes('coupling')||n.includes('wurtz')||n.includes('fittig')||n.includes('sandmeyer')||n.includes('gattermann')||n.includes('kolbe')||n.includes('reimer')) return 'Coupling';
+  if (n.includes('diazotization')) return 'Diazotization';
+  if (n.includes('decarboxylation')||n.includes('hunsdicker')) return 'Decarboxylation';
+  if (n.includes('elimination')) return 'Elimination';
+  if (n.includes('addition')) return 'Addition';
+  if (n.includes('combustion')) return 'Oxidation';
+  return 'Other';
+}
+
+function getBadgeClass(type) {
+  return 'badge badge-' + type.toLowerCase().replace(/[^a-z]/g,'');
+}
+
+function svgArrow(){return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;}
+
+// ============================================================
+// Navigation
+// ============================================================
+function navigate(page, data) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const navEl = document.getElementById('nav-'+page) || document.getElementById('nav-reactions');
+  if (navEl) navEl.classList.add('active');
+
+  if (page === 'reactions') renderReactionsPage();
+  if (page === 'lab') renderLabPage();
+  if (page === 'detail' && data) renderDetailPage(data);
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// REACTIONS PAGE
+// ============================================================
+function filterReactions() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const cls = document.getElementById('class-filter').value;
+  const type = document.getElementById('type-filter').value;
+
+  const filtered = REACTIONS.filter(r => {
+    const matchQ = !q || r.name.toLowerCase().includes(q) || r.reactants.toLowerCase().includes(q) || r.products.toLowerCase().includes(q);
+    const matchCls = cls === 'all' || String(r.class_level) === cls;
+    const matchType = type === 'all' || getReactionType(r.name) === type;
+    return matchQ && matchCls && matchType;
+  });
+  renderReactionCards(filtered);
+}
+
+function renderReactionsPage() {
+  renderReactionCards(REACTIONS);
+}
+
+function renderReactionCards(list) {
+  const grid = document.getElementById('reactions-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1"><h3>No reactions found</h3><p>Try adjusting your search or filters.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => {
+    const type = getReactionType(r.name);
+    const badgeClass = getBadgeClass(type);
+    return `<div class="reaction-card fade-in" onclick="navigate('detail','${r.id}')">
+      <div class="reaction-card-top">
+        <h3>${r.name}</h3>
+        <span class="${badgeClass}">${type}</span>
+      </div>
+      <div class="reaction-eq">
+        <span class="eq-reactants">${r.reactants.split(',').join(' + ')}</span>
+        <span class="eq-arrow">${svgArrow()}</span>
+        <span class="eq-products">${r.products.split(',').join(' + ')}</span>
+      </div>
+      <div class="reaction-card-bottom">
+        <span class="badge badge-class">Class ${r.class_level}</span>
+        <span style="font-size:0.8rem;color:var(--primary);font-weight:600">View details →</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// DETAIL PAGE
+// ============================================================
+function renderDetailPage(rxnId) {
+  const rxn = REACTIONS.find(r=>r.id===rxnId);
+  if (!rxn) return;
+  const type = getReactionType(rxn.name);
+  const badgeClass = getBadgeClass(type);
+  const steps = rxn.explanation.split(/(?<=\.)\s+/).filter(s=>s.trim());
+  const related = REACTIONS.filter(r=>r.class_level===rxn.class_level && r.id!==rxn.id).slice(0,3);
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-header fade-in">
+      <div class="detail-badges">
+        <span class="${badgeClass}">${type}</span>
+        <span class="badge badge-class">Class ${rxn.class_level}</span>
+      </div>
+      <h1 class="detail-title">${rxn.name}</h1>
+    </div>
+
+    <div class="eq-box fade-in">
+      <div class="eq-visual">
+        <div class="reactants-side">${rxn.reactants.split(',').map(s=>s.trim()).join(' + ')}</div>
+        <div class="arrow-section">
+          <span class="conditions-label">${rxn.conditions || 'Standard conditions'}</span>
+          <div style="width:80px;height:2px;background:var(--primary);position:relative;margin:4px 0">
+            <div style="position:absolute;right:-2px;top:-5px;width:10px;height:10px;border-top:2px solid var(--primary);border-right:2px solid var(--primary);transform:rotate(45deg)"></div>
+          </div>
+        </div>
+        <div class="products-side">${rxn.products.split(',').map(s=>s.trim()).join(' + ')}</div>
+      </div>
+    </div>
+
+    <div class="detail-section fade-in">
+      <div style="background:var(--primary-light);border:1.5px solid #bfdbfe;border-radius:14px;padding:18px;margin-bottom:16px">
+        <div style="font-size:0.7rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">Balanced Equation</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--text)">${rxn.equation}</div>
+      </div>
+    </div>
+
+    <div class="detail-section fade-in">
+      <h2><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Reaction Mechanism</h2>
+      <div class="mechanism-steps">
+        ${steps.map((s,i)=>`<div class="step"><div class="step-num">${i+1}</div><div class="step-content">${s}</div></div>`).join('')}
+      </div>
+    </div>
+
+    ${rxn.applications ? `
+    <div class="detail-section fade-in">
+      <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Real-World Applications</h2>
+      <div class="applications-box"><p>${rxn.applications}</p></div>
+    </div>` : ''}
+
+    <div class="detail-section fade-in" style="background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:28px;text-align:center">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:8px">Practice this reaction in the lab</h3>
+      <p style="color:var(--muted);font-size:0.875rem;margin-bottom:16px">Try assembling the reactants in the virtual lab</p>
+      <button class="btn btn-primary" onclick="navigate('lab')">Open Virtual Lab →</button>
+    </div>
+
+    ${related.length ? `
+    <div class="detail-section fade-in">
+      <h2><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Related Reactions</h2>
+      <div class="related-grid">
+        ${related.map(r=>`<div class="related-card" onclick="navigate('detail','${r.id}')">
+          <div class="type">${getReactionType(r.name)}</div>
+          <div class="name">${r.name}</div>
+          <div style="font-size:0.8rem;color:var(--primary);margin-top:8px;font-weight:600">Read more →</div>
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+  `;
+}
+
+// ============================================================
+// LAB PAGE — Drag & Drop
+// ============================================================
+let droppedElements = []; // {id, formula, symbol, name}
+let instanceCounter = 0;
+let animTimer1, animTimer2;
+
+function renderLabPage() {
+  const grid = document.getElementById('elements-grid');
+  grid.innerHTML = ELEMENTS.map(el => `
+    <div class="element-card ${el.type}" draggable="true"
+      ondragstart="handleDragStart(event, ${JSON.stringify(el).split('"').join('&quot;')})"
+      ondragend="handleDragEnd(event)">
+      <span class="element-symbol">${el.symbol}</span>
+      <span class="element-name">${el.name}</span>
+    </div>
+  `).join('');
+  renderDropZone();
+}
+
+function handleDragStart(e, el) {
+  e.dataTransfer.effectAllowed = 'copy';
+  e.dataTransfer.setData('text/plain', JSON.stringify(el));
+  setTimeout(() => e.target.classList.add('dragging'), 0);
+}
+function handleDragEnd(e) { e.target.classList.remove('dragging'); }
+function handleDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; }
+
+function handleDrop(e) {
+  e.preventDefault();
+  try {
+    const data = e.dataTransfer.getData('text/plain');
+    if (!data) return;
+    const el = JSON.parse(data);
+    instanceCounter++;
+    droppedElements.push({...el, instanceId: instanceCounter});
+    runReactionCheck();
+  } catch(err){ console.error(err); }
+}
+
+function removeElement(instanceId) {
+  droppedElements = droppedElements.filter(e=>e.instanceId !== instanceId);
+  runReactionCheck();
+}
+
+function resetLab() {
+  droppedElements = [];
+  clearTimeout(animTimer1); clearTimeout(animTimer2);
+  renderDropZone();
+}
+
+function runReactionCheck() {
+  const formulas = droppedElements.map(e=>e.formula);
+  const result = matchReaction(formulas);
+
+  if (result.match) {
+    renderSuccess(result.match);
+  } else if (result.partial) {
+    renderPartial(result.partialRxn);
+  } else {
+    renderInvalid();
+  }
+}
+
+function renderDropZone() {
+  const dz = document.getElementById('drop-zone');
+  const empty = document.getElementById('dz-empty');
+  const content = document.getElementById('dz-content');
+  const actions = document.getElementById('dz-actions');
+
+  dz.className = 'drop-zone idle';
+  if (droppedElements.length === 0) {
+    empty.style.display = 'block';
+    content.style.display = 'none';
+    actions.style.display = 'none';
+  } else {
+    empty.style.display = 'none';
+    content.style.display = 'flex';
+    actions.style.display = 'flex';
+  }
+}
+
+function renderSuccess(rxn) {
+  const dz = document.getElementById('drop-zone');
+  dz.className = 'drop-zone success';
+  document.getElementById('dz-empty').style.display = 'none';
+  document.getElementById('dz-actions').style.display = 'flex';
+
+  const content = document.getElementById('dz-content');
+  content.style.display = 'flex';
+
+  const type = getReactionType(rxn.name);
+  const badgeClass = getBadgeClass(type);
+  const reactants = rxn.reactants.split(',').map(s=>s.trim());
+  const products = rxn.products.split(',').map(s=>s.trim());
+
+  document.getElementById('el-count').innerHTML = '';
+  document.getElementById('dropped-elements').innerHTML = '';
+  document.getElementById('feedback-area').innerHTML = `
+    <div class="feedback-pill success-pill">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Reaction Successful!
+    </div>`;
+
+  // Build animation area
+  document.getElementById('result-area').innerHTML = `
+    <div class="reaction-result fade-in" style="margin-top:20px;width:100%">
+      <div class="result-header">
+        <span class="${badgeClass}">${type}</span>
+        <h2 class="result-title">${rxn.name}</h2>
+        ${rxn.conditions ? `<p class="result-conditions">Conditions: ${rxn.conditions}</p>` : ''}
+      </div>
+      <div class="reaction-animation">
+        <div id="anim-row" class="animation-row">
+          ${reactants.map((r,i)=>`
+            <div class="chem-chip reactant" id="r-chip-${i}">${r}</div>
+            ${i<reactants.length-1?'<span class="anim-plus">+</span>':''}
+          `).join('')}
+          <div class="anim-arrow" id="anim-arrow">${svgArrow()}</div>
+          ${products.map((p,i)=>`
+            <div class="chem-chip product hidden" id="p-chip-${i}">${p}</div>
+            ${i<products.length-1?'<span class="anim-plus hidden" id="p-plus-${i}">+</span>':''}
+          `).join('')}
+        </div>
+      </div>
+      <div class="equation-card fade-in">
+        <div class="equation-label">Balanced Equation</div>
+        <div class="equation-text">${rxn.equation}</div>
+      </div>
+      <div class="explanation-card fade-in">
+        <div class="explanation-label">What Happened</div>
+        <div class="explanation-text">${rxn.explanation.split('.')[0]}.</div>
+      </div>
+    </div>`;
+
+  // Animate: show flask spinner, then reveal products
+  clearTimeout(animTimer1); clearTimeout(animTimer2);
+  animTimer1 = setTimeout(() => {
+    // hide reactants
+    reactants.forEach((_,i) => {
+      const chip = document.getElementById(`r-chip-${i}`);
+      if(chip) chip.style.opacity = '0.3';
+    });
+    document.getElementById('anim-arrow').innerHTML = `<svg class="flask-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M9 3h6l1 8H8L9 3z"/><path d="M8 11l-3 9h14l-3-9"/></svg>`;
+  }, 600);
+  animTimer2 = setTimeout(() => {
+    // hide reactants fully, show products
+    reactants.forEach((_,i) => {
+      const chip = document.getElementById(`r-chip-${i}`);
+      if(chip) chip.classList.add('hidden');
+      const plus = document.querySelector(`#anim-row > span:nth-of-type(${i+1})`);
+    });
+    document.getElementById('anim-arrow').innerHTML = svgArrow();
+    products.forEach((_,i) => {
+      const chip = document.getElementById(`p-chip-${i}`);
+      if(chip) chip.classList.remove('hidden');
+      const plus = document.getElementById(`p-plus-${i}`);
+      if(plus) plus.classList.remove('hidden');
+    });
+    // Hide the inline '+' separators between reactants
+    const row = document.getElementById('anim-row');
+    if(row) {
+      row.querySelectorAll('.anim-plus:not([id])').forEach(el=>el.style.display='none');
+    }
+  }, 2000);
+}
+
+function renderPartial(rxn) {
+  renderDropZone();
+  const dz = document.getElementById('drop-zone');
+  dz.className = 'drop-zone partial';
+  renderDroppedElements();
+  const neededCount = rxn.reactants.split(',').length;
+  const hint = rxn.reactants.split(',').map(s=>s.trim()).join(' + ');
+  document.getElementById('feedback-area').innerHTML = `
+    <div class="feedback-pill partial">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Good start! Add more reactants.
+    </div>
+    <div class="hint-text">Hint: This could be part of <strong>${rxn.name}</strong> (${neededCount} reactants needed)</div>`;
+  document.getElementById('result-area').innerHTML = '';
+}
+
+function renderInvalid() {
+  renderDropZone();
+  const dz = document.getElementById('drop-zone');
+  dz.className = droppedElements.length ? 'drop-zone invalid' : 'drop-zone idle';
+  renderDroppedElements();
+  if (droppedElements.length) {
+    document.getElementById('feedback-area').innerHTML = `
+      <div class="feedback-pill error">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        These elements don't react together.
+      </div>`;
+  }
+  document.getElementById('result-area').innerHTML = '';
+}
+
+function renderDroppedElements() {
+  document.getElementById('dz-empty').style.display = 'none';
+  const content = document.getElementById('dz-content');
+  content.style.display = 'flex';
+
+  const n = droppedElements.length;
+  document.getElementById('el-count').textContent = `${n} element${n!==1?'s':''} in flask`;
+  document.getElementById('dropped-elements').innerHTML = droppedElements.map((el,i) => `
+    <div class="dropped-el">
+      ${el.symbol}
+      <button class="remove-btn" onclick="removeElement(${el.instanceId})" title="Remove">✕</button>
+    </div>
+    ${i < droppedElements.length-1 ? '<span class="plus-sep">+</span>' : ''}
+  `).join('');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+navigate('home');
+</script>
+</body>
+</html>

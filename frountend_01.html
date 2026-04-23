@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ChemLab Precision | Dashboard</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "secondary": "#48626e",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "on-secondary-fixed": "#021f29",
+                        "primary": "#003178",
+                        "inverse-primary": "#b0c6ff",
+                        "outline": "#737783",
+                        "on-tertiary-container": "#ffa76a",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#311300",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#793a00",
+                        "primary-fixed": "#d9e2ff",
+                        "on-primary-fixed": "#001945",
+                        "on-surface-variant": "#434652",
+                        "surface-dim": "#d9dadb",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#2b5bb5",
+                        "secondary-fixed": "#cbe7f5",
+                        "tertiary": "#572800",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#00429c",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "outline-variant": "#c3c6d4",
+                        "secondary-container": "#cbe7f5",
+                        "primary-container": "#0d47a1",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#4e6874",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#a1bbff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-background": "#191c1d",
+                        "on-surface": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen">
+    <!-- SideNavBar -->
+    <aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col p-4 gap-2 z-50">
+        <div class="mb-8">
+            <h1 class="text-lg font-black text-blue-900 dark:text-white">ISO-9001 Lab</h1>
+            <p class="text-xs text-slate-500 font-medium tracking-wider uppercase">System: Optimal</p>
+        </div>
+        <nav class="flex-grow flex flex-col gap-2">
+            <!-- Active Tab: Dashboard -->
+            <a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 shadow-sm rounded-lg font-['Inter'] text-sm font-medium transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="science">science</span>
+                Workbench
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+                Inventory
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                Journal
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200/50 dark:border-slate-700/50 flex flex-col gap-2">
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="health_and_safety">health_and_safety</span>
+                Safety Settings
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-['Inter'] text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+        <!-- TopAppBar -->
+        <header
+            class="w-full top-0 sticky z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl shadow-sm dark:shadow-none">
+            <div class="flex justify-between items-center px-6 py-3 w-full">
+                <div class="flex items-center gap-8">
+                    <span
+                        class="text-xl font-bold text-blue-900 dark:text-blue-100 font-['Space_Grotesk'] tracking-tight">ChemLab
+                        Precision</span>
+                    <div class="relative group">
+                        <span
+                            class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-sm">search</span>
+                        <input
+                            class="bg-surface-container-highest/50 border-none rounded-full py-1.5 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary w-64 transition-all"
+                            placeholder="Search parameters..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900/50 rounded-full transition-colors active:scale-95">
+                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    </button>
+                    <button
+                        class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900/50 rounded-full transition-colors active:scale-95">
+                        <span class="material-symbols-outlined" data-icon="shield_with_heart">shield_with_heart</span>
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-white/50">
+                        <img class="h-full w-full object-cover"
+                            data-alt="Close up portrait of a professional laboratory researcher wearing protective eyewear and a white lab coat in a sterile environment"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBycDE-mJMzhyJHWC_JPIMJjN9zjYDD4dNAW3_VszPOtI3IbAyh24zwFQPzzFFUU3W4diRJ9AJ4nqbS7-z2_v4uxqqVaUgBp-y4gDi1D0PRszXzqxkWFQrytqoMKbPTLJnHdQNQu-zSHfr1kUU-2SPow7RSNs2hLQHGjWyAXEkqYrxTSD5Dis3Q7XH40or8Tvg-8g80YJVG3dBqTohsTwI3vOW4K8sJuxQbiEdSDUh-ohPYWjm1PGmo1VfcmFGoEDYq2fILx_L4NbE" />
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px] w-full"></div>
+        </header>
+        <div class="p-8 space-y-8">
+            <!-- Hero / Action Section -->
+            <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-8 space-y-4">
+                    <h2 class="text-3xl font-bold tracking-tight text-on-surface">Precision Dashboard</h2>
+                    <p class="text-on-surface-variant max-w-2xl leading-relaxed">Welcome back, Lead Scientist. Your
+                        current laboratory environment is calibrated at ISO Class 5. There are 4 experiments awaiting
+                        calibration and 2 safety protocols requiring review.</p>
+                </div>
+                <div class="md:col-span-4 flex justify-end">
+                    <button
+                        class="group relative flex items-center gap-3 px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-semibold shadow-lg hover:scale-[1.02] active:scale-98 transition-all overflow-hidden">
+                        <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="material-symbols-outlined text-2xl" data-icon="add_circle" data-weight="fill"
+                            style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                        <span>Start New Experiment</span>
+                    </button>
+                </div>
+            </section>
+            <!-- Main Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Left Column: Available Experiments -->
+                <div class="md:col-span-8 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-on-surface">Available Experiments</h3>
+                        <a class="text-sm font-medium text-primary flex items-center gap-1 hover:underline" href="#">
+                            View Laboratory Catalog <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Experiment Card 1 -->
+                        <div
+                            class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow group">
+                            <div class="h-32 rounded-lg bg-surface-container mb-4 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Macro photography of vibrant blue chemical solution in a clear glass flask with scientific bubbles and soft clinical lighting"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKWj3vVOqlN9ddzAZPgoo02DqR7tc6KHIWS3SHinlBT7EnMcn_mnH9vNHSuEhyyFnjFM6lWn1m6qRETVHCsLYoDTP69yOjYmfTwDB0rbpdUwCe2kGNwROW6Ry0ZF1rFdbjiFaSw0R4EHeroENDq65MRh-Izj_x0X2OJPAtwdDNGvEQ7k82IzGHM2VIH-xxVy-Fg0TPPm-GJ_on2MrTOojI5kAr_LPYUe3CYBCKSjWzp4BhBWUNaeJBQPcIETO47OrVZ_t8TH3E52A" />
+                            </div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-on-surface">Acid-Base Titration</h4>
+                                <span
+                                    class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Level
+                                    1</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Determine the unknown
+                                concentration of an acid by reacting it with a known base.</p>
+                            <div class="flex items-center gap-3 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-sm">schedule</span> 45m</span>
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-sm">biotech</span> ISO-5</span>
+                            </div>
+                            <button
+                                class="w-full py-2 bg-surface-container-high hover:bg-primary hover:text-white text-on-surface text-sm font-semibold rounded-lg transition-colors">Configure
+                                Workspace</button>
+                        </div>
+                        <!-- Experiment Card 2 -->
+                        <div
+                            class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 hover:shadow-md transition-shadow group">
+                            <div class="h-32 rounded-lg bg-surface-container mb-4 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Overhead view of molecular modeling kit with colorful atoms and bonds arranged on a sterile white lab surface"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUE_6MFmiq81NwVKxBqaIAcVk8-3i4-qEvutc63LKQTHPcbOT7SqryUeMwx7MBIzv_HaMk_lLSpg6fvbgq1r9zvAXIgw91MkD-_WpzEbJm9dNrkpDeAWZKxwAW0FbZCnmIe_8G709JcQqxQsTIfFMD6jWnXUJK2IbrN0NODwBnvNlBbawFN09Wetxp8UKMH60072eU6Or-Goyd2kvHYtZ7UEJP_MMqFNxBzsJLs4LyN3w_yvKEi5MvD-G5RyG7QduZXMKjT7JDyKk" />
+                            </div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-on-surface">Organic Synthesis</h4>
+                                <span
+                                    class="bg-tertiary-fixed-dim text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Level
+                                    3</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Synthesizing esters from
+                                alcohol and carboxylic acid using sulfuric acid catalyst.</p>
+                            <div class="flex items-center gap-3 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-sm">schedule</span> 90m</span>
+                                <span class="flex items-center gap-1"><span
+                                        class="material-symbols-outlined text-sm">biotech</span> ISO-2</span>
+                            </div>
+                            <button
+                                class="w-full py-2 bg-surface-container-high hover:bg-primary hover:text-white text-on-surface text-sm font-semibold rounded-lg transition-colors">Configure
+                                Workspace</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Column: Meta-Data & Activity -->
+                <div class="md:col-span-4 space-y-8">
+                    <!-- Safety Certifications -->
+                    <div class="bg-surface-container-low p-6 rounded-2xl space-y-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-tertiary"
+                                data-icon="verified_user">verified_user</span>
+                            <h3 class="text-lg font-bold text-on-surface">Safety Compliance</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1.5 uppercase tracking-tighter">
+                                    <span class="text-on-surface-variant">General Lab Safety</span>
+                                    <span class="text-primary">92%</span>
+                                </div>
+                                <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary w-[92%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1.5 uppercase tracking-tighter">
+                                    <span class="text-on-surface-variant">Chemical Handling</span>
+                                    <span class="text-tertiary">65%</span>
+                                </div>
+                                <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-tertiary w-[65%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1.5 uppercase tracking-tighter">
+                                    <span class="text-on-surface-variant">Biohazard Protocols</span>
+                                    <span class="text-slate-400">Locked</span>
+                                </div>
+                                <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-slate-300 w-[0%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full mt-4 py-2 text-xs font-bold text-primary border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors">Complete
+                            Certification</button>
+                    </div>
+                    <!-- Recent Activity -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold text-on-surface px-1">Recent Activity</h3>
+                        <div
+                            class="space-y-4 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant/30">
+                            <div class="relative pl-8 group">
+                                <div
+                                    class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white flex items-center justify-center ring-4 ring-background">
+                                    <span class="material-symbols-outlined text-[14px] text-green-600"
+                                        data-icon="check_circle" data-weight="fill"
+                                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                </div>
+                                <div
+                                    class="bg-surface-container-lowest p-3 rounded-lg group-hover:bg-surface-container-high transition-colors">
+                                    <p class="text-xs font-bold text-on-surface">Experiment Completed</p>
+                                    <p class="text-[11px] text-on-surface-variant mt-0.5">Reaction Kinetics #402
+                                        finalized with 98% accuracy.</p>
+                                    <span class="text-[10px] text-slate-400 mt-2 block">14 mins ago</span>
+                                </div>
+                            </div>
+                            <div class="relative pl-8 group">
+                                <div
+                                    class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white flex items-center justify-center ring-4 ring-background">
+                                    <span class="material-symbols-outlined text-[14px] text-primary"
+                                        data-icon="cloud_sync">cloud_sync</span>
+                                </div>
+                                <div
+                                    class="bg-surface-container-lowest p-3 rounded-lg group-hover:bg-surface-container-high transition-colors">
+                                    <p class="text-xs font-bold text-on-surface">System Update</p>
+                                    <p class="text-[11px] text-on-surface-variant mt-0.5">Iso-Cal module synchronized
+                                        with cloud database.</p>
+                                    <span class="text-[10px] text-slate-400 mt-2 block">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="relative pl-8 group">
+                                <div
+                                    class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white flex items-center justify-center ring-4 ring-background">
+                                    <span class="material-symbols-outlined text-[14px] text-tertiary"
+                                        data-icon="warning">warning</span>
+                                </div>
+                                <div
+                                    class="bg-surface-container-lowest p-3 rounded-lg group-hover:bg-surface-container-high transition-colors">
+                                    <p class="text-xs font-bold text-on-surface">Safety Alert</p>
+                                    <p class="text-[11px] text-on-surface-variant mt-0.5">Expired reagent detected in
+                                        virtual cabinet B-12.</p>
+                                    <span class="text-[10px] text-slate-400 mt-2 block">5 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Stats Bento -->
+            <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Total Experiments</p>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-primary font-headline">128</span>
+                        <span class="text-[10px] text-green-600 font-bold">+12%</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Hours Logged</p>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-on-surface font-headline">42.5</span>
+                        <span class="text-[10px] text-slate-400 font-bold">hrs</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Accuracy Rating</p>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-on-surface font-headline">96.8</span>
+                        <span class="text-[10px] text-primary font-bold">%</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Chemical Inventory
+                    </p>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-on-surface font-headline">215</span>
+                        <span class="text-[10px] text-tertiary font-bold">2 Low</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Contextual FAB (Only on relevant screens) -->
+    <div class="fixed bottom-8 right-8 z-50">
+        <button
+            class="flex items-center justify-center w-14 h-14 bg-primary text-white rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-2xl" data-icon="help">help</span>
+        </button>
+    </div>
+</body>
+
+</html>

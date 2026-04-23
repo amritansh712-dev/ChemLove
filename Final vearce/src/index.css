@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 222 47% 11%;
+
+        --primary: 217 91% 60%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 142 76% 36%;
+        --secondary-foreground: 0 0% 100%;
+
+        --accent: 271 76% 53%;
+        --accent-foreground: 0 0% 100%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 217 91% 60%;
+
+        --radius: 0.75rem;
+
+        /* Reaction Type Colors */
+        --rxn-condensation: 280 80% 50%;
+        --rxn-substitution: 150 80% 35%;
+        --rxn-rearrangement: 30 90% 50%;
+        --rxn-oxidation: 0 80% 55%;
+        --rxn-reduction: 200 90% 45%;
+        --rxn-addition: 320 80% 50%;
+        --rxn-elimination: 10 90% 55%;
+        --rxn-esterification: 340 80% 50%;
+        --rxn-coupling: 250 80% 60%;
+        --rxn-diazotization: 50 90% 40%;
+        --rxn-decarboxylation: 90 80% 40%;
+        --rxn-isomerization: 180 80% 40%;
+        --rxn-default: 220 30% 50%;
+    }
+
+    .dark {
+        --background: 222 47% 11%;
+        --foreground: 210 40% 98%;
+
+        --primary: 217 91% 60%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 142 76% 36%;
+        --secondary-foreground: 0 0% 100%;
+
+        --accent: 271 76% 53%;
+        --accent-foreground: 0 0% 100%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+
+        --muted: 217 33% 17%;
+        --muted-foreground: 215 20% 65%;
+
+        --card: 222 47% 11%;
+        --card-foreground: 210 40% 98%;
+
+        --popover: 222 47% 11%;
+        --popover-foreground: 210 40% 98%;
+
+        --border: 217 33% 17%;
+        --input: 217 33% 17%;
+        --ring: 217 91% 60%;
+
+        /* Lighten reaction type colors slightly for dark mode contrast */
+        --rxn-condensation: 280 80% 65%;
+        --rxn-substitution: 150 80% 45%;
+        --rxn-rearrangement: 30 90% 60%;
+        --rxn-oxidation: 0 80% 65%;
+        --rxn-reduction: 200 90% 60%;
+        --rxn-addition: 320 80% 65%;
+        --rxn-elimination: 10 90% 65%;
+        --rxn-esterification: 340 80% 65%;
+        --rxn-coupling: 250 80% 70%;
+        --rxn-diazotization: 50 90% 55%;
+        --rxn-decarboxylation: 90 80% 55%;
+        --rxn-isomerization: 180 80% 55%;
+        --rxn-default: 220 30% 65%;
+    }
+}
+
+@layer components {
+    .drop-zone-idle {
+        @apply border-dashed border-border bg-muted/30;
+    }
+
+    .drop-zone-active {
+        @apply border-solid border-primary bg-primary/5 scale-[1.01] shadow-inner;
+    }
+
+    .drop-zone-error {
+        @apply border-solid border-destructive bg-destructive/5;
+    }
+
+    .drop-zone-success {
+        @apply border-solid border-secondary bg-secondary/5;
+    }
+
+    /* Reaction Type Badges */
+    .badge-base {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border;
+    }
+
+    .badge-condensation {
+        background-color: hsl(var(--rxn-condensation) / 0.1);
+        color: hsl(var(--rxn-condensation));
+        border-color: hsl(var(--rxn-condensation) / 0.3);
+    }
+
+    .badge-substitution {
+        background-color: hsl(var(--rxn-substitution) / 0.1);
+        color: hsl(var(--rxn-substitution));
+        border-color: hsl(var(--rxn-substitution) / 0.3);
+    }
+
+    .badge-rearrangement {
+        background-color: hsl(var(--rxn-rearrangement) / 0.1);
+        color: hsl(var(--rxn-rearrangement));
+        border-color: hsl(var(--rxn-rearrangement) / 0.3);
+    }
+
+    .badge-oxidation {
+        background-color: hsl(var(--rxn-oxidation) / 0.1);
+        color: hsl(var(--rxn-oxidation));
+        border-color: hsl(var(--rxn-oxidation) / 0.3);
+    }
+
+    .badge-reduction {
+        background-color: hsl(var(--rxn-reduction) / 0.1);
+        color: hsl(var(--rxn-reduction));
+        border-color: hsl(var(--rxn-reduction) / 0.3);
+    }
+
+    .badge-addition {
+        background-color: hsl(var(--rxn-addition) / 0.1);
+        color: hsl(var(--rxn-addition));
+        border-color: hsl(var(--rxn-addition) / 0.3);
+    }
+
+    .badge-elimination {
+        background-color: hsl(var(--rxn-elimination) / 0.1);
+        color: hsl(var(--rxn-elimination));
+        border-color: hsl(var(--rxn-elimination) / 0.3);
+    }
+
+    .badge-esterification {
+        background-color: hsl(var(--rxn-esterification) / 0.1);
+        color: hsl(var(--rxn-esterification));
+        border-color: hsl(var(--rxn-esterification) / 0.3);
+    }
+
+    .badge-coupling {
+        background-color: hsl(var(--rxn-coupling) / 0.1);
+        color: hsl(var(--rxn-coupling));
+        border-color: hsl(var(--rxn-coupling) / 0.3);
+    }
+
+    .badge-diazotization {
+        background-color: hsl(var(--rxn-diazotization) / 0.1);
+        color: hsl(var(--rxn-diazotization));
+        border-color: hsl(var(--rxn-diazotization) / 0.3);
+    }
+
+    .badge-decarboxylation {
+        background-color: hsl(var(--rxn-decarboxylation) / 0.1);
+        color: hsl(var(--rxn-decarboxylation));
+        border-color: hsl(var(--rxn-decarboxylation) / 0.3);
+    }
+
+    .badge-isomerization {
+        background-color: hsl(var(--rxn-isomerization) / 0.1);
+        color: hsl(var(--rxn-isomerization));
+        border-color: hsl(var(--rxn-isomerization) / 0.3);
+    }
+
+    .badge-default {
+        background-color: hsl(var(--rxn-default) / 0.1);
+        color: hsl(var(--rxn-default));
+        border-color: hsl(var(--rxn-default) / 0.3);
+    }
+
+    /* Mechanism Step Node */
+    .mechanism-node {
+        @apply flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold border-2 border-primary/20 shrink-0 z-10 relative;
+    }
+
+    .mechanism-line {
+        @apply absolute left-4 top-8 bottom-[-24px] w-0.5 bg-primary/20;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+/* Animations */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-out-up {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+        scale: 1;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+        scale: 0.95;
+    }
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        scale: 0.95;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        scale: 1;
+    }
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px hsl(var(--primary) / 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 30px hsl(var(--primary) / 0.7);
+    }
+}
+
+@keyframes bounce-subtle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes molecule-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    33% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+
+    66% {
+        transform: translateY(-5px) rotate(-3deg);
+    }
+}
+
+@keyframes reaction-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    25% {
+        transform: scale(1.1);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scale(1.15) rotate(5deg);
+        opacity: 0.8;
+    }
+
+    75% {
+        transform: scale(1.05) rotate(-5deg);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-fade-out-up {
+    animation: fade-out-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in-down {
+    animation: fade-in-down 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.animate-bounce-subtle {
+    animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-molecule-float {
+    animation: molecule-float 4s ease-in-out infinite;
+}
+
+.animate-reaction-pulse {
+    animation: reaction-pulse 1.5s ease-in-out forwards;
+}
