@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subtopic | Class 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="icon-btn" data-nav-toggle aria-label="Open content menu">☰</button>
+      <a class="brand" href="index.html" aria-label="Class 9 Learning Hub home">
+        <span class="brand-mark">9</span>
+        <h1>CODEXSEC <span>Subtopic Page</span></h1>
+      </a>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="index.html">Home</a>
+      <a class="pill-btn primary" data-original href="#">Open Full</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="overlay" data-overlay></div>
+    <main class="content">
+      <div class="main">
+        <header class="page-header">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a data-crumb-chapter href="#">Chapter</a>
+            <span>/</span>
+            <span data-crumb-current>Subtopic</span>
+          </nav>
+          <p class="eyebrow">Subtopic Page</p>
+          <h2 class="page-title" data-title>Subtopic</h2>
+          <p class="lead" data-summary></p>
+          <div class="chapter-tools">
+            <a class="pill-btn" data-prev href="#">Previous</a>
+            <a class="pill-btn primary" data-next href="#">Next</a>
+          </div>
+        </header>
+
+        <section class="topic-layout">
+          <article class="panel study-card">
+            <h3>How to use this page</h3>
+            <p>This is the focused subtopic route in your new structure. The live chapter content is loaded beside it at the matching section when the original module has that anchor.</p>
+            <ul>
+              <li>Use the left slide menu for Home -> Chapter -> Subtopic navigation.</li>
+              <li>Use Open Full to view the original interactive chapter directly.</li>
+              <li>Use Previous and Next to move through the complete Class 9 sequence.</li>
+            </ul>
+          </article>
+
+          <div class="frame-wrap">
+            <div class="frame-bar">
+              <span data-frame-label>module.html#section</span>
+              <a data-original href="#">Open in full page</a>
+            </div>
+            <iframe data-frame title="Original chapter content"></iframe>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+  <script>renderSubtopic();</script>
+</body>
+</html>

@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Do We Fall Ill — Class 9 Interactive Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4aa;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --accent4: #a78bfa;
+    --text: #e8edf5;
+    --muted: #6b7a99;
+    --glow: rgba(0,212,170,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 2rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,212,170,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(167,139,250,0.06) 0%, transparent 60%);
+  }
+  .dna-anim {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0.04; pointer-events: none;
+  }
+  .hero-badge {
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.3);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .nav-pills {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .nav-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1.4rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(0,212,170,0.3); transform: translateY(-2px); }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+
+  /* THEORY BLOCKS */
+  .theory-block {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 12px 12px 0;
+    margin: 1rem 0;
+  }
+  .theory-block.red { border-left-color: var(--accent2); }
+  .theory-block.yellow { border-left-color: var(--accent3); }
+  .theory-block.purple { border-left-color: var(--accent4); }
+
+  /* DEFINITION PILL */
+  .def-pill {
+    display: inline-block;
+    background: rgba(0,212,170,0.1);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(0,212,170,0.2);
+  }
+  .def-pill.red { background:rgba(255,107,107,0.1); color:var(--accent2); border-color:rgba(255,107,107,0.2); }
+  .def-pill.yellow { background:rgba(255,209,102,0.1); color:var(--accent3); border-color:rgba(255,209,102,0.2); }
+  .def-pill.purple { background:rgba(167,139,250,0.1); color:var(--accent4); border-color:rgba(167,139,250,0.2); }
+
+  /* TABLE */
+  .styled-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 1.5rem 0;
+  }
+  .styled-table th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .styled-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .styled-table tr:hover td { background: rgba(0,212,170,0.04); }
+
+  /* DISEASE EXPLORER */
+  .pathogen-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .ptab {
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .ptab.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
+  .ptab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+  .pathogen-content { display: none; }
+  .pathogen-content.active { display: block; }
+  .disease-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .disease-tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.82rem;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .disease-tag:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* HEALTH SPECTRUM */
+  #health-spectrum {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .spectrum-bar {
+    position: relative;
+    height: 60px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff6b6b 0%, #ffd166 40%, #00d4aa 100%);
+    margin: 2rem 0;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(0,212,170,0.15);
+  }
+  .spectrum-marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px; height: 28px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    transition: left 0.3s ease;
+    cursor: grab;
+  }
+  .spectrum-marker:active { cursor: grabbing; }
+  .spectrum-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; }
+  #spectrum-info {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 1rem;
+    min-height: 80px;
+    transition: all 0.3s;
+  }
+  .spectrum-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ff6b6b 0%, #ffd166 40%, #00d4aa 100%);
+    outline: none;
+    margin: 1.5rem 0;
+  }
+  .spectrum-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: white;
+    cursor: grab;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+
+  /* BODY DIAGRAM */
+  .body-diagram {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .body-svg-wrap {
+    flex: 0 0 200px;
+    position: relative;
+  }
+  .body-info { flex: 1; min-width: 220px; }
+  .organ-btn {
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .organ-btn:hover { opacity: 0.8; }
+  .organ-btn.selected circle, .organ-btn.selected ellipse, .organ-btn.selected rect { stroke: var(--accent) !important; stroke-width: 2px !important; }
+  .organ-detail {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 0.75rem;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .organ-detail.active { display: block; }
+
+  /* IMMUNITY SIMULATOR */
+  .immunity-sim {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .sim-controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; align-items: center; }
+  .sim-controls label { font-size: 0.88rem; color: var(--muted); }
+  .sim-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    outline: none;
+    width: 160px;
+  }
+  .sim-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+  }
+  #sim-canvas { width:100%; max-width:660px; border-radius:12px; background:var(--surface2); display:block; }
+  .sim-legend { display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1rem; font-size:0.82rem; }
+  .leg-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .quiz-q { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 1.5rem; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { border-color: var(--accent); background: rgba(0,212,170,0.1); color: var(--accent); }
+  .quiz-opt.wrong { border-color: var(--accent2); background: rgba(255,107,107,0.1); color: var(--accent2); }
+  .quiz-opt.disabled { pointer-events: none; }
+  .quiz-explain {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--surface2);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    display: none;
+  }
+  .quiz-explain.show { display: block; }
+  .quiz-nav { display: flex; gap: 1rem; margin-top: 1.5rem; align-items: center; }
+  .btn {
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-score { font-family:'DM Mono',monospace; font-size:0.85rem; color:var(--muted); margin-left:auto; }
+
+  /* PREVENTION CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    margin-top: 2px;
+    font-size: 0.7rem;
+  }
+  .checklist li.checked .check-icon { background: var(--accent); border-color: var(--accent); color: #000; }
+  .checklist li.checked { color: var(--muted); text-decoration: line-through; }
+
+  /* COMPARISON TOGGLE */
+  .compare-toggle {
+    display: flex;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  .ctab {
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .ctab.active { background: var(--accent); color: #000; font-weight: 600; }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute; bottom: 2rem;
+    left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.8rem;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* PROGRESS */
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; border-radius: 2px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 1.5rem;
+  }
+  .timeline-dot {
+    position: absolute; left: -2rem; top: 4px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-dot.red { background: var(--accent2); box-shadow: 0 0 0 2px var(--accent2); }
+  .timeline-dot.yellow { background: var(--accent3); box-shadow: 0 0 0 2px var(--accent3); }
+  .timeline-dot.purple { background: var(--accent4); box-shadow: 0 0 0 2px var(--accent4); }
+
+  /* BADGE */
+  .badge { display:inline-block; padding:0.2rem 0.6rem; border-radius:4px; font-size:0.75rem; font-weight:600; }
+  .badge-green { background:rgba(0,212,170,0.15); color:var(--accent); }
+  .badge-red { background:rgba(255,107,107,0.15); color:var(--accent2); }
+  .badge-yellow { background:rgba(255,209,102,0.15); color:var(--accent3); }
+  .badge-purple { background:rgba(167,139,250,0.15); color:var(--accent4); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .body-diagram { flex-direction: column; }
+    .body-svg-wrap { flex: none; width: 100%; text-align: center; }
+    .styled-table { font-size: 0.8rem; }
+    .styled-table th, .styled-table td { padding: 0.6rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="dna-anim" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="white" stroke-width="1" fill="none">
+      <path d="M 100 0 Q 200 150 100 300 Q 0 450 100 600" />
+      <path d="M 150 0 Q 50 150 150 300 Q 250 450 150 600" />
+      <path d="M 800 0 Q 900 150 800 300 Q 700 450 800 600" />
+      <path d="M 850 0 Q 750 150 850 300 Q 950 450 850 600" />
+      <line x1="100" y1="60" x2="150" y2="40" /><line x1="100" y1="120" x2="150" y2="100" />
+      <line x1="100" y1="180" x2="150" y2="200" /><line x1="100" y1="240" x2="150" y2="260" />
+      <line x1="800" y1="60" x2="850" y2="40" /><line x1="800" y1="120" x2="850" y2="100" />
+    </g>
+  </svg>
+
+  <span class="hero-badge">CLASS 9 · CHAPTER 13 · NCERT SCIENCE</span>
+  <h1>Why Do We<br><span>Fall Ill?</span></h1>
+  <p>An interactive, comprehensive study guide covering health, disease, pathogens, immunity, and prevention — with live simulations and diagrams.</p>
+  <div class="nav-pills">
+    <a class="nav-pill" href="#health">Health & Disease</a>
+    <a class="nav-pill" href="#types">Disease Types</a>
+    <a class="nav-pill" href="#pathogens">Pathogens</a>
+    <a class="nav-pill" href="#body">Body Response</a>
+    <a class="nav-pill" href="#treatment">Treatment</a>
+    <a class="nav-pill" href="#prevention">Prevention</a>
+    <a class="nav-pill" href="#sim">Immune Sim</a>
+    <a class="nav-pill" href="#quiz">Quiz</a>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</section>
+
+<div class="container">
+
+<!-- 1. HEALTH & DISEASE -->
+<section class="section" id="health">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Health & Its Dimensions</h2>
+  </div>
+
+  <div class="theory-block">
+    <div class="def-pill">WHO Definition</div>
+    <p><strong>Health</strong> is a state of complete physical, mental, and social well-being — and not merely the absence of disease or infirmity.</p>
+  </div>
+
+  <div class="grid-3" style="margin-top:1.5rem">
+    <div class="card">
+      <div class="def-pill">Physical</div>
+      <h3>Body Health</h3>
+      <p style="color:var(--muted);font-size:0.9rem">Proper functioning of all organs, absence of disease, fitness of body systems.</p>
+    </div>
+    <div class="card">
+      <div class="def-pill purple">Mental</div>
+      <h3>Mind Health</h3>
+      <p style="color:var(--muted);font-size:0.9rem">Emotional balance, psychological stability, ability to cope with stress.</p>
+    </div>
+    <div class="card">
+      <div class="def-pill yellow">Social</div>
+      <h3>Social Health</h3>
+      <p style="color:var(--muted);font-size:0.9rem">Good relationships, community harmony, social equality and sanitation.</p>
+    </div>
+  </div>
+
+  <!-- Health Spectrum Interactive -->
+  <div style="margin-top:2.5rem" id="health-spectrum">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem">Interactive: Health Spectrum</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem">Drag the slider to explore different states on the health continuum</p>
+    <input type="range" min="0" max="100" value="80" class="spectrum-slider" id="healthSlider">
+    <div class="spectrum-labels">
+      <span>⚠ Critical Illness</span>
+      <span>Recovering</span>
+      <span>✓ Optimal Health</span>
+    </div>
+    <div id="spectrum-info">
+      <strong style="color:var(--accent)">Optimal Health</strong>
+      <p style="margin-top:0.4rem;font-size:0.9rem;color:var(--muted)">All three dimensions — physical, mental, social — are in balance. Individual and community hygiene are maintained. Good public sanitation and social equality support this state.</p>
+    </div>
+  </div>
+
+  <div class="theory-block" style="margin-top:2rem">
+    <div class="def-pill red">Key Distinction</div>
+    <p><strong>Disease</strong> = when the body or its parts fail to function normally due to a specific cause. <br>
+    <strong>Symptoms</strong> = subjective feelings reported by patient (headache, pain, fever). <br>
+    <strong>Signs</strong> = objective evidence observed by a doctor (swelling, lab reports, fever measurement).</p>
+  </div>
+
+  <div style="margin-top:2rem">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem">Factors Affecting Community Health</h3>
+    <div class="grid-2">
+      <div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot"></div><strong>Public Sanitation</strong> — Clean water supply, proper sewage disposal, waste management</div>
+          <div class="timeline-item"><div class="timeline-dot yellow"></div><strong>Social Equality</strong> — Access to healthcare, education, nutrition for all</div>
+          <div class="timeline-item"><div class="timeline-dot purple"></div><strong>Community Hygiene</strong> — Shared spaces, markets, schools free of disease vectors</div>
+          <div class="timeline-item"><div class="timeline-dot red"></div><strong>Individual Behavior</strong> — Personal cleanliness, diet, exercise, mental wellness</div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--surface2)">
+        <p style="font-size:0.9rem;color:var(--muted)">💡 <strong style="color:var(--text)">Key insight:</strong> Individual health is deeply interconnected with community health. Even a perfectly healthy individual living in an unhygienic community is at high risk of disease.</p>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.75rem">Example: A clean person drinking contaminated water from a public supply will still fall ill. Community-level interventions are as important as individual habits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TYPES OF DISEASE -->
+<section class="section" id="types">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Types of Disease</h2>
+  </div>
+
+  <!-- Acute vs Chronic Toggle -->
+  <div class="compare-toggle" id="acuteChronicToggle">
+    <div class="ctab active" onclick="switchCompare('acute')">Acute Disease</div>
+    <div class="ctab" onclick="switchCompare('chronic')">Chronic Disease</div>
+  </div>
+
+  <div id="compare-acute" class="compare-panel">
+    <div class="grid-2">
+      <div>
+        <div class="theory-block">
+          <div class="def-pill">Acute Disease</div>
+          <p>Develops <strong>rapidly</strong>, lasts for a <strong>short duration</strong>. Generally does not cause long-term deterioration of health unless complications arise.</p>
+        </div>
+        <div style="margin-top:1rem">
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">EXAMPLES:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Common Cold</span>
+            <span class="disease-tag">Influenza (Flu)</span>
+            <span class="disease-tag">Cholera</span>
+            <span class="disease-tag">Food Poisoning</span>
+            <span class="disease-tag">Typhoid</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ff6b6b"/>
+              <stop offset="1" stop-color="#00d4aa"/>
+            </linearGradient>
+          </defs>
+          <text x="10" y="20" fill="#6b7a99" font-size="10" font-family="DM Mono,monospace">SEVERITY</text>
+          <line x1="20" y1="140" x2="260" y2="140" stroke="#1e2d45" stroke-width="1"/>
+          <line x1="20" y1="30" x2="20" y2="140" stroke="#1e2d45" stroke-width="1"/>
+          <path d="M 30 130 L 80 40 L 130 35 L 180 80 L 230 125 L 260 130" fill="none" stroke="url(#ag)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="130" cy="35" r="4" fill="#ff6b6b"/>
+          <text x="110" y="28" fill="#ff6b6b" font-size="9">PEAK</text>
+          <text x="15" y="155" fill="#6b7a99" font-size="9">onset</text>
+          <text x="240" y="155" fill="#6b7a99" font-size="9">days</text>
+          <text x="8" y="144" fill="#6b7a99" font-size="9">low</text>
+          <text x="8" y="38" fill="#6b7a99" font-size="9">high</text>
+        </svg>
+        <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin-top:0.5rem">Severity profile: sharp rise and quick resolution</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="compare-chronic" class="compare-panel" style="display:none">
+    <div class="grid-2">
+      <div>
+        <div class="theory-block red">
+          <div class="def-pill red">Chronic Disease</div>
+          <p>Develops <strong>slowly over time</strong>, lasts for <strong>months to years or a lifetime</strong>. Causes significant long-term damage, depletes vitality, and hampers normal functioning.</p>
+        </div>
+        <div style="margin-top:1rem">
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">EXAMPLES:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Tuberculosis (TB)</span>
+            <span class="disease-tag">Elephantiasis</span>
+            <span class="disease-tag">Diabetes</span>
+            <span class="disease-tag">Cancer</span>
+            <span class="disease-tag">Arthritis</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <text x="10" y="20" fill="#6b7a99" font-size="10" font-family="DM Mono,monospace">SEVERITY</text>
+          <line x1="20" y1="140" x2="260" y2="140" stroke="#1e2d45" stroke-width="1"/>
+          <line x1="20" y1="30" x2="20" y2="140" stroke="#1e2d45" stroke-width="1"/>
+          <path d="M 30 130 L 70 120 L 110 105 L 150 85 L 190 65 L 230 52 L 260 48" fill="none" stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 30 130 L 260 48 L 260 140 L 30 140 Z" fill="rgba(255,107,107,0.06)"/>
+          <text x="15" y="155" fill="#6b7a99" font-size="9">onset</text>
+          <text x="230" y="155" fill="#6b7a99" font-size="9">months/years</text>
+          <text x="8" y="144" fill="#6b7a99" font-size="9">low</text>
+          <text x="8" y="38" fill="#6b7a99" font-size="9">high</text>
+        </svg>
+        <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin-top:0.5rem">Severity profile: gradual progressive deterioration</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infectious vs Non-Infectious -->
+  <div style="margin-top:3rem">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem">Infectious vs Non-Infectious Diseases</h3>
+    <div class="grid-2">
+      <div class="card">
+        <div class="def-pill red">Infectious</div>
+        <h3>Infectious Diseases</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem">Caused by external biological agents (pathogens/microbes). Can spread from one person to another within a community.</p>
+        <div style="margin-top:1rem;font-size:0.88rem">
+          <p>→ Caused by <strong>bacteria, viruses, fungi, protozoa, helminths</strong></p>
+          <p style="color:var(--muted)">Examples: Cholera, Malaria, Tuberculosis, COVID-19</p>
+        </div>
+        <div class="badge badge-red" style="margin-top:1rem">Communicable</div>
+      </div>
+      <div class="card">
+        <div class="def-pill purple">Non-Infectious</div>
+        <h3>Non-Infectious Diseases</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem">Caused by internal, metabolic, genetic, or lifestyle factors. Do NOT spread from person to person.</p>
+        <div style="margin-top:1rem;font-size:0.88rem">
+          <p>→ Caused by <strong>genetic defects, metabolic disorders, lifestyle</strong></p>
+          <p style="color:var(--muted)">Examples: High BP, Diabetes, certain Cancers, Heart disease</p>
+        </div>
+        <div class="badge badge-purple" style="margin-top:1rem">Non-Communicable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PATHOGENS -->
+<section class="section" id="pathogens">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Pathogenic Microbes</h2>
+  </div>
+
+  <div class="theory-block">
+    <div class="def-pill">Definition</div>
+    <p><strong>Pathogens</strong> are disease-causing microorganisms (microbes) that invade the body and disrupt normal functioning. They include viruses, bacteria, fungi, protozoa, and helminths (worms).</p>
+  </div>
+
+  <div style="margin-top:2rem">
+    <div class="pathogen-tabs" id="pathogenTabs">
+      <div class="ptab active" onclick="switchPathogen('virus')">🦠 Viruses</div>
+      <div class="ptab" onclick="switchPathogen('bacteria')">🔬 Bacteria</div>
+      <div class="ptab" onclick="switchPathogen('protozoa')">🔴 Protozoa</div>
+      <div class="ptab" onclick="switchPathogen('fungi')">🍄 Fungi</div>
+      <div class="ptab" onclick="switchPathogen('helminths')">🪱 Helminths</div>
+    </div>
+
+    <!-- VIRUS -->
+    <div class="pathogen-content active" id="path-virus">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif">Viruses</h3>
+          <div class="theory-block" style="margin-top:0.75rem">
+            <p style="font-size:0.9rem">Viruses are <strong>non-cellular</strong> entities. They have no independent metabolic machinery and must hijack host cells to replicate. This makes them very difficult to treat — anti-viral drugs must target virus-specific pathways without harming host cells.</p>
+          </div>
+          <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">DISEASES CAUSED:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Common Cold</span>
+            <span class="disease-tag">Influenza</span>
+            <span class="disease-tag">Dengue Fever</span>
+            <span class="disease-tag">Chickenpox</span>
+            <span class="disease-tag">AIDS (HIV)</span>
+          </div>
+          <div class="theory-block yellow" style="margin-top:1rem">
+            <div class="def-pill yellow">Why hard to treat?</div>
+            <p style="font-size:0.9rem">Viruses use the host cell's own ribosomes, energy, and materials to replicate. Any drug targeting these processes would also damage healthy human cells. This is why antibiotics do NOT work against viruses.</p>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:240px;display:block;margin:auto">
+            <circle cx="120" cy="120" r="60" fill="rgba(255,107,107,0.1)" stroke="#ff6b6b" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="40" fill="rgba(255,107,107,0.15)" stroke="#ff6b6b" stroke-width="1"/>
+            <!-- spikes -->
+            <g stroke="#ff6b6b" stroke-width="2" fill="#ff6b6b">
+              <line x1="120" y1="60" x2="120" y2="48"/><circle cx="120" cy="45" r="4"/>
+              <line x1="160" y1="80" x2="169" y2="71"/><circle cx="172" cy="68" r="4"/>
+              <line x1="180" y1="120" x2="192" y2="120"/><circle cx="195" cy="120" r="4"/>
+              <line x1="160" y1="160" x2="169" y2="169"/><circle cx="172" cy="172" r="4"/>
+              <line x1="120" y1="180" x2="120" y2="192"/><circle cx="120" cy="195" r="4"/>
+              <line x1="80" y1="160" x2="71" y2="169"/><circle cx="68" cy="172" r="4"/>
+              <line x1="60" y1="120" x2="48" y2="120"/><circle cx="45" cy="120" r="4"/>
+              <line x1="80" y1="80" x2="71" y2="71"/><circle cx="68" cy="68" r="4"/>
+            </g>
+            <!-- RNA -->
+            <path d="M 100 105 Q 120 90 140 105 Q 120 120 100 135 Q 120 150 140 135" fill="none" stroke="#ffd166" stroke-width="2"/>
+            <text x="106" y="125" fill="#ffd166" font-size="10" font-family="DM Mono,monospace">RNA</text>
+            <text x="92" y="230" fill="#6b7a99" font-size="10" font-family="DM Sans,sans-serif" text-anchor="middle">Virus Structure</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACTERIA -->
+    <div class="pathogen-content" id="path-bacteria">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif">Bacteria</h3>
+          <div class="theory-block" style="margin-top:0.75rem">
+            <p style="font-size:0.9rem">Bacteria are single-celled prokaryotes with their own metabolic machinery. They have cell walls made of <strong>peptidoglycan</strong>. This provides an excellent drug target unique to bacteria — <strong>antibiotics</strong> block cell-wall synthesis without harming human cells.</p>
+          </div>
+          <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">DISEASES CAUSED:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Typhoid</span>
+            <span class="disease-tag">Cholera</span>
+            <span class="disease-tag">Tuberculosis</span>
+            <span class="disease-tag">Anthrax</span>
+            <span class="disease-tag">Acne</span>
+          </div>
+          <div class="theory-block" style="margin-top:1rem">
+            <div class="def-pill">How Antibiotics Work</div>
+            <p style="font-size:0.9rem">Antibiotics like penicillin target biochemical pathways that are <strong>unique to bacteria</strong> — especially cell-wall synthesis. Since human cells don't have cell walls, these drugs selectively kill bacteria without harming the patient.</p>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:240px;display:block;margin:auto">
+            <!-- Rod-shaped bacteria -->
+            <ellipse cx="120" cy="120" rx="45" ry="75" fill="rgba(0,212,170,0.1)" stroke="#00d4aa" stroke-width="1.5"/>
+            <!-- Cell wall layer -->
+            <ellipse cx="120" cy="120" rx="50" ry="80" fill="none" stroke="rgba(0,212,170,0.4)" stroke-width="2" stroke-dasharray="4 2"/>
+            <!-- DNA -->
+            <ellipse cx="120" cy="115" rx="20" ry="10" fill="none" stroke="#ffd166" stroke-width="1.5"/>
+            <text x="104" y="119" fill="#ffd166" font-size="9" font-family="DM Mono,monospace">DNA</text>
+            <!-- Flagella -->
+            <path d="M 120 45 Q 140 25 130 10" fill="none" stroke="#00d4aa" stroke-width="1.5"/>
+            <path d="M 120 195 Q 100 215 110 230" fill="none" stroke="#00d4aa" stroke-width="1.5"/>
+            <!-- Ribosomes -->
+            <circle cx="100" cy="100" r="4" fill="#ff6b6b"/><circle cx="140" cy="130" r="4" fill="#ff6b6b"/>
+            <circle cx="105" cy="145" r="4" fill="#ff6b6b"/><circle cx="135" cy="95" r="4" fill="#ff6b6b"/>
+            <text x="56" y="232" fill="#6b7a99" font-size="10" font-family="DM Sans,sans-serif">Bacterium (Rod / Bacillus)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROTOZOA -->
+    <div class="pathogen-content" id="path-protozoa">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif">Protozoa</h3>
+          <div class="theory-block purple" style="margin-top:0.75rem">
+            <p style="font-size:0.9rem">Protozoa are single-celled eukaryotic organisms. Some are parasitic and cause serious diseases. They often rely on <strong>vectors</strong> (intermediate hosts like mosquitoes) for transmission.</p>
+          </div>
+          <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">DISEASES CAUSED:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Malaria (Plasmodium)</span>
+            <span class="disease-tag">Kala-azar (Leishmania)</span>
+            <span class="disease-tag">Amoebic Dysentery</span>
+          </div>
+          <div class="theory-block" style="margin-top:1rem">
+            <div class="def-pill">Malaria Lifecycle</div>
+            <p style="font-size:0.9rem"><strong>Plasmodium</strong> is the malarial parasite. It enters the human body through the bite of a female <em>Anopheles</em> mosquito. It attacks and destroys RBCs, causing fever, chills, and anaemia.</p>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:240px;display:block;margin:auto">
+            <!-- Lifecycle circle -->
+            <circle cx="120" cy="120" r="80" fill="none" stroke="#1e2d45" stroke-width="1" stroke-dasharray="6 3"/>
+            <!-- Mosquito -->
+            <g transform="translate(30,30)">
+              <ellipse cx="15" cy="20" rx="8" ry="12" fill="rgba(167,139,250,0.3)" stroke="#a78bfa" stroke-width="1"/>
+              <line x1="15" y1="8" x2="15" y2="0" stroke="#a78bfa" stroke-width="1.5"/>
+              <path d="M 7 15 L -5 8 M 23 15 L 35 8" stroke="#a78bfa" stroke-width="1"/>
+              <text x="-8" y="45" fill="#a78bfa" font-size="8">Mosquito</text>
+            </g>
+            <!-- Plasmodium -->
+            <g transform="translate(175,30)">
+              <path d="M 15 5 Q 30 15 15 30 Q 0 15 15 5Z" fill="rgba(255,107,107,0.3)" stroke="#ff6b6b" stroke-width="1"/>
+              <text x="0" y="45" fill="#ff6b6b" font-size="8">Plasmodium</text>
+            </g>
+            <!-- Human -->
+            <g transform="translate(175,170)">
+              <circle cx="15" cy="5" r="8" fill="rgba(0,212,170,0.2)" stroke="#00d4aa" stroke-width="1"/>
+              <line x1="15" y1="13" x2="15" y2="30" stroke="#00d4aa" stroke-width="1.5"/>
+              <line x1="5" y1="20" x2="25" y2="20" stroke="#00d4aa" stroke-width="1"/>
+              <text x="0" y="45" fill="#00d4aa" font-size="8">Human</text>
+            </g>
+            <!-- RBC -->
+            <g transform="translate(30,170)">
+              <ellipse cx="15" cy="15" rx="14" ry="10" fill="rgba(255,107,107,0.2)" stroke="#ff6b6b" stroke-width="1"/>
+              <text x="-5" y="35" fill="#ff6b6b" font-size="8">RBC attack</text>
+            </g>
+            <!-- Arrows -->
+            <path d="M 90 55 Q 120 40 150 55" fill="none" stroke="#ffd166" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M 185 115 Q 200 120 190 155" fill="none" stroke="#ffd166" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M 150 190 Q 120 205 90 190" fill="none" stroke="#ffd166" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M 55 155 Q 40 120 55 85" fill="none" stroke="#ffd166" stroke-width="1.5" marker-end="url(#arr)"/>
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
+                <path d="M 0 0 L 4 2 L 0 4" stroke="#ffd166" stroke-width="1" fill="none"/>
+              </marker>
+            </defs>
+            <text x="120" y="128" fill="#ffd166" font-size="9" text-anchor="middle" font-family="DM Mono,monospace">LIFECYCLE</text>
+            <text x="120" y="255" fill="#6b7a99" font-size="10" text-anchor="middle" font-family="DM Sans,sans-serif">Malaria Transmission Cycle</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUNGI -->
+    <div class="pathogen-content" id="path-fungi">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif">Fungi</h3>
+          <div class="theory-block yellow" style="margin-top:0.75rem">
+            <p style="font-size:0.9rem">Fungi are eukaryotic organisms. Pathogenic fungi usually cause <strong>superficial (skin/surface) infections</strong>. They thrive in warm, moist environments and spread through direct contact or contaminated surfaces.</p>
+          </div>
+          <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">DISEASES CAUSED:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Ringworm (Tinea)</span>
+            <span class="disease-tag">Athlete's Foot</span>
+            <span class="disease-tag">Candidiasis</span>
+            <span class="disease-tag">Skin Infections</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:180px">
+            <!-- Fungal hyphae -->
+            <path d="M 100 160 L 100 100 Q 90 80 70 70 Q 50 60 45 40" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+            <path d="M 100 100 Q 110 85 130 80 Q 150 75 160 55" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+            <path d="M 100 130 Q 75 120 60 100 Q 45 80 40 65" fill="none" stroke="#ffd166" stroke-width="2"/>
+            <path d="M 100 115 Q 125 110 145 95 Q 160 82 165 70" fill="none" stroke="#ffd166" stroke-width="2"/>
+            <!-- Spores -->
+            <circle cx="45" cy="37" r="6" fill="rgba(255,209,102,0.4)" stroke="#ffd166" stroke-width="1.5"/>
+            <circle cx="160" cy="52" r="6" fill="rgba(255,209,102,0.4)" stroke="#ffd166" stroke-width="1.5"/>
+            <circle cx="40" cy="62" r="5" fill="rgba(255,209,102,0.4)" stroke="#ffd166" stroke-width="1.5"/>
+            <circle cx="165" cy="67" r="5" fill="rgba(255,209,102,0.4)" stroke="#ffd166" stroke-width="1.5"/>
+            <!-- Ground -->
+            <rect x="20" y="160" width="160" height="5" fill="rgba(255,209,102,0.1)" rx="2"/>
+            <text x="60" y="185" fill="#6b7a99" font-size="10" font-family="DM Sans,sans-serif">Fungal Hyphae</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- HELMINTHS -->
+    <div class="pathogen-content" id="path-helminths">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif">Helminths (Worms)</h3>
+          <div class="theory-block red" style="margin-top:0.75rem">
+            <p style="font-size:0.9rem">Helminths are multicellular parasitic worms. They are the largest of all pathogens. They live as parasites inside the host body, absorbing nutrients and causing tissue damage.</p>
+          </div>
+          <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem">DISEASES CAUSED:</p>
+          <div class="disease-tags">
+            <span class="disease-tag">Elephantiasis (filarial worm)</span>
+            <span class="disease-tag">Intestinal Roundworm</span>
+            <span class="disease-tag">Pinworm</span>
+            <span class="disease-tag">Tapeworm</span>
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface2)">
+          <h4 style="color:var(--accent2);margin-bottom:0.75rem">Elephantiasis</h4>
+          <p style="font-size:0.9rem;color:var(--muted)">Caused by filarial worms transmitted by mosquito bites. The worm blocks lymphatic vessels, causing extreme swelling of limbs and other body parts. It is a chronic disease.</p>
+          <div style="margin-top:1rem;padding:0.75rem;background:var(--surface);border-radius:8px;font-size:0.85rem">
+            <p><strong>Vector:</strong> Culex mosquito</p>
+            <p style="color:var(--muted)"><strong>Pathogen:</strong> Wuchereria bancrofti</p>
+            <p style="color:var(--muted)"><strong>Effect:</strong> Lymphatic blockage → massive edema</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pathogen Summary Table -->
+  <div style="margin-top:3rem">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem">Quick Reference: Pathogen Classification</h3>
+    <div style="overflow-x:auto">
+      <table class="styled-table">
+        <thead><tr>
+          <th>Pathogen</th><th>Type</th><th>Key Diseases</th><th>Treatment Approach</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-red">Virus</span></td><td>Non-cellular, intracellular</td><td>Common cold, Influenza, Dengue, Chickenpox, AIDS</td><td>Antiviral drugs (limited); Vaccines for prevention</td></tr>
+          <tr><td><span class="badge badge-green">Bacteria</span></td><td>Prokaryotic, single-celled</td><td>Typhoid, Cholera, TB, Anthrax, Acne</td><td>Antibiotics (cell-wall synthesis inhibitors)</td></tr>
+          <tr><td><span class="badge badge-purple">Protozoa</span></td><td>Eukaryotic, single-celled</td><td>Malaria, Kala-azar, Amoebic Dysentery</td><td>Anti-protozoal drugs; Vector control</td></tr>
+          <tr><td><span class="badge badge-yellow">Fungi</span></td><td>Eukaryotic, multi/single-celled</td><td>Ringworm, Skin infections</td><td>Anti-fungal creams/medicines</td></tr>
+          <tr><td><span class="badge badge-red">Helminths</span></td><td>Multicellular worms</td><td>Elephantiasis, Roundworm, Pinworm</td><td>Anti-helminthic drugs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BODY RESPONSE / TARGET ORGANS -->
+<section class="section" id="body">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Body Response to Infection</h2>
+  </div>
+
+  <div class="theory-block">
+    <p>When a microbe enters the body, it <strong>targets specific organs or tissues</strong>. The body responds through various defence mechanisms. The location of infection determines the symptoms experienced.</p>
+  </div>
+
+  <div style="margin-top:2rem">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem">Organ Targets — Click an organ to explore</h3>
+    <div class="body-diagram">
+      <div class="body-svg-wrap">
+        <svg viewBox="0 0 200 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:200px">
+          <!-- Body outline -->
+          <ellipse cx="100" cy="40" rx="28" ry="35" fill="rgba(30,45,69,0.8)" stroke="#1e2d45" stroke-width="1.5"/>
+          <rect x="68" y="74" width="64" height="120" rx="10" fill="rgba(30,45,69,0.8)" stroke="#1e2d45" stroke-width="1.5"/>
+          <rect x="30" y="80" width="38" height="90" rx="10" fill="rgba(30,45,69,0.6)" stroke="#1e2d45" stroke-width="1.2"/>
+          <rect x="132" y="80" width="38" height="90" rx="10" fill="rgba(30,45,69,0.6)" stroke="#1e2d45" stroke-width="1.2"/>
+          <rect x="65" y="192" width="30" height="120" rx="8" fill="rgba(30,45,69,0.8)" stroke="#1e2d45" stroke-width="1.5"/>
+          <rect x="105" y="192" width="30" height="120" rx="8" fill="rgba(30,45,69,0.8)" stroke="#1e2d45" stroke-width="1.5"/>
+
+          <!-- Lungs (clickable) -->
+          <g class="organ-btn" onclick="showOrgan('lungs')" id="btn-lungs">
+            <ellipse cx="83" cy="105" rx="14" ry="22" fill="rgba(0,212,170,0.2)" stroke="#00d4aa" stroke-width="1.5"/>
+            <ellipse cx="117" cy="105" rx="14" ry="22" fill="rgba(0,212,170,0.2)" stroke="#00d4aa" stroke-width="1.5"/>
+          </g>
+          <!-- Heart (clickable) -->
+          <g class="organ-btn" onclick="showOrgan('heart')" id="btn-heart">
+            <path d="M 100 108 C 100 102 92 96 86 102 C 80 108 80 115 100 128 C 120 115 120 108 114 102 C 108 96 100 102 100 108Z" fill="rgba(255,107,107,0.3)" stroke="#ff6b6b" stroke-width="1.5"/>
+          </g>
+          <!-- Brain (clickable) -->
+          <g class="organ-btn" onclick="showOrgan('brain')" id="btn-brain">
+            <ellipse cx="100" cy="32" rx="22" ry="20" fill="rgba(167,139,250,0.25)" stroke="#a78bfa" stroke-width="1.5"/>
+          </g>
+          <!-- Intestines (clickable) -->
+          <g class="organ-btn" onclick="showOrgan('intestines')" id="btn-intestines">
+            <ellipse cx="100" cy="160" rx="20" ry="18" fill="rgba(255,209,102,0.2)" stroke="#ffd166" stroke-width="1.5"/>
+          </g>
+          <!-- Liver (clickable) -->
+          <g class="organ-btn" onclick="showOrgan('liver')" id="btn-liver">
+            <path d="M 95 142 Q 80 138 78 148 Q 76 158 90 160 Q 100 162 100 155 Q 100 145 95 142Z" fill="rgba(255,107,107,0.2)" stroke="#ff6b6b" stroke-width="1.2"/>
+          </g>
+
+          <!-- Labels -->
+          <text x="45" y="90" fill="#a78bfa" font-size="8" font-family="DM Sans">Brain</text>
+          <text x="34" y="108" fill="#00d4aa" font-size="8" font-family="DM Sans">Lungs</text>
+          <text x="116" y="120" fill="#ff6b6b" font-size="8" font-family="DM Sans">Heart</text>
+          <text x="72" y="180" fill="#ffd166" font-size="8" font-family="DM Sans">Intestine</text>
+          <text x="55" y="155" fill="#ff6b6b" font-size="8" font-family="DM Sans">Liver</text>
+          <text x="55" y="10" fill="#6b7a99" font-size="9" font-family="DM Sans" text-anchor="middle">← tap an organ</text>
+        </svg>
+      </div>
+      <div class="body-info">
+        <div id="organ-default" class="organ-detail active">
+          <p style="color:var(--muted)">Click on an organ in the diagram to learn about which pathogens target it and what symptoms arise.</p>
+        </div>
+        <div class="organ-detail" id="organ-lungs">
+          <div class="def-pill">Respiratory System</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:0.5rem 0">Lungs</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">The lungs are a common entry point for airborne pathogens transmitted via droplets when an infected person coughs or sneezes.</p>
+          <div style="margin-top:0.75rem;font-size:0.88rem">
+            <p>🦠 <strong>Pathogens:</strong> Mycobacterium tuberculosis, Influenza virus, Streptococcus</p>
+            <p style="color:var(--muted);margin-top:0.4rem">⚠ <strong>Symptoms:</strong> Cough, difficulty breathing, chest pain, fever</p>
+            <p style="color:var(--muted);margin-top:0.4rem">🔬 <strong>Diseases:</strong> Tuberculosis (TB), Pneumonia, COVID-19</p>
+          </div>
+          <div class="theory-block" style="margin-top:0.75rem">
+            <p style="font-size:0.85rem">TB bacteria can remain dormant for years inside lung tissue before becoming active. This makes it one of the most persistent infectious diseases.</p>
+          </div>
+        </div>
+        <div class="organ-detail" id="organ-brain">
+          <div class="def-pill purple">Nervous System</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:0.5rem 0">Brain</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">Brain infections are particularly dangerous because the blood-brain barrier makes drug delivery difficult.</p>
+          <div style="margin-top:0.75rem;font-size:0.88rem">
+            <p>🦠 <strong>Pathogens:</strong> Neisseria meningitidis (bacteria), Rabies virus, Japanese Encephalitis virus</p>
+            <p style="color:var(--muted);margin-top:0.4rem">⚠ <strong>Symptoms:</strong> Severe headache, neck stiffness, confusion, high fever</p>
+            <p style="color:var(--muted);margin-top:0.4rem">🔬 <strong>Diseases:</strong> Meningitis, Encephalitis, Rabies</p>
+          </div>
+        </div>
+        <div class="organ-detail" id="organ-heart">
+          <div class="def-pill red">Cardiovascular</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:0.5rem 0">Heart</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">The heart can be infected directly or damaged by toxins produced by pathogens elsewhere in the body.</p>
+          <div style="margin-top:0.75rem;font-size:0.88rem">
+            <p>🦠 <strong>Pathogens:</strong> Streptococcus pyogenes, Coxsackievirus</p>
+            <p style="color:var(--muted);margin-top:0.4rem">⚠ <strong>Symptoms:</strong> Chest pain, irregular heartbeat, shortness of breath</p>
+            <p style="color:var(--muted);margin-top:0.4rem">🔬 <strong>Diseases:</strong> Rheumatic fever, Endocarditis, Myocarditis</p>
+          </div>
+        </div>
+        <div class="organ-detail" id="organ-intestines">
+          <div class="def-pill yellow">Digestive System</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:0.5rem 0">Intestines</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">The gut is exposed to pathogens through contaminated food and water — a major route of infection in areas with poor sanitation.</p>
+          <div style="margin-top:0.75rem;font-size:0.88rem">
+            <p>🦠 <strong>Pathogens:</strong> Vibrio cholerae, Salmonella typhi, Entamoeba, helminths</p>
+            <p style="color:var(--muted);margin-top:0.4rem">⚠ <strong>Symptoms:</strong> Diarrhoea, vomiting, cramps, dehydration</p>
+            <p style="color:var(--muted);margin-top:0.4rem">🔬 <strong>Diseases:</strong> Cholera, Typhoid, Amoebic Dysentery, Worm infestations</p>
+          </div>
+        </div>
+        <div class="organ-detail" id="organ-liver">
+          <div class="def-pill red">Hepatic System</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:0.5rem 0">Liver</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">The liver filters blood and is vulnerable to blood-borne pathogens. Malarial parasites specifically target liver cells in early stages.</p>
+          <div style="margin-top:0.75rem;font-size:0.88rem">
+            <p>🦠 <strong>Pathogens:</strong> Plasmodium (malaria), Hepatitis A, B, C viruses</p>
+            <p style="color:var(--muted);margin-top:0.4rem">⚠ <strong>Symptoms:</strong> Jaundice (yellowing), fever, abdominal pain, fatigue</p>
+            <p style="color:var(--muted);margin-top:0.4rem">🔬 <strong>Diseases:</strong> Malaria, Hepatitis, Liver cirrhosis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TREATMENT -->
+<section class="section" id="treatment">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Treatment of Diseases</h2>
+  </div>
+
+  <div class="theory-block">
+    <div class="def-pill">Two-Step Approach</div>
+    <p>Treatment of infectious disease involves two principal steps working together: <strong>(1) Symptom relief</strong> and <strong>(2) Eliminating the pathogen</strong>.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.5rem">
+    <div class="card">
+      <div class="def-pill">Step 1</div>
+      <h3>Symptomatic Relief</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-top:0.5rem">Medicines that reduce discomfort caused by symptoms such as pain, fever, inflammation, and dehydration. This makes the patient comfortable while the immune system or drugs fight the pathogen.</p>
+      <div style="margin-top:1rem;padding:0.75rem;background:var(--surface2);border-radius:8px;font-size:0.85rem">
+        <p>→ Pain killers (analgesics)</p>
+        <p style="color:var(--muted)">→ Antipyretics (fever reducers)</p>
+        <p style="color:var(--muted)">→ Anti-inflammatory drugs</p>
+        <p style="color:var(--muted)">→ ORS (Oral Rehydration Solution)</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="def-pill red">Step 2</div>
+      <h3>Killing the Pathogen</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-top:0.5rem">Drugs that specifically target and destroy the disease-causing agent. The key is selectivity — targeting the microbe without harming host cells.</p>
+      <div style="margin-top:1rem;padding:0.75rem;background:var(--surface2);border-radius:8px;font-size:0.85rem">
+        <p>→ <strong>Antibiotics</strong> for bacterial infections</p>
+        <p style="color:var(--muted)">→ <strong>Antivirals</strong> for viral infections</p>
+        <p style="color:var(--muted)">→ <strong>Anti-protozoals</strong> for malaria etc.</p>
+        <p style="color:var(--muted)">→ <strong>Anti-fungals</strong> for fungal diseases</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem">Antibiotics: The Bacteria-Killer</h3>
+    <div class="grid-2">
+      <div>
+        <div class="theory-block">
+          <div class="def-pill">How Antibiotics Work</div>
+          <p style="font-size:0.9rem">Antibiotics block biochemical pathways that are <strong>unique to bacteria</strong>. The most famous example is inhibiting <strong>cell-wall synthesis</strong> (peptidoglycan layer). Since human cells have no cell wall, we are unharmed.</p>
+        </div>
+        <div class="theory-block red" style="margin-top:1rem">
+          <div class="def-pill red">Why NOT for Viruses?</div>
+          <p style="font-size:0.9rem">Viruses have no cell wall and no independent metabolism. They use the host cell's own machinery. There's no exclusive viral pathway to block without also harming human cells. This is why antibiotics are <strong>completely ineffective</strong> against viral infections like the common cold.</p>
+        </div>
+      </div>
+      <div>
+        <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <!-- Bacterium -->
+          <ellipse cx="80" cy="110" rx="40" ry="65" fill="rgba(0,212,170,0.08)" stroke="#00d4aa" stroke-width="1.5"/>
+          <!-- Cell wall highlight -->
+          <ellipse cx="80" cy="110" rx="44" ry="69" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="0 0" opacity="0.8"/>
+          <text x="80" y="50" fill="#ffd166" font-size="9" text-anchor="middle" font-family="DM Mono,monospace">CELL WALL</text>
+          <text x="80" y="115" fill="#00d4aa" font-size="8" text-anchor="middle" font-family="DM Sans">bacterium</text>
+
+          <!-- Antibiotic -->
+          <g transform="translate(180,90)">
+            <rect x="0" y="0" width="50" height="20" rx="4" fill="rgba(255,107,107,0.2)" stroke="#ff6b6b" stroke-width="1.5"/>
+            <text x="25" y="14" fill="#ff6b6b" font-size="8" text-anchor="middle" font-family="DM Mono,monospace">ANTIBIOTIC</text>
+          </g>
+
+          <!-- Arrow to cell wall -->
+          <path d="M 178 100 L 128 100" fill="none" stroke="#ff6b6b" stroke-width="1.5" marker-end="url(#redarr)"/>
+          <defs>
+            <marker id="redarr" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
+              <path d="M 0 0 L 6 2 L 0 4 Z" fill="#ff6b6b"/>
+            </marker>
+          </defs>
+
+          <!-- X mark on wall -->
+          <text x="127" y="106" fill="#ff6b6b" font-size="14" font-weight="bold">✕</text>
+          <text x="130" y="125" fill="#ff6b6b" font-size="8" font-family="DM Sans">blocks wall synthesis</text>
+
+          <!-- Crumbling bacterium -->
+          <ellipse cx="80" cy="170" rx="35" ry="25" fill="rgba(255,107,107,0.1)" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4 2"/>
+          <text x="80" y="175" fill="#ff6b6b" font-size="8" text-anchor="middle" font-family="DM Sans">bacteria killed 💀</text>
+          <path d="M 80 146 L 80 156" fill="none" stroke="#ffd166" stroke-width="1.5" marker-end="url(#yarr)"/>
+          <defs>
+            <marker id="yarr" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
+              <path d="M 0 0 L 6 2 L 0 4 Z" fill="#ffd166"/>
+            </marker>
+          </defs>
+
+          <text x="130" y="200" fill="#6b7a99" font-size="9" font-family="DM Sans">Human cells: unaffected (no cell wall)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PREVENTION -->
+<section class="section" id="prevention">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Prevention of Diseases</h2>
+  </div>
+
+  <div class="theory-block">
+    <div class="def-pill">Key Principle</div>
+    <p><strong>"Prevention is better than cure."</strong> Preventing disease from occurring is far more effective, less costly, and avoids suffering compared to treating it after infection.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:2rem">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.25rem">General Prevention Methods</h3>
+      <div class="theory-block" style="margin-bottom:1rem">
+        <p style="font-size:0.9rem">These methods reduce the <strong>chance of exposure</strong> to pathogens through changes in public infrastructure and personal habits.</p>
+      </div>
+      <ul class="checklist" id="prevList">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Clean water supply</strong> — Treated, potable water eliminates waterborne diseases like cholera and typhoid</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Proper sanitation</strong> — Open-defecation-free areas, sewage treatment, waste disposal</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Reduce overcrowding</strong> — Airborne diseases spread less when people aren't packed together</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Vector control</strong> — Prevent stagnant water where mosquitoes breed (nets, insecticides)</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Personal hygiene</strong> — Regular handwashing, clean food handling, safe cooking practices</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Nutritious diet</strong> — Adequate nutrition maintains a strong immune system</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span><strong>Physical exercise</strong> — Boosts immune response and general body resilience</span></li>
+      </ul>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:0.75rem">Click items to mark as practiced</p>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.25rem">Specific Prevention: Immunisation</h3>
+      <div class="card" style="background:var(--surface2)">
+        <div class="def-pill">Vaccination</div>
+        <p style="font-size:0.9rem;margin-top:0.5rem">Vaccines introduce a <strong>safe mimic</strong> of a pathogen (killed/weakened pathogen or its antigens) into the body. The immune system responds by producing antibodies and creating <strong>memory cells</strong>. If the real pathogen attacks later, the immune response is fast and effective.</p>
+        <div style="margin-top:1rem;padding:1rem;background:var(--surface);border-radius:8px">
+          <p style="font-size:0.88rem;font-family:'DM Mono',monospace;color:var(--accent)">VACCINE → IMMUNE MEMORY → FAST RESPONSE ON REAL INFECTION</p>
+        </div>
+        <div style="margin-top:1rem;font-size:0.88rem">
+          <p>✓ <strong>Examples:</strong> BCG (TB), Polio vaccine, MMR, Hepatitis B, DPT</p>
+          <p style="color:var(--muted);margin-top:0.4rem">✓ <strong>Herd immunity:</strong> When enough people in a community are vaccinated, even unvaccinated individuals are protected because the pathogen can't find new hosts to spread to.</p>
+        </div>
+      </div>
+
+      <div class="theory-block yellow" style="margin-top:1rem">
+        <div class="def-pill yellow">Why Clean Environment Matters</div>
+        <p style="font-size:0.9rem">Dirty water, open sewage, and stagnant water are breeding grounds for pathogens and vectors. Infrastructure changes prevent diseases at the population level — more cost-effective than treating millions individually.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. IMMUNE SIMULATOR -->
+<section class="section" id="sim">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Immune System Simulator</h2>
+  </div>
+
+  <p style="color:var(--muted);margin-bottom:2rem">Adjust the parameters and watch how immune cells fight pathogens in real time. This simulates how the body defends itself against infection.</p>
+
+  <div class="immunity-sim">
+    <div class="sim-controls">
+      <div>
+        <label>Pathogen Load: <strong id="pathLoad">30</strong></label><br>
+        <input type="range" min="5" max="80" value="30" class="sim-range" id="pathogenSlider" oninput="updateSim()">
+      </div>
+      <div>
+        <label>Immune Strength: <strong id="immStr">60</strong></label><br>
+        <input type="range" min="10" max="100" value="60" class="sim-range" id="immuneSlider" oninput="updateSim()">
+      </div>
+      <div>
+        <label>Vaccination: <strong id="vaccVal">Off</strong></label><br>
+        <input type="range" min="0" max="1" step="1" value="0" class="sim-range" id="vaccSlider" oninput="updateSim()">
+      </div>
+      <button class="btn btn-primary" onclick="resetSim()">↺ Reset</button>
+      <button class="btn btn-outline" id="simToggle" onclick="toggleSim()">▶ Run</button>
+    </div>
+    <canvas id="sim-canvas" width="660" height="300"></canvas>
+    <div class="sim-legend">
+      <span><span class="leg-dot" style="background:#ff6b6b"></span>Pathogen</span>
+      <span><span class="leg-dot" style="background:#00d4aa"></span>Immune Cell</span>
+      <span><span class="leg-dot" style="background:#ffd166"></span>Antibody</span>
+      <span><span class="leg-dot" style="background:#a78bfa"></span>Memory Cell</span>
+    </div>
+    <div id="sim-status" style="margin-top:1rem;padding:1rem;background:var(--surface2);border-radius:10px;font-size:0.9rem;color:var(--muted)">
+      Press <strong style="color:var(--text)">▶ Run</strong> to start the simulation. Adjust sliders to see how pathogen load and immune strength affect the outcome.
+    </div>
+  </div>
+</section>
+
+<!-- 8. SUMMARY + QUIZ -->
+<section class="section" id="quiz">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Test Your Knowledge</h2>
+  </div>
+
+  <div class="quiz-card">
+    <div class="progress-bar" style="margin-bottom:1.5rem">
+      <div class="progress-fill" id="quizProgress" style="width:0%"></div>
+    </div>
+    <p id="quiz-counter" style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem">Question 1 of 10</p>
+    <p class="quiz-q" id="quiz-question"></p>
+    <div class="quiz-opts" id="quiz-options"></div>
+    <div class="quiz-explain" id="quiz-explain"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="quiz-next" onclick="nextQuestion()" style="display:none">Next →</button>
+      <span class="quiz-score" id="quiz-score">Score: 0 / 0</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- end container -->
+
+<footer>
+  <p>Class 9 Science · Chapter 13 · <span>Why Do We Fall Ill?</span></p>
+  <p style="margin-top:0.5rem">NCERT Curriculum Interactive Study Guide</p>
+</footer>
+
+<script>
+// ==============================
+// HEALTH SPECTRUM
+// ==============================
+const healthStates = [
+  { range: [0,20], label: "Critical Illness", color: "#ff6b6b", desc: "Severe disease state. Multiple organ systems compromised. Requires immediate medical intervention. The three dimensions of health (physical, mental, social) are all severely affected." },
+  { range: [21,40], label: "Acute Disease Phase", color: "#ff9f43", desc: "Active infection or illness. Pathogens are actively causing damage. Immune system is engaged in combat. Physical well-being significantly reduced, affecting mental and social dimensions too." },
+  { range: [41,60], label: "Recovery Phase", color: "#ffd166", desc: "Immune system gaining the upper hand. Symptoms reducing. Patient recovering but not yet at full health. Adequate rest, nutrition, and treatment support this phase." },
+  { range: [61,80], label: "Good Health", color: "#06d6a0", desc: "Normal functioning of all body systems. Physical, mental, and social well-being maintained. Community hygiene and personal habits are keeping disease at bay." },
+  { range: [81,100], label: "Optimal Health", color: "#00d4aa", desc: "All three dimensions — physical, mental, social — are in balance. Good public sanitation, social equality, and community health support optimal well-being. This is the WHO ideal." },
+];
+
+document.getElementById('healthSlider').addEventListener('input', function() {
+  const val = parseInt(this.value);
+  const state = healthStates.find(s => val >= s.range[0] && val <= s.range[1]);
+  const info = document.getElementById('spectrum-info');
+  info.innerHTML = `<strong style="color:${state.color}">${state.label}</strong><p style="margin-top:0.4rem;font-size:0.9rem;color:var(--muted)">${state.desc}</p>`;
+});
+
+// ==============================
+// DISEASE TYPE TOGGLE
+// ==============================
+function switchCompare(type) {
+  document.getElementById('compare-acute').style.display = type === 'acute' ? 'block' : 'none';
+  document.getElementById('compare-chronic').style.display = type === 'chronic' ? 'block' : 'none';
+  document.querySelectorAll('#acuteChronicToggle .ctab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 0 && type === 'acute') || (i === 1 && type === 'chronic'));
+  });
+}
+
+// ==============================
+// PATHOGEN TABS
+// ==============================
+function switchPathogen(type) {
+  document.querySelectorAll('.pathogen-content').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.getElementById('path-' + type).classList.add('active');
+  const tabs = document.querySelectorAll('#pathogenTabs .ptab');
+  const order = ['virus','bacteria','protozoa','fungi','helminths'];
+  tabs[order.indexOf(type)].classList.add('active');
+}
+
+// ==============================
+// ORGAN CLICK
+// ==============================
+function showOrgan(organ) {
+  document.querySelectorAll('.organ-detail').forEach(o => o.classList.remove('active'));
+  document.getElementById('organ-' + organ).classList.add('active');
+  document.querySelectorAll('.organ-btn').forEach(b => {
+    b.querySelectorAll('circle,ellipse,rect,path').forEach(el => { el.style.strokeWidth = '1.5px'; });
+  });
+  const btn = document.getElementById('btn-' + organ);
+  if (btn) btn.querySelectorAll('circle,ellipse,rect,path').forEach(el => { el.style.strokeWidth = '3px'; });
+}
+
+// ==============================
+// PREVENTION CHECKLIST
+// ==============================
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+}
+
+// ==============================
+// QUIZ
+// ==============================
+const quizData = [
+  { q: "According to the WHO, health is defined as:", opts: ["The absence of disease", "A state of complete physical, mental and social well-being", "Having a strong immune system", "Absence of pathogens in the body"], ans: 1, exp: "WHO defines health as 'a state of complete physical, mental, and social well-being, and not merely the absence of disease or infirmity.' All three dimensions must be satisfied." },
+  { q: "Which of the following is an ACUTE disease?", opts: ["Tuberculosis", "Diabetes", "Elephantiasis", "Common Cold"], ans: 3, exp: "The common cold develops rapidly and resolves within days — it is an acute disease. TB, Diabetes, and Elephantiasis are chronic diseases that persist over long periods." },
+  { q: "Malaria is caused by which pathogen?", opts: ["Virus", "Bacterium", "Protozoan (Plasmodium)", "Helminth"], ans: 2, exp: "Malaria is caused by Plasmodium, which is a protozoan parasite. It is transmitted by the bite of a female Anopheles mosquito and attacks red blood cells." },
+  { q: "Why don't antibiotics work against viral infections?", opts: ["Viruses are too small", "Viruses mutate too fast", "Viruses have no independent metabolism or cell wall to target", "Antibiotics are too weak"], ans: 2, exp: "Antibiotics work by targeting bacterial cell-wall synthesis or unique metabolic pathways. Since viruses have no cell wall and use the host cell's own machinery, there is no exclusive target for antibiotics." },
+  { q: "Which is NOT a general method of disease prevention?", opts: ["Clean drinking water", "Eliminating overcrowding", "Taking antibiotics daily as a precaution", "Vector control (preventing stagnant water)"], ans: 2, exp: "Taking antibiotics daily as a precaution is NOT a prevention method — it can actually cause antibiotic resistance. The other three are genuine public health prevention strategies." },
+  { q: "Kala-azar is caused by:", opts: ["Leishmania (protozoan)", "Plasmodium (protozoan)", "HIV (virus)", "Filarial worm (helminth)"], ans: 0, exp: "Kala-azar (Visceral Leishmaniasis) is caused by Leishmania, a protozoan parasite, transmitted by the sandfly." },
+  { q: "The difference between a symptom and a sign is:", opts: ["Symptoms are more serious than signs", "Symptoms are felt by the patient; signs are observed by the doctor", "Signs are felt by the patient; symptoms are seen in tests", "There is no difference"], ans: 1, exp: "Symptoms are subjective — felt by the patient (headache, pain, fatigue). Signs are objective — observed or measured by a doctor (fever temperature, swelling, lab results)." },
+  { q: "Vaccination works by:", opts: ["Killing all pathogens in the body immediately", "Introducing the real disease-causing pathogen in full form", "Introducing a safe mimic of the pathogen to train immune memory cells", "Providing ready-made antibodies"], ans: 2, exp: "Vaccines introduce a killed/weakened pathogen or its antigens. The immune system learns to recognize it and creates memory cells. When the real pathogen attacks later, the immune response is fast and effective." },
+  { q: "Which type of disease can spread from person to person in a community?", opts: ["Chronic disease", "Non-infectious disease", "Infectious disease", "Genetic disease"], ans: 2, exp: "Infectious diseases are caused by pathogens (bacteria, viruses, etc.) and can spread within a community through various routes. Non-infectious diseases (genetic, metabolic) cannot spread between people." },
+  { q: "Elephantiasis is caused by:", opts: ["Bacteria", "Virus", "Filarial worm (helminth)", "Protozoan"], ans: 2, exp: "Elephantiasis (Lymphatic Filariasis) is caused by filarial worms (Wuchereria bancrofti) — a type of helminth. They block lymphatic vessels, causing extreme swelling of limbs. Transmitted by Culex mosquitoes." },
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function loadQuestion() {
+  const q = quizData[currentQ];
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-counter').textContent = `Question ${currentQ + 1} of ${quizData.length}`;
+  document.getElementById('quizProgress').style.width = `${(currentQ / quizData.length) * 100}%`;
+  document.getElementById('quiz-explain').classList.remove('show');
+  document.getElementById('quiz-next').style.display = 'none';
+  answered = false;
+
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-opt';
+    div.textContent = opt;
+    div.onclick = () => selectOpt(i);
+    opts.appendChild(div);
+  });
+}
+
+function selectOpt(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((o, i) => {
+    o.classList.add('disabled');
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === idx) o.classList.add('wrong');
+  });
+  if (idx === q.ans) score++;
+  document.getElementById('quiz-score').textContent = `Score: ${score} / ${currentQ + 1}`;
+  const exp = document.getElementById('quiz-explain');
+  exp.textContent = q.exp;
+  exp.classList.add('show');
+  document.getElementById('quiz-next').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) {
+    showResult();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResult() {
+  const pct = Math.round((score / quizData.length) * 100);
+  const card = document.querySelector('.quiz-card');
+  card.innerHTML = `
+    <div style="text-align:center;padding:2rem">
+      <div style="font-size:4rem;margin-bottom:1rem">${pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '📚'}</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:0.5rem">Quiz Complete!</h3>
+      <p style="font-size:3rem;color:var(--accent);font-family:'DM Mono',monospace;margin:1rem 0">${score}/${quizData.length}</p>
+      <p style="color:var(--muted)">${pct >= 80 ? 'Excellent! You have a strong grasp of this chapter.' : pct >= 50 ? 'Good effort! Review the sections you missed.' : 'Keep studying — re-read the chapter and try again!'}</p>
+      <button class="btn btn-primary" style="margin-top:1.5rem" onclick="restartQuiz()">↺ Restart Quiz</button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.querySelector('.quiz-card').innerHTML = `
+    <div class="progress-bar" style="margin-bottom:1.5rem"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+    <p id="quiz-counter" style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem">Question 1 of 10</p>
+    <p class="quiz-q" id="quiz-question"></p>
+    <div class="quiz-opts" id="quiz-options"></div>
+    <div class="quiz-explain" id="quiz-explain"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="quiz-next" onclick="nextQuestion()" style="display:none">Next →</button>
+      <span class="quiz-score" id="quiz-score">Score: 0 / 0</span>
+    </div>
+  `;
+  loadQuestion();
+}
+
+loadQuestion();
+
+// ==============================
+// IMMUNE SIMULATION
+// ==============================
+const canvas = document.getElementById('sim-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [], animId = null, running = false;
+
+const W = canvas.width, H = canvas.height;
+
+function createParticles() {
+  particles = [];
+  const pathLoad = parseInt(document.getElementById('pathogenSlider').value);
+  const immStr = parseInt(document.getElementById('immuneSlider').value);
+  const vacc = parseInt(document.getElementById('vaccSlider').value);
+
+  for (let i = 0; i < pathLoad; i++) {
+    particles.push({ type: 'pathogen', x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-0.5)*2, vy: (Math.random()-0.5)*2, r: 6, alive: true, age: 0 });
+  }
+  const immCount = Math.floor(immStr * 0.6) + (vacc ? 20 : 0);
+  for (let i = 0; i < immCount; i++) {
+    particles.push({ type: 'immune', x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-0.5)*3, vy: (Math.random()-0.5)*3, r: 8, alive: true, age: 0 });
+  }
+  const abCount = vacc ? 30 : Math.floor(immStr * 0.2);
+  for (let i = 0; i < abCount; i++) {
+    particles.push({ type: 'antibody', x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-0.5)*4, vy: (Math.random()-0.5)*4, r: 3, alive: true, age: 0 });
+  }
+  if (vacc) {
+    for (let i = 0; i < 15; i++) {
+      particles.push({ type: 'memory', x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-0.5)*1.5, vy: (Math.random()-0.5)*1.5, r: 5, alive: true, age: 0 });
+    }
+  }
+}
+
+function dist(a, b) { return Math.sqrt((a.x-b.x)**2+(a.y-b.y)**2); }
+
+function simStep() {
+  ctx.fillStyle = 'rgba(17,24,39,0.2)';
+  ctx.fillRect(0, 0, W, H);
+
+  particles.forEach(p => {
+    if (!p.alive) return;
+    p.x += p.vx; p.y += p.vy; p.age++;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+
+    // Immune cells hunt pathogens
+    if (p.type === 'immune') {
+      particles.forEach(q => {
+        if (q.type === 'pathogen' && q.alive && dist(p, q) < 20) {
+          q.alive = false;
+          // Spawn antibody
+          particles.push({ type: 'antibody', x: q.x, y: q.y, vx: (Math.random()-0.5)*4, vy: (Math.random()-0.5)*4, r: 3, alive: true, age: 0 });
+        }
+      });
+    }
+    // Antibodies neutralize pathogens
+    if (p.type === 'antibody') {
+      particles.forEach(q => {
+        if (q.type === 'pathogen' && q.alive && dist(p, q) < 12) {
+          q.alive = false; p.alive = false;
+        }
+      });
+    }
+
+    // Draw
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    const colors = { pathogen:'rgba(255,107,107,0.8)', immune:'rgba(0,212,170,0.8)', antibody:'rgba(255,209,102,0.8)', memory:'rgba(167,139,250,0.8)' };
+    ctx.fillStyle = colors[p.type];
+    ctx.fill();
+    if (p.type === 'immune') {
+      ctx.strokeStyle = 'rgba(0,212,170,0.3)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  });
+
+  const alive_path = particles.filter(p => p.type === 'pathogen' && p.alive).length;
+  const alive_imm = particles.filter(p => p.type === 'immune' && p.alive).length;
+  const total_path = particles.filter(p => p.type === 'pathogen').length;
+
+  // Status
+  let status = '';
+  if (alive_path === 0) {
+    status = `✅ <strong style="color:var(--accent)">Infection Cleared!</strong> All pathogens neutralized. The immune system won. ${document.getElementById('vaccSlider').value==1 ? 'Vaccination significantly boosted defence.' : ''}`;
+    cancelAnimationFrame(animId); running = false;
+    document.getElementById('simToggle').textContent = '▶ Run';
+  } else if (alive_imm === 0) {
+    status = `⚠ <strong style="color:var(--accent2)">Immune System Overwhelmed!</strong> Pathogens (${alive_path}) remain. Increase immune strength or add vaccination.`;
+    cancelAnimationFrame(animId); running = false;
+    document.getElementById('simToggle').textContent = '▶ Run';
+  } else {
+    const pct = Math.round((1 - alive_path / total_path) * 100);
+    status = `🔬 Simulation running... ${alive_path} pathogens remain | ${alive_imm} immune cells active | ${pct}% eliminated`;
+  }
+  document.getElementById('sim-status').innerHTML = status;
+}
+
+function updateSim() {
+  document.getElementById('pathLoad').textContent = document.getElementById('pathogenSlider').value;
+  document.getElementById('immStr').textContent = document.getElementById('immuneSlider').value;
+  document.getElementById('vaccVal').textContent = document.getElementById('vaccSlider').value == 1 ? 'On' : 'Off';
+  if (running) { cancelAnimationFrame(animId); running = false; document.getElementById('simToggle').textContent = '▶ Run'; }
+  ctx.clearRect(0, 0, W, H);
+  createParticles();
+  // Draw initial state
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    const colors = { pathogen:'rgba(255,107,107,0.8)', immune:'rgba(0,212,170,0.8)', antibody:'rgba(255,209,102,0.8)', memory:'rgba(167,139,250,0.8)' };
+    ctx.fillStyle = colors[p.type];
+    ctx.fill();
+  });
+}
+
+function toggleSim() {
+  if (running) {
+    cancelAnimationFrame(animId); running = false;
+    document.getElementById('simToggle').textContent = '▶ Run';
+  } else {
+    if (particles.length === 0) createParticles();
+    running = true;
+    document.getElementById('simToggle').textContent = '⏸ Pause';
+    function loop() { simStep(); if (running) animId = requestAnimationFrame(loop); }
+    loop();
+  }
+}
+
+function resetSim() {
+  if (running) { cancelAnimationFrame(animId); running = false; document.getElementById('simToggle').textContent = '▶ Run'; }
+  ctx.clearRect(0, 0, W, H);
+  particles = [];
+  document.getElementById('sim-status').innerHTML = 'Press <strong style="color:var(--text)">▶ Run</strong> to start the simulation.';
+  createParticles();
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    const colors = { pathogen:'rgba(255,107,107,0.8)', immune:'rgba(0,212,170,0.8)', antibody:'rgba(255,209,102,0.8)', memory:'rgba(167,139,250,0.8)' };
+    ctx.fillStyle = colors[p.type];
+    ctx.fill();
+  });
+}
+
+// Init simulation
+updateSim();
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

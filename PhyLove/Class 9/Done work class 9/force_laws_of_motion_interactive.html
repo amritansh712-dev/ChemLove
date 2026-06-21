@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Force & Laws of Motion — Class 9 Interactive Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #07080f;
+    --surface: #0e1019;
+    --card: #13151f;
+    --border: rgba(255,255,255,0.07);
+    --border-bright: rgba(255,255,255,0.15);
+    --text: #eceef5;
+    --muted: #8891a8;
+    --accent: #f5a623;
+    --accent2: #4fc3f7;
+    --accent3: #b39ddb;
+    --green: #66bb6a;
+    --red: #ef5350;
+    --glow: rgba(245,166,35,0.15);
+    --glow2: rgba(79,195,247,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+  code, .mono { font-family: 'DM Mono', monospace; }
+
+  /* ── STARFIELD ── */
+  #starfield { position:fixed; inset:0; pointer-events:none; z-index:0; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index:1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.3);
+    color: var(--accent);
+    font-family:'Syne',sans-serif;
+    font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(38px,7vw,80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #f5a623 0%, #fff 50%, #4fc3f7 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: 18px; color: var(--muted);
+    max-width: 560px; margin: 0 auto 40px;
+  }
+  .chapter-tag {
+    font-family:'DM Mono',monospace; font-size:12px;
+    color:var(--muted); letter-spacing:0.1em;
+    margin-bottom: 12px;
+  }
+
+  /* ── NAV DOTS ── */
+  .sidenav {
+    position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 100;
+  }
+  .sidenav a {
+    width:8px; height:8px; border-radius:50%;
+    background: var(--border-bright); display:block;
+    transition: all 0.3s; cursor: pointer;
+    text-decoration: none;
+  }
+  .sidenav a.active, .sidenav a:hover {
+    background: var(--accent); transform: scale(1.5);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* ── SECTION ── */
+  .section { padding: 100px 0; }
+  .section-label {
+    font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px); font-weight:800;
+    letter-spacing:-0.02em; margin-bottom:16px;
+  }
+  .section-sub { color:var(--muted); font-size:16px; max-width:600px; margin-bottom:48px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    background: linear-gradient(135deg,rgba(245,166,35,0.08),rgba(79,195,247,0.06));
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 12px; padding: 20px 24px; margin: 20px 0;
+    font-family:'DM Mono',monospace;
+  }
+  .formula .f-main { font-size: 22px; color: var(--accent); font-weight:500; }
+  .formula .f-where { font-size: 12px; color: var(--muted); margin-top:8px; }
+
+  /* ── CONCEPT HIGHLIGHT ── */
+  .highlight-box {
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px; margin: 20px 0;
+    background: rgba(245,166,35,0.05);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+  }
+  .highlight-box.blue { border-color:var(--accent2); background:rgba(79,195,247,0.05); }
+  .highlight-box.purple { border-color:var(--accent3); background:rgba(179,157,219,0.05); }
+
+  /* ── TABS ── */
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .tab-btn {
+    padding: 8px 18px; border-radius:8px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    font-family:'Syne',sans-serif; font-size:13px;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--accent); color: #000;
+    border-color: var(--accent);
+  }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+
+  /* ── SLIDERS ── */
+  .slider-wrap { margin: 16px 0; }
+  .slider-label {
+    display: flex; justify-content:space-between; align-items:center;
+    font-size:13px; color:var(--muted); margin-bottom:8px;
+  }
+  .slider-label span { color:var(--accent); font-family:'DM Mono',monospace; font-weight:500; }
+  input[type=range] {
+    width:100%; -webkit-appearance:none; height:4px;
+    background:rgba(255,255,255,0.1); border-radius:2px; outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance:none; width:18px; height:18px; border-radius:50%;
+    background:var(--accent); cursor:pointer;
+    box-shadow: 0 0 10px rgba(245,166,35,0.5);
+  }
+
+  /* ── CANVAS ── */
+  canvas {
+    border-radius: 12px;
+    background: rgba(7,8,15,0.8);
+    border: 1px solid var(--border);
+    display:block;
+    max-width:100%;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row { display:flex; gap:16px; flex-wrap:wrap; margin-top:20px; }
+  .stat-chip {
+    background: var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:12px 16px; flex:1; min-width:120px;
+  }
+  .stat-chip .label { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .stat-chip .val { font-family:'DM Mono',monospace; font-size:20px; color:var(--accent); font-weight:500; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding:10px 22px; border-radius:8px; border:none; cursor:pointer;
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:600;
+    letter-spacing:0.05em; transition:all 0.2s;
+  }
+  .btn-primary { background:var(--accent); color:#000; }
+  .btn-primary:hover { background:#e09820; transform:scale(1.02); }
+  .btn-outline { background:transparent; border:1px solid var(--border-bright); color:var(--text); }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* ── LAW CARDS ── */
+  .law-card {
+    background: var(--card); border:1px solid var(--border);
+    border-radius:20px; padding:36px;
+    position:relative; overflow:hidden;
+    transition:all 0.3s;
+  }
+  .law-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  }
+  .law-card.law1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .law-card.law2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .law-card.law3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .law-number {
+    font-family:'Syne',sans-serif; font-size:80px; font-weight:800;
+    position:absolute; top:20px; right:28px;
+    opacity:0.05; line-height:1; user-select:none;
+  }
+
+  /* ── TABLE ── */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th {
+    background:rgba(245,166,35,0.1); color:var(--accent);
+    padding:12px 16px; text-align:left;
+    font-family:'Syne',sans-serif; font-weight:600; font-size:12px;
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+  td { padding:12px 16px; border-bottom:1px solid var(--border); }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(255,255,255,0.02); }
+
+  /* ── QUIZ ── */
+  .quiz-q { font-size:16px; margin-bottom:20px; line-height:1.6; }
+  .quiz-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .quiz-opt {
+    padding:12px 16px; border-radius:10px;
+    border: 1px solid var(--border);
+    background: var(--surface); cursor:pointer;
+    font-size:14px; transition:all 0.2s; text-align:left;
+    font-family:'Lora',serif;
+  }
+  .quiz-opt:hover { border-color:var(--accent2); }
+  .quiz-opt.correct { background:rgba(102,187,106,0.15); border-color:var(--green); }
+  .quiz-opt.wrong { background:rgba(239,83,80,0.15); border-color:var(--red); }
+  .quiz-feedback { margin-top:16px; font-size:14px; min-height:24px; }
+
+  /* ── ACCORDION ── */
+  .accordion { border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:10px; }
+  .accordion-head {
+    padding:16px 20px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--card); font-family:'Syne',sans-serif;
+    font-size:14px; font-weight:600; transition:background 0.2s;
+  }
+  .accordion-head:hover { background: rgba(245,166,35,0.07); }
+  .accordion-body {
+    display:none; padding:0 20px 20px;
+    background:var(--surface); font-size:14px; line-height:1.8; color:var(--muted);
+  }
+  .accordion.open .accordion-body { display:block; }
+  .accordion-head .chevron { transition: transform 0.3s; font-size:18px; }
+  .accordion.open .chevron { transform: rotate(180deg); }
+
+  /* ── TIMELINE ── */
+  .timeline { position:relative; padding-left:32px; }
+  .timeline::before {
+    content:''; position:absolute; left:6px; top:0; bottom:0;
+    width:1px; background:var(--border);
+  }
+  .timeline-item { position:relative; margin-bottom:32px; }
+  .timeline-dot {
+    position:absolute; left:-30px; top:4px;
+    width:14px; height:14px; border-radius:50%;
+    background:var(--accent); border:2px solid var(--bg);
+    box-shadow: 0 0 12px rgba(245,166,35,0.5);
+  }
+  .timeline-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; margin-bottom:6px; }
+
+  /* ── SEPARATOR ── */
+  .sep { height:1px; background:var(--border); margin:80px 0; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:rgba(245,166,35,0.3); border-radius:3px; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px) {
+    .quiz-opts { grid-template-columns:1fr; }
+    .sidenav { display:none; }
+    .stats-row { flex-direction:column; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay:0.1s; opacity:0; }
+  .delay-2 { animation-delay:0.2s; opacity:0; }
+  .delay-3 { animation-delay:0.3s; opacity:0; }
+
+  .glow-text { text-shadow: 0 0 20px rgba(245,166,35,0.5); }
+  .cyan { color:var(--accent2); }
+  .amber { color:var(--accent); }
+  .purple { color:var(--accent3); }
+  .green { color:var(--green); }
+
+  /* Momentum balls container */
+  #momentum-canvas { cursor:pointer; }
+  
+  /* Newton cradle */
+  #cradle-canvas { cursor:pointer; }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<!-- SIDE NAV -->
+<nav class="sidenav">
+  <a href="#hero" title="Home"></a>
+  <a href="#forces" title="Forces"></a>
+  <a href="#law1" title="First Law"></a>
+  <a href="#law2" title="Second Law"></a>
+  <a href="#law3" title="Third Law"></a>
+  <a href="#momentum" title="Momentum"></a>
+  <a href="#conservation" title="Conservation"></a>
+  <a href="#lab" title="Lab"></a>
+  <a href="#quiz" title="Quiz"></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div style="max-width:800px">
+    <div class="chapter-tag fade-up">NCERT CLASS 9 · CHAPTER 9</div>
+    <div class="hero-badge fade-up delay-1">Interactive Learning Module</div>
+    <h1 class="fade-up delay-2">Force & Laws<br/>of Motion</h1>
+    <p class="fade-up delay-3">A complete interactive exploration of Newton's three laws, momentum, inertia, and conservation principles — with live simulations you can control.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" class="fade-up delay-3">
+      <a href="#forces" class="btn btn-primary">Start Learning ↓</a>
+      <a href="#lab" class="btn btn-outline">Jump to Lab</a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── FORCES -->
+<section class="section" id="forces">
+  <div class="container">
+    <div class="section-label">Concept 01</div>
+    <h2 class="section-title">Balanced & Unbalanced Forces</h2>
+    <p class="section-sub">Before Newton's laws, we must understand what forces are and how they interact.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:12px;font-family:'Syne',sans-serif;">⚖️ Balanced Forces</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">When forces acting on an object are <strong style="color:var(--text)">equal in magnitude and opposite in direction</strong>, the net force is zero.</p>
+        <div class="highlight-box">
+          <strong>Result:</strong> Object stays at rest OR continues in uniform motion. The state does <em>not</em> change.
+        </div>
+        <div style="margin-top:16px;">
+          <div class="formula">
+            <div class="f-main">F_net = F₁ − F₂ = 0</div>
+            <div class="f-where">Forces cancel each other out</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:12px;"><strong style="color:var(--accent2)">Examples:</strong> A book resting on a table (gravity balanced by normal force), a rope in tug-of-war with equal teams.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:12px;font-family:'Syne',sans-serif;">⚡ Unbalanced Forces</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">When the net external force is <strong style="color:var(--text)">greater than zero</strong>, the forces are unbalanced.</p>
+        <div class="highlight-box blue">
+          <strong>Result:</strong> Object <em>accelerates</em> — speed, direction, or both change.
+        </div>
+        <div style="margin-top:16px;">
+          <div class="formula">
+            <div class="f-main">F_net = F₁ − F₂ ≠ 0</div>
+            <div class="f-where">Net force causes acceleration</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:12px;"><strong style="color:var(--accent2)">Examples:</strong> A kicked football, a braking car, a rocket launching upward.</p>
+      </div>
+    </div>
+
+    <!-- FRICTION -->
+    <div style="margin-top:32px;" class="card">
+      <h3 style="font-size:18px;margin-bottom:16px;font-family:'Syne',sans-serif;">🔴 Friction — The Opposing Force</h3>
+      <div class="grid-2">
+        <div>
+          <p style="color:var(--muted);font-size:14px;line-height:1.8;">Friction is a force that arises between two surfaces in contact. It <strong style="color:var(--text)">always acts opposite</strong> to the direction of motion or intended motion.</p>
+          <div class="highlight-box" style="margin-top:16px;">
+            <strong>Key facts about friction:</strong><br/>
+            • Acts at the contact surface between two objects<br/>
+            • Always opposes relative motion<br/>
+            • Depends on the nature of surfaces (roughness)<br/>
+            • Increases with the normal force pressing surfaces together
+          </div>
+        </div>
+        <div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;font-family:'Syne',sans-serif;font-weight:600;">FRICTION SIMULATION</p>
+          <canvas id="friction-canvas" width="340" height="140"></canvas>
+          <div class="slider-wrap" style="margin-top:12px;">
+            <div class="slider-label">Surface Roughness (μ) <span id="mu-val">0.3</span></div>
+            <input type="range" id="mu-slider" min="0" max="1" step="0.05" value="0.3"/>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-label">Applied Force (F) <span id="push-val">20</span> N</div>
+            <input type="range" id="push-slider" min="0" max="50" step="1" value="20"/>
+          </div>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="label">Friction Force</div><div class="val" id="ff-val">6.0 N</div></div>
+            <div class="stat-chip"><div class="label">Net Force</div><div class="val" id="fn-val">14.0 N</div></div>
+            <div class="stat-chip"><div class="label">Motion</div><div class="val" id="motion-state" style="font-size:13px;color:var(--green)">Moving</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── LAW 1 -->
+<section class="section" id="law1">
+  <div class="container">
+    <div class="section-label">Newton's First Law</div>
+    <h2 class="section-title">The Law of <span class="amber">Inertia</span></h2>
+
+    <div class="law-card law1" style="margin-bottom:32px;">
+      <div class="law-number">I</div>
+      <div style="max-width:700px">
+        <p style="font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;">Law Statement</p>
+        <blockquote style="font-size:20px;font-family:'Lora',serif;font-style:italic;line-height:1.6;color:var(--text);border-left:3px solid var(--accent);padding-left:20px;">
+          "An object remains in a state of rest or of uniform motion in a straight line unless compelled to change that state by an applied external force."
+        </blockquote>
+        <p style="color:var(--muted);font-size:14px;margin-top:16px;">This is also known as the <strong style="color:var(--accent)">Law of Inertia</strong>. It tells us that objects don't spontaneously start or stop moving — they need a push or pull.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:32px;">
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:12px;font-family:'Syne',sans-serif;">🧠 What is Inertia?</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.8;">Inertia is the <strong style="color:var(--text)">natural tendency</strong> of an object to resist any change in its state of motion or rest.</p>
+        <div class="highlight-box" style="margin-top:16px;">
+          <strong>Inertia ∝ Mass</strong><br/>
+          The more mass an object has, the greater its inertia — the harder it is to change its motion.
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:12px;"><strong style="color:var(--accent2)">Example:</strong> Kicking a football vs. kicking a heavy stone of the same size — the stone resists more due to greater mass.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:12px;font-family:'Syne',sans-serif;">📋 Types of Inertia</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;">
+          <div style="padding:12px;background:rgba(245,166,35,0.07);border-radius:8px;border:1px solid rgba(245,166,35,0.2);">
+            <strong class="amber">Inertia of Rest</strong>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">Object at rest remains at rest.<br/><em>Example: Passengers jerk backward when a bus suddenly starts.</em></p>
+          </div>
+          <div style="padding:12px;background:rgba(79,195,247,0.07);border-radius:8px;border:1px solid rgba(79,195,247,0.2);">
+            <strong class="cyan">Inertia of Motion</strong>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">Object in motion stays in motion.<br/><em>Example: Passengers lurch forward when bus brakes suddenly.</em></p>
+          </div>
+          <div style="padding:12px;background:rgba(179,157,219,0.07);border-radius:8px;border:1px solid rgba(179,157,219,0.2);">
+            <strong class="purple">Inertia of Direction</strong>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">Moving object continues in same direction.<br/><em>Example: Mud thrown off a spinning wheel flies tangentially.</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INERTIA SIMULATOR -->
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">🎮 Inertia Interactive Simulator</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Change the mass and see how inertia affects acceleration when the same force is applied.</p>
+      <canvas id="inertia-canvas" width="660" height="140" style="width:100%;"></canvas>
+      <div class="slider-wrap" style="margin-top:16px;">
+        <div class="slider-label">Mass of Block <span id="mass-inertia-val">5</span> kg</div>
+        <input type="range" id="mass-inertia" min="1" max="20" step="1" value="5"/>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip"><div class="label">Applied Force</div><div class="val">20 N</div></div>
+        <div class="stat-chip"><div class="label">Mass</div><div class="val" id="mass-stat">5 kg</div></div>
+        <div class="stat-chip"><div class="label">Inertia (relative)</div><div class="val" id="inertia-stat">Low</div></div>
+        <div class="stat-chip"><div class="label">Acceleration</div><div class="val" id="acc-inertia-stat">4.0 m/s²</div></div>
+      </div>
+    </div>
+
+    <!-- REAL LIFE EXAMPLES -->
+    <div style="margin-top:32px;">
+      <h3 style="font-family:'Syne',sans-serif;font-size:20px;margin-bottom:16px;">Real-Life Examples of First Law</h3>
+      <div class="grid-3">
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            🚌 Bus Passengers <span class="chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            When a bus suddenly starts, passengers tend to fall backward (inertia of rest — the body was at rest and wants to stay at rest). When it brakes suddenly, passengers lurch forward (inertia of motion — body was moving and wants to continue).
+          </div>
+        </div>
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            🎯 Carpet Dusting <span class="chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            When you beat a carpet, the carpet moves forward suddenly but the dust particles, due to inertia of rest, tend to remain at their original position and thus get separated from the carpet.
+          </div>
+        </div>
+        <div class="accordion">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            🔨 Hammer Tightening <span class="chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            To tighten the head of a hammer, the handle is struck against a hard surface. Due to inertia of rest, the hammer head tends to remain in its position while the handle decelerates, causing the head to get tightly fitted onto the handle.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── LAW 2 -->
+<section class="section" id="law2">
+  <div class="container">
+    <div class="section-label">Newton's Second Law</div>
+    <h2 class="section-title">Force = Mass × <span class="cyan">Acceleration</span></h2>
+
+    <div class="law-card law2" style="margin-bottom:32px;">
+      <div class="law-number">II</div>
+      <div style="max-width:700px">
+        <p style="font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.15em;color:var(--accent2);text-transform:uppercase;margin-bottom:12px;">Law Statement</p>
+        <blockquote style="font-size:20px;font-family:'Lora',serif;font-style:italic;line-height:1.6;color:var(--text);border-left:3px solid var(--accent2);padding-left:20px;">
+          "The rate of change of momentum of an object is directly proportional to the applied unbalanced external force and takes place in the direction in which the force acts."
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- Derivation -->
+    <div class="card" style="margin-bottom:24px;">
+      <h3 style="font-size:16px;margin-bottom:20px;font-family:'Syne',sans-serif;">📐 Mathematical Derivation</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Initial & Final Momentum</div>
+          <div style="color:var(--muted);font-size:14px;">
+            Let mass = <span class="mono amber">m</span>, initial velocity = <span class="mono amber">u</span>, final velocity = <span class="mono amber">v</span><br/>
+            Initial momentum: <span class="mono cyan">p₁ = m·u</span><br/>
+            Final momentum: <span class="mono cyan">p₂ = m·v</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Change in Momentum</div>
+          <div style="color:var(--muted);font-size:14px;">
+            Change in momentum = <span class="mono cyan">p₂ − p₁ = m(v − u)</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Rate of Change</div>
+          <div style="color:var(--muted);font-size:14px;">
+            Rate = <span class="mono cyan">m(v−u)/t = m·a</span> &nbsp;(since a = (v−u)/t)
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 12px rgba(79,195,247,0.5)"></div>
+          <div class="timeline-title" style="color:var(--accent2)">Final Formula</div>
+          <div class="formula" style="border-color:rgba(79,195,247,0.3);background:rgba(79,195,247,0.06);">
+            <div class="f-main" style="color:var(--accent2)">F = m × a</div>
+            <div class="f-where">SI Unit of Force: Newton (N) = 1 kg·m·s⁻²<br/>In SI units, constant of proportionality k = 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F=ma SIMULATOR -->
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">🔬 F = ma Live Calculator & Simulation</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Adjust any two values to see the effect on the third.</p>
+      <canvas id="fma-canvas" width="660" height="160" style="width:100%;"></canvas>
+      <div class="grid-2" style="margin-top:20px;gap:16px;">
+        <div>
+          <div class="slider-wrap">
+            <div class="slider-label">Force (F) <span id="F-val">20</span> N</div>
+            <input type="range" id="F-slider" min="1" max="100" step="1" value="20"/>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-label">Mass (m) <span id="m-val">5</span> kg</div>
+            <input type="range" id="m-slider" min="1" max="50" step="1" value="5"/>
+          </div>
+        </div>
+        <div>
+          <div class="stats-row" style="flex-direction:column;gap:12px;">
+            <div class="stat-chip" style="background:rgba(79,195,247,0.08);border-color:rgba(79,195,247,0.2)">
+              <div class="label">Acceleration = F / m</div>
+              <div class="val" id="fma-acc" style="color:var(--accent2);font-size:28px;">4.0 m/s²</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">
+              ↑ More force → more acceleration<br/>
+              ↑ More mass → less acceleration
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 Newton Definition -->
+    <div class="highlight-box" style="margin-top:24px;">
+      <strong>Definition of 1 Newton:</strong> The force required to give a mass of 1 kg an acceleration of 1 m/s² is called 1 Newton.<br/>
+      <span class="mono cyan" style="font-size:16px;">1 N = 1 kg × 1 m/s²</span>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:12px;">Impulse</h4>
+        <p style="font-size:14px;color:var(--muted);">Force × time = Change in momentum. This is called <strong style="color:var(--text)">Impulse</strong>.</p>
+        <div class="formula">
+          <div class="f-main">J = F·t = Δp = m(v−u)</div>
+          <div class="f-where">SI Unit: kg·m·s⁻¹ or N·s</div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);">A cricket fielder moves their hands backward while catching — increasing time of impact reduces force on hands.</p>
+      </div>
+      <div class="card">
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:12px;">Practical Applications</h4>
+        <ul style="font-size:14px;color:var(--muted);list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li>🏏 <strong style="color:var(--text)">Cricket fielder</strong> pulls hands back to reduce impact force</li>
+          <li>🥊 <strong style="color:var(--text)">Boxing gloves</strong> increase contact time, reducing force on face</li>
+          <li>🚗 <strong style="color:var(--text)">Car seat belts</strong> spread force over longer time in crashes</li>
+          <li>🛬 <strong style="color:var(--text)">Aircraft landing</strong> gear absorbs impulse over distance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── LAW 3 -->
+<section class="section" id="law3">
+  <div class="container">
+    <div class="section-label">Newton's Third Law</div>
+    <h2 class="section-title">Action & <span class="purple">Reaction</span></h2>
+
+    <div class="law-card law3" style="margin-bottom:32px;">
+      <div class="law-number">III</div>
+      <div style="max-width:700px">
+        <p style="font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.15em;color:var(--accent3);text-transform:uppercase;margin-bottom:12px;">Law Statement</p>
+        <blockquote style="font-size:20px;font-family:'Lora',serif;font-style:italic;line-height:1.6;color:var(--text);border-left:3px solid var(--accent3);padding-left:20px;">
+          "To every action, there is always an equal and opposite reaction. Action and reaction forces act simultaneously on two completely different interacting bodies."
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="highlight-box purple">
+      <strong>Critical Clarification:</strong> Action and reaction forces are equal and opposite but they act on <em>different</em> bodies — so they do NOT cancel each other out. They cannot be balanced forces.
+    </div>
+
+    <!-- Action-Reaction Simulator -->
+    <div class="card" style="margin-top:24px;">
+      <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">🎮 Action-Reaction Simulator</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Click the button to see the gun recoil demonstration. Adjust masses to see difference in velocities.</p>
+      <canvas id="recoil-canvas" width="660" height="160" style="width:100%;"></canvas>
+      <div class="grid-2" style="margin-top:16px;gap:16px;">
+        <div>
+          <div class="slider-wrap">
+            <div class="slider-label">Gun Mass <span id="gun-mass-val">3</span> kg</div>
+            <input type="range" id="gun-mass" min="1" max="10" step="0.5" value="3"/>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-label">Bullet Mass <span id="bullet-mass-val">0.05</span> kg</div>
+            <input type="range" id="bullet-mass" min="0.01" max="0.2" step="0.01" value="0.05"/>
+          </div>
+          <button class="btn btn-primary" onclick="fireGun()" style="margin-top:8px;">🔫 Fire!</button>
+          <button class="btn btn-outline" onclick="resetGun()" style="margin-top:8px;margin-left:8px;">Reset</button>
+        </div>
+        <div>
+          <div class="stats-row" style="flex-direction:column;gap:10px;">
+            <div class="stat-chip"><div class="label">Bullet Velocity →</div><div class="val" id="bullet-vel">0 m/s</div></div>
+            <div class="stat-chip"><div class="label">Gun Recoil ←</div><div class="val" id="gun-vel">0 m/s</div></div>
+            <div style="font-size:12px;color:var(--muted);">Smaller mass = larger velocity (same momentum)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="card">
+        <div style="font-size:32px;margin-bottom:8px;">🚀</div>
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:8px;">Rocket Propulsion</h4>
+        <p style="font-size:14px;color:var(--muted);">Hot gases expelled backward (action). Rocket pushed forward (reaction). Works even in vacuum — no air needed to push against.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:32px;margin-bottom:8px;">🚶</div>
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:8px;">Walking</h4>
+        <p style="font-size:14px;color:var(--muted);">Your foot pushes backward against the ground (action). Ground pushes you forward (reaction). You move forward!</p>
+      </div>
+      <div class="card">
+        <div style="font-size:32px;margin-bottom:8px;">🚣</div>
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:8px;">Rowing a Boat</h4>
+        <p style="font-size:14px;color:var(--muted);">Oar pushes water backward (action). Water pushes boat forward (reaction). The boat moves in the opposite direction to the oar stroke.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── MOMENTUM -->
+<section class="section" id="momentum">
+  <div class="container">
+    <div class="section-label">Concept 02</div>
+    <h2 class="section-title">Momentum — <span class="amber">p = mv</span></h2>
+    <p class="section-sub">Momentum combines mass and velocity to describe how "hard it is to stop" an object.</p>
+
+    <div class="grid-2">
+      <div>
+        <div class="formula">
+          <div class="f-main">p = m × v</div>
+          <div class="f-where">
+            p = momentum (kg·m·s⁻¹)<br/>
+            m = mass (kg)<br/>
+            v = velocity (m·s⁻¹)
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:16px;">
+          <strong>Momentum is a VECTOR quantity</strong> — it has both magnitude and direction (same direction as velocity).
+        </div>
+        <div class="highlight-box blue" style="margin-top:12px;">
+          <strong>SI Unit:</strong> kilogram-metre per second (kg m s⁻¹)<br/>
+          <strong>Alternative unit:</strong> N·s (Newton-second)
+        </div>
+        <div style="margin-top:20px;">
+          <h4 style="font-family:'Syne',sans-serif;margin-bottom:12px;">Why does momentum matter?</h4>
+          <ul style="font-size:14px;color:var(--muted);list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li>🎯 A <strong style="color:var(--text)">bullet</strong> (small mass, high speed) has significant momentum</li>
+            <li>🚛 A <strong style="color:var(--text)">truck</strong> (large mass, moderate speed) has enormous momentum</li>
+            <li>🪨 A <strong style="color:var(--text)">stationary boulder</strong> has zero momentum (v = 0)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:16px;">🧮 Momentum Calculator</h4>
+        <div class="slider-wrap">
+          <div class="slider-label">Mass (m) <span id="p-mass-val">5</span> kg</div>
+          <input type="range" id="p-mass" min="0.1" max="20" step="0.1" value="5"/>
+        </div>
+        <div class="slider-wrap">
+          <div class="slider-label">Velocity (v) <span id="p-vel-val">10</span> m/s</div>
+          <input type="range" id="p-vel" min="0" max="50" step="1" value="10"/>
+        </div>
+        <div style="margin-top:20px;padding:24px;background:rgba(245,166,35,0.08);border-radius:12px;border:1px solid rgba(245,166,35,0.2);text-align:center;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:0.1em;text-transform:uppercase;">Momentum</div>
+          <div id="p-result" style="font-size:48px;font-family:'DM Mono',monospace;color:var(--accent);font-weight:500;">50.0</div>
+          <div style="font-size:14px;color:var(--muted);">kg·m·s⁻¹</div>
+        </div>
+        <canvas id="momentum-vis" width="300" height="80" style="width:100%;margin-top:16px;border-radius:8px;"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── CONSERVATION -->
+<section class="section" id="conservation">
+  <div class="container">
+    <div class="section-label">Concept 03</div>
+    <h2 class="section-title">Law of Conservation of <span class="green">Momentum</span></h2>
+
+    <div class="card" style="margin-bottom:32px;">
+      <blockquote style="font-size:18px;font-family:'Lora',serif;font-style:italic;line-height:1.6;color:var(--text);border-left:3px solid var(--green);padding-left:20px;">
+        "In an isolated system where no external unbalanced force acts, the total momentum of all interacting bodies remains constant and is conserved before and after their collision."
+      </blockquote>
+    </div>
+
+    <div class="formula">
+      <div class="f-main" style="color:var(--green)">m_A·u_A + m_B·u_B = m_A·v_A + m_B·v_B</div>
+      <div class="f-where">
+        m_A, m_B = masses of objects A and B<br/>
+        u_A, u_B = initial velocities before collision<br/>
+        v_A, v_B = final velocities after collision
+      </div>
+    </div>
+
+    <!-- COLLISION SIMULATOR -->
+    <div class="card" style="margin-top:24px;">
+      <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">💥 Collision Simulator</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Watch momentum conservation in a 1D collision. Press Play to animate.</p>
+      <canvas id="collision-canvas" width="660" height="160" style="width:100%;"></canvas>
+      <div class="grid-2" style="margin-top:16px;gap:16px;">
+        <div>
+          <div class="slider-wrap">
+            <div class="slider-label">Mass A <span id="mA-val">5</span> kg</div>
+            <input type="range" id="mA-slider" min="1" max="15" step="1" value="5"/>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-label">Mass B <span id="mB-val">3</span> kg</div>
+            <input type="range" id="mB-slider" min="1" max="15" step="1" value="3"/>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-label">Initial Velocity A <span id="uA-val">8</span> m/s</div>
+            <input type="range" id="uA-slider" min="1" max="20" step="1" value="8"/>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="startCollision()">▶ Play</button>
+            <button class="btn btn-outline" onclick="resetCollision()">↺ Reset</button>
+          </div>
+        </div>
+        <div>
+          <table>
+            <tr><th>Quantity</th><th>Before</th><th>After</th></tr>
+            <tr><td>Momentum A</td><td id="pA-before">40 kg·m/s</td><td id="pA-after">—</td></tr>
+            <tr><td>Momentum B</td><td id="pB-before">0 kg·m/s</td><td id="pB-after">—</td></tr>
+            <tr><td style="color:var(--green);font-weight:600;">Total Momentum</td><td id="pTot-before" style="color:var(--green);">40 kg·m/s</td><td id="pTot-after" style="color:var(--green);">—</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Derivation Proof -->
+    <div class="card" style="margin-top:24px;">
+      <h4 style="font-family:'Syne',sans-serif;margin-bottom:16px;">Proof Using Newton's Third Law</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;font-size:14px;color:var(--muted);">
+        <div style="padding:14px;background:rgba(245,166,35,0.06);border-radius:8px;">
+          <strong style="color:var(--accent)">Step 1</strong><br/>
+          By 3rd law: F_AB = −F_BA<br/>
+          (force A exerts on B = − force B exerts on A)
+        </div>
+        <div style="padding:14px;background:rgba(79,195,247,0.06);border-radius:8px;">
+          <strong style="color:var(--accent2)">Step 2</strong><br/>
+          By 2nd law: F = Δp/Δt<br/>
+          So: Δp_A/Δt = −Δp_B/Δt
+        </div>
+        <div style="padding:14px;background:rgba(102,187,106,0.06);border-radius:8px;">
+          <strong style="color:var(--green)">Step 3</strong><br/>
+          Therefore: Δp_A + Δp_B = 0<br/>
+          Total momentum is conserved! ✓
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:8px;">🔫</div>
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:8px;">Gun Recoil</h4>
+        <p style="font-size:14px;color:var(--muted);">Before firing: total momentum = 0. After firing: bullet goes forward, gun recoils backward. Total momentum still = 0. Conservation is satisfied!</p>
+        <div class="formula" style="font-size:13px;padding:12px;">
+          <div class="f-main" style="font-size:14px;">m_gun × v_recoil = −m_bullet × v_bullet</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:8px;">🚀</div>
+        <h4 style="font-family:'Syne',sans-serif;margin-bottom:8px;">Rocket Launch</h4>
+        <p style="font-size:14px;color:var(--muted);">Gases expelled downward carry momentum. The rocket gains equal momentum upward. Works perfectly in the vacuum of space with no air resistance!</p>
+        <div class="formula" style="font-size:13px;padding:12px;">
+          <div class="f-main" style="font-size:14px;">p_rocket + p_gases = constant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── LAB -->
+<section class="section" id="lab">
+  <div class="container">
+    <div class="section-label">Interactive Lab</div>
+    <h2 class="section-title">Physics <span class="amber">Sandbox</span></h2>
+    <p class="section-sub">Experiment freely with all three laws in an integrated simulation.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-sandbox')">🧪 Force Sandbox</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-fbd')">📐 Free Body Diagrams</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-compare')">⚖️ Mass Comparison</button>
+    </div>
+
+    <div id="tab-sandbox" class="tab-panel active">
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">Complete Force Dynamics Lab</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Apply force, set mass, and observe Newton's second law in real time.</p>
+        <canvas id="sandbox-canvas" width="660" height="180" style="width:100%;"></canvas>
+        <div class="grid-2" style="margin-top:16px;gap:16px;">
+          <div>
+            <div class="slider-wrap">
+              <div class="slider-label">Applied Force <span id="sb-force-val">30</span> N</div>
+              <input type="range" id="sb-force" min="0" max="100" step="1" value="30"/>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-label">Mass <span id="sb-mass-val">5</span> kg</div>
+              <input type="range" id="sb-mass" min="1" max="30" step="1" value="5"/>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-label">Friction Coefficient μ <span id="sb-mu-val">0.2</span></div>
+              <input type="range" id="sb-mu" min="0" max="0.8" step="0.05" value="0.2"/>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn btn-primary" id="sb-toggle" onclick="toggleSandbox()">▶ Start</button>
+              <button class="btn btn-outline" onclick="resetSandbox()">↺ Reset</button>
+            </div>
+          </div>
+          <div>
+            <div class="stats-row" style="flex-direction:column;gap:10px;">
+              <div class="stat-chip"><div class="label">Net Force</div><div class="val" id="sb-net">0.0 N</div></div>
+              <div class="stat-chip"><div class="label">Acceleration</div><div class="val" id="sb-acc">0.0 m/s²</div></div>
+              <div class="stat-chip"><div class="label">Velocity</div><div class="val" id="sb-vel">0.0 m/s</div></div>
+              <div class="stat-chip"><div class="label">Distance Travelled</div><div class="val" id="sb-dist">0.0 m</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-fbd" class="tab-panel">
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">Free Body Diagram Generator</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">See all forces acting on a block placed on a surface.</p>
+        <canvas id="fbd-canvas" width="660" height="300" style="width:100%;"></canvas>
+        <div class="grid-2" style="margin-top:16px;gap:16px;">
+          <div>
+            <div class="slider-wrap">
+              <div class="slider-label">Applied Horizontal Force <span id="fbd-horiz-val">30</span> N</div>
+              <input type="range" id="fbd-horiz" min="0" max="80" step="1" value="30"/>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-label">Mass of Block <span id="fbd-mass-val">5</span> kg</div>
+              <input type="range" id="fbd-mass" min="1" max="20" step="1" value="5"/>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-label">Friction (μ) <span id="fbd-mu-val">0.3</span></div>
+              <input type="range" id="fbd-mu" min="0" max="0.8" step="0.05" value="0.3"/>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.9;">
+            <div>⬇️ <strong style="color:var(--text)">Weight (W = mg)</strong> — downward</div>
+            <div>⬆️ <strong style="color:var(--text)">Normal Force (N)</strong> — upward, equal to W</div>
+            <div>➡️ <strong style="color:var(--text)">Applied Force (F)</strong> — horizontal</div>
+            <div>⬅️ <strong style="color:var(--text)">Friction (f = μN)</strong> — opposing motion</div>
+            <div style="margin-top:12px;">Net Force = <span id="fbd-net" class="amber mono">0 N</span></div>
+            <div>Acceleration = <span id="fbd-acc-val" class="cyan mono">0 m/s²</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-compare" class="tab-panel">
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:4px;font-family:'Syne',sans-serif;">Mass vs. Inertia Comparison</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Same force applied to two different masses — compare accelerations.</p>
+        <canvas id="compare-canvas" width="660" height="200" style="width:100%;"></canvas>
+        <div class="grid-2" style="margin-top:16px;gap:16px;">
+          <div>
+            <div class="slider-wrap">
+              <div class="slider-label" style="color:var(--accent2);">Mass 1 <span id="m1-val">2</span> kg</div>
+              <input type="range" id="m1-slider" min="1" max="20" step="1" value="2" style=""/>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-label" style="color:var(--accent3);">Mass 2 <span id="m2-val">10</span> kg</div>
+              <input type="range" id="m2-slider" min="1" max="20" step="1" value="10"/>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-label">Applied Force (same for both) <span id="both-f-val">20</span> N</div>
+              <input type="range" id="both-force" min="5" max="60" step="1" value="20"/>
+            </div>
+          </div>
+          <div>
+            <div class="stats-row" style="flex-direction:column;gap:10px;">
+              <div class="stat-chip" style="border-color:rgba(79,195,247,0.3)">
+                <div class="label">Acceleration of Mass 1</div>
+                <div class="val" id="a1-val" style="color:var(--accent2)">10.0 m/s²</div>
+              </div>
+              <div class="stat-chip" style="border-color:rgba(179,157,219,0.3)">
+                <div class="label">Acceleration of Mass 2</div>
+                <div class="val" id="a2-val" style="color:var(--accent3)">2.0 m/s²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ────────────────────────────────────────────── QUIZ -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="section-label">Test Yourself</div>
+    <h2 class="section-title">Chapter <span class="amber">Quiz</span></h2>
+    <p class="section-sub">10 questions covering all key concepts from the chapter.</p>
+
+    <div class="card" style="max-width:700px;">
+      <div id="quiz-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);">Question <span id="q-num">1</span> of 10</span>
+          <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);">Score: <span id="score">0</span></span>
+        </div>
+        <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:24px;">
+          <div id="quiz-progress" style="height:100%;background:var(--accent);border-radius:2px;width:10%;transition:width 0.3s;"></div>
+        </div>
+        <div class="quiz-q" id="quiz-question">Loading...</div>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div style="margin-top:20px;">
+          <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none;">Next →</button>
+        </div>
+      </div>
+      <div id="quiz-result" style="display:none;text-align:center;padding:20px;">
+        <div style="font-size:60px;margin-bottom:16px;">🎉</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:24px;margin-bottom:8px;">Quiz Complete!</h3>
+        <p style="color:var(--muted);">Your score: <span id="final-score" class="amber" style="font-size:24px;font-family:'DM Mono',monospace;"></span> / 10</p>
+        <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:20px;">Restart Quiz</button>
+      </div>
+    </div>
+
+    <!-- QUICK REFERENCE -->
+    <div style="margin-top:48px;">
+      <h3 style="font-family:'Syne',sans-serif;font-size:22px;margin-bottom:24px;">📚 Quick Reference — All Formulas</h3>
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:0.15em;color:var(--accent);font-family:'DM Mono',monospace;margin-bottom:8px;">MOMENTUM</div>
+          <div class="mono" style="font-size:18px;color:var(--text);">p = m × v</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">kg·m·s⁻¹</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:0.15em;color:var(--accent2);font-family:'DM Mono',monospace;margin-bottom:8px;">SECOND LAW</div>
+          <div class="mono" style="font-size:18px;color:var(--text);">F = m × a</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">Newton (N) = kg·m·s⁻²</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:0.15em;color:var(--accent3);font-family:'DM Mono',monospace;margin-bottom:8px;">CONSERVATION</div>
+          <div class="mono" style="font-size:13px;color:var(--text);">m_A·u_A + m_B·u_B = m_A·v_A + m_B·v_B</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:0.15em;color:var(--green);font-family:'DM Mono',monospace;margin-bottom:8px;">RATE OF CHANGE</div>
+          <div class="mono" style="font-size:18px;color:var(--text);">F = Δp/Δt</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">Force = rate of change of momentum</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:0.15em;color:var(--accent);font-family:'DM Mono',monospace;margin-bottom:8px;">IMPULSE</div>
+          <div class="mono" style="font-size:18px;color:var(--text);">J = F × t = Δp</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">N·s = kg·m·s⁻¹</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:0.15em;color:var(--accent2);font-family:'DM Mono',monospace;margin-bottom:8px;">1 NEWTON</div>
+          <div class="mono" style="font-size:18px;color:var(--text);">1 N = 1 kg·m/s²</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">Force to give 1kg an acceleration of 1m/s²</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:40px 0;border-top:1px solid var(--border);text-align:center;">
+  <p style="color:var(--muted);font-size:13px;">Class 9 · Chapter 9 · Force and Laws of Motion · NCERT Science</p>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// STARFIELD
+// ═══════════════════════════════════════════════════════════
+const starCanvas = document.getElementById('starfield');
+const sc = starCanvas.getContext('2d');
+let stars = [];
+function initStars() {
+  starCanvas.width = window.innerWidth;
+  starCanvas.height = window.innerHeight;
+  stars = Array.from({length:150}, () => ({
+    x: Math.random()*window.innerWidth,
+    y: Math.random()*window.innerHeight,
+    r: Math.random()*1.5,
+    o: Math.random(),
+    speed: 0.001 + Math.random()*0.003
+  }));
+}
+function drawStars() {
+  sc.clearRect(0,0,starCanvas.width,starCanvas.height);
+  stars.forEach(s => {
+    s.o += s.speed;
+    if(s.o > 1) s.o = 0;
+    sc.beginPath();
+    sc.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sc.fillStyle = `rgba(255,255,255,${s.o*0.7})`;
+    sc.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+initStars();
+drawStars();
+window.addEventListener('resize', initStars);
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+function drawArrow(ctx, x1,y1,x2,y2,color,label,thick=2){
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = thick;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const a = Math.atan2(y2-y1,x2-x1);
+  const hs = 8;
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-hs*Math.cos(a-0.4),y2-hs*Math.sin(a-0.4));
+  ctx.lineTo(x2-hs*Math.cos(a+0.4),y2-hs*Math.sin(a+0.4));
+  ctx.closePath(); ctx.fill();
+  if(label){
+    ctx.font = '12px DM Mono';
+    ctx.fillStyle = color;
+    ctx.fillText(label, x2+6, y2+4);
+  }
+}
+function roundRect(ctx,x,y,w,h,r,fill,stroke){
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  if(fill){ ctx.fillStyle=fill; ctx.fill(); }
+  if(stroke){ ctx.strokeStyle=stroke; ctx.stroke(); }
+}
+
+// ═══════════════════════════════════════════════════════════
+// FRICTION SIM
+// ═══════════════════════════════════════════════════════════
+const frictionCanvas = document.getElementById('friction-canvas');
+const fctx = frictionCanvas.getContext('2d');
+frictionCanvas.width = frictionCanvas.offsetWidth || 340;
+frictionCanvas.height = 140;
+
+let frictionAnimX = 80;
+let frictionAnimRunning = false;
+let frictionAnimId;
+
+function drawFrictionSim(){
+  const F = parseFloat(document.getElementById('push-slider').value);
+  const mu = parseFloat(document.getElementById('mu-slider').value);
+  const m = 20; const g = 10;
+  const ff = mu * m * g * 0.15;
+  const fn = Math.max(0, F - ff);
+  const moving = F > ff;
+
+  document.getElementById('mu-val').textContent = mu.toFixed(2);
+  document.getElementById('push-val').textContent = F;
+  document.getElementById('ff-val').textContent = ff.toFixed(1)+' N';
+  document.getElementById('fn-val').textContent = fn.toFixed(1)+' N';
+  document.getElementById('motion-state').textContent = moving ? (F > ff*1.5 ? 'Moving Fast' : 'Moving') : 'Stationary';
+  document.getElementById('motion-state').style.color = moving ? '#66bb6a' : '#ef5350';
+
+  const W = frictionCanvas.width, H = frictionCanvas.height;
+  fctx.clearRect(0,0,W,H);
+  // Ground
+  fctx.fillStyle = 'rgba(79,195,247,0.1)';
+  fctx.fillRect(0, 95, W, 45);
+  fctx.strokeStyle = 'rgba(79,195,247,0.4)'; fctx.lineWidth=1;
+  fctx.beginPath(); fctx.moveTo(0,95); fctx.lineTo(W,95); fctx.stroke();
+  // Friction texture
+  for(let i=0;i<W;i+=14){
+    fctx.strokeStyle = `rgba(79,195,247,${0.1+mu*0.3})`;
+    fctx.lineWidth=1;
+    fctx.beginPath(); fctx.moveTo(i,95); fctx.lineTo(i+7,108); fctx.stroke();
+  }
+  // Block
+  const bx = frictionAnimX;
+  roundRect(fctx, bx-25, 55, 50, 40, 6, '#1a2035', 'rgba(79,195,247,0.5)');
+  fctx.font = '11px DM Mono'; fctx.fillStyle='rgba(255,255,255,0.6)'; fctx.textAlign='center';
+  fctx.fillText(`${m}kg`, bx, 80); fctx.textAlign='left';
+  // Applied force arrow
+  if(F>0) drawArrow(fctx, bx-25, 75, bx-25-F*1.2, 75, '#f5a623', 'F');
+  // Friction arrow
+  if(ff>0 && moving) drawArrow(fctx, bx+25, 75, bx+25+ff*1.2, 75, '#ef5350', 'f');
+  // Normal arrow
+  drawArrow(fctx, bx, 55, bx, 20, '#66bb6a', 'N');
+
+  if(moving && F>0){
+    frictionAnimX -= (fn/50)*2;
+    if(frictionAnimX < 30) frictionAnimX = W-50;
+  }
+}
+document.getElementById('mu-slider').addEventListener('input', drawFrictionSim);
+document.getElementById('push-slider').addEventListener('input', drawFrictionSim);
+setInterval(drawFrictionSim, 50);
+
+// ═══════════════════════════════════════════════════════════
+// INERTIA SIMULATOR
+// ═══════════════════════════════════════════════════════════
+const inertiaCanvas = document.getElementById('inertia-canvas');
+const ictx = inertiaCanvas.getContext('2d');
+let inertiaX = 60;
+const INERTIA_FORCE = 20;
+
+function drawInertia(){
+  const m = parseFloat(document.getElementById('mass-inertia').value);
+  const a = INERTIA_FORCE / m;
+  document.getElementById('mass-inertia-val').textContent = m;
+  document.getElementById('mass-stat').textContent = m+' kg';
+  document.getElementById('acc-inertia-stat').textContent = a.toFixed(1)+' m/s²';
+  const levels = ['Very Low','Low','Medium','High','Very High'];
+  const idx = Math.floor((m/20)*4);
+  document.getElementById('inertia-stat').textContent = levels[Math.min(idx,4)];
+
+  const W = inertiaCanvas.width, H = 140;
+  ictx.clearRect(0,0,W,H);
+
+  // Ground
+  ictx.fillStyle = 'rgba(245,166,35,0.08)';
+  ictx.fillRect(0,95,W,45);
+  ictx.strokeStyle='rgba(245,166,35,0.2)'; ictx.lineWidth=1;
+  ictx.beginPath(); ictx.moveTo(0,95); ictx.lineTo(W,95); ictx.stroke();
+
+  // Block size proportional to mass
+  const bw = 20 + m*3; const bh = 20 + m*2;
+  const by = 95 - bh;
+  roundRect(ictx, inertiaX-bw/2, by, bw, bh, 4, '#1a2035', 'rgba(245,166,35,0.6)');
+  ictx.font='11px DM Mono'; ictx.fillStyle='rgba(255,255,255,0.7)'; ictx.textAlign='center';
+  ictx.fillText(`${m}kg`, inertiaX, by+bh/2+4); ictx.textAlign='left';
+
+  // Force arrow (constant)
+  drawArrow(ictx, inertiaX-bw/2, by+bh/2, inertiaX-bw/2-50, by+bh/2, '#f5a623', '20N', 2);
+
+  // Acceleration indicator
+  const barW = Math.min(a/20*200, 200);
+  ictx.fillStyle='rgba(79,195,247,0.15)'; ictx.fillRect(W-220, 10, 200, 20);
+  ictx.fillStyle='rgba(79,195,247,0.8)'; ictx.fillRect(W-220, 10, barW, 20);
+  ictx.font='11px DM Mono'; ictx.fillStyle='#fff'; ictx.textAlign='center';
+  ictx.fillText(`a = ${a.toFixed(1)} m/s²`, W-120, 24); ictx.textAlign='left';
+
+  inertiaX += a * 0.3;
+  if(inertiaX > W + bw/2) inertiaX = bw/2 + 20;
+}
+document.getElementById('mass-inertia').addEventListener('input', drawInertia);
+setInterval(drawInertia, 40);
+
+// ═══════════════════════════════════════════════════════════
+// F=ma SIMULATOR
+// ═══════════════════════════════════════════════════════════
+const fmaCanvas = document.getElementById('fma-canvas');
+const fmactx = fmaCanvas.getContext('2d');
+let fmaX = 80;
+
+function drawFma(){
+  const F = parseFloat(document.getElementById('F-slider').value);
+  const m = parseFloat(document.getElementById('m-slider').value);
+  const a = F/m;
+  document.getElementById('F-val').textContent = F;
+  document.getElementById('m-val').textContent = m;
+  document.getElementById('fma-acc').textContent = a.toFixed(2)+' m/s²';
+
+  const W = fmaCanvas.width, H = 160;
+  fmactx.clearRect(0,0,W,H);
+
+  // Ground
+  fmactx.fillStyle='rgba(79,195,247,0.06)'; fmactx.fillRect(0,110,W,50);
+  fmactx.strokeStyle='rgba(79,195,247,0.3)'; fmactx.lineWidth=1;
+  fmactx.beginPath(); fmactx.moveTo(0,110); fmactx.lineTo(W,110); fmactx.stroke();
+
+  // Block
+  const bw = 30+m; const bh=30;
+  roundRect(fmactx, fmaX-bw/2, 80, bw, bh, 5, '#0e1019', 'rgba(79,195,247,0.7)');
+  fmactx.font='12px DM Mono'; fmactx.fillStyle='#aaa'; fmactx.textAlign='center';
+  fmactx.fillText(`${m}kg`, fmaX, 100); fmactx.textAlign='left';
+
+  // Force arrow (proportional)
+  const arrowLen = Math.min(F*1.5, 180);
+  drawArrow(fmactx, fmaX+bw/2, 95, fmaX+bw/2+arrowLen, 95, '#4fc3f7', `F=${F}N`, 2.5);
+
+  // Acceleration text
+  fmactx.font='11px DM Mono'; fmactx.fillStyle='rgba(245,166,35,0.8)';
+  fmactx.fillText(`a = F/m = ${F}/${m} = ${a.toFixed(2)} m/s²`, fmaX-bw/2, 70);
+
+  fmaX += a*0.25;
+  if(fmaX > W+60) fmaX = 60;
+}
+document.getElementById('F-slider').addEventListener('input', drawFma);
+document.getElementById('m-slider').addEventListener('input', drawFma);
+setInterval(drawFma, 40);
+
+// ═══════════════════════════════════════════════════════════
+// GUN RECOIL
+// ═══════════════════════════════════════════════════════════
+const recoilCanvas = document.getElementById('recoil-canvas');
+const rctx = recoilCanvas.getContext('2d');
+let gunX = 200, bulletX = 200, gunFired = false;
+let gv = 0, bv = 0;
+const BULLET_INIT_V = 300;
+
+function drawRecoil(){
+  const gm = parseFloat(document.getElementById('gun-mass').value);
+  const bm = parseFloat(document.getElementById('bullet-mass').value);
+  document.getElementById('gun-mass-val').textContent = gm;
+  document.getElementById('bullet-mass-val').textContent = bm.toFixed(2);
+
+  const W = recoilCanvas.width, H = 160;
+  rctx.clearRect(0,0,W,H);
+
+  // Background label
+  rctx.font='11px DM Mono'; rctx.fillStyle='rgba(255,255,255,0.15)';
+  rctx.textAlign='center'; rctx.fillText("← Gun recoil         Bullet →", W/2, 20); rctx.textAlign='left';
+
+  // Ground line
+  rctx.strokeStyle='rgba(179,157,219,0.3)'; rctx.lineWidth=1;
+  rctx.beginPath(); rctx.moveTo(0,110); rctx.lineTo(W,110); rctx.stroke();
+
+  // Gun
+  const gunW = 40 + gm*5; const gunH = 24;
+  if(gunX > -gunW) roundRect(rctx, gunX-gunW/2, 86, gunW, gunH, 4, '#1a1030', 'rgba(179,157,219,0.7)');
+  rctx.font='10px DM Mono'; rctx.fillStyle='rgba(179,157,219,0.9)'; rctx.textAlign='center';
+  if(gunX > -gunW) rctx.fillText(`${gm}kg`, gunX, 104); rctx.textAlign='left';
+
+  // Bullet
+  if(gunFired){
+    if(bulletX < W+20){
+      rctx.beginPath();
+      rctx.arc(bulletX, 98, 6, 0, Math.PI*2);
+      rctx.fillStyle='rgba(245,166,35,0.9)'; rctx.fill();
+      rctx.font='10px DM Mono'; rctx.fillStyle='#f5a623';
+      rctx.fillText(`${bm}kg`, bulletX-10, 120);
+    }
+    bulletX += bv*0.08;
+    gunX += gv*0.08;
+  }
+}
+
+function fireGun(){
+  const gm = parseFloat(document.getElementById('gun-mass').value);
+  const bm = parseFloat(document.getElementById('bullet-mass').value);
+  // Conservation: 0 = bm*bv + gm*gv => gv = -bm*bv/gm
+  bv = BULLET_INIT_V;
+  gv = -(bm/gm) * BULLET_INIT_V;
+  document.getElementById('bullet-vel').textContent = bv.toFixed(0)+' m/s';
+  document.getElementById('gun-vel').textContent = Math.abs(gv).toFixed(1)+' m/s';
+  gunFired = true;
+}
+function resetGun(){
+  gunFired = false; gunX = 200; bulletX = 200; gv=0; bv=0;
+  document.getElementById('bullet-vel').textContent = '0 m/s';
+  document.getElementById('gun-vel').textContent = '0 m/s';
+}
+setInterval(drawRecoil, 30);
+
+// ═══════════════════════════════════════════════════════════
+// MOMENTUM CALCULATOR VIS
+// ═══════════════════════════════════════════════════════════
+const momVis = document.getElementById('momentum-vis');
+const mvctx = momVis.getContext('2d');
+
+function updateMomentum(){
+  const m = parseFloat(document.getElementById('p-mass').value);
+  const v = parseFloat(document.getElementById('p-vel').value);
+  document.getElementById('p-mass-val').textContent = m.toFixed(1);
+  document.getElementById('p-vel-val').textContent = v;
+  const p = (m*v).toFixed(1);
+  document.getElementById('p-result').textContent = p;
+
+  const W = momVis.width, H = 80;
+  mvctx.clearRect(0,0,W,H);
+  const scale = Math.min(p/300, 1);
+  const grd = mvctx.createLinearGradient(0,0,W*scale,0);
+  grd.addColorStop(0,'rgba(245,166,35,0.8)');
+  grd.addColorStop(1,'rgba(79,195,247,0.8)');
+  mvctx.fillStyle = grd;
+  mvctx.fillRect(0, 20, W*scale, 40);
+  mvctx.font='11px DM Mono'; mvctx.fillStyle='#fff'; mvctx.textAlign='center';
+  mvctx.fillText(`p = ${p} kg·m/s`, W/2, 44); mvctx.textAlign='left';
+}
+document.getElementById('p-mass').addEventListener('input', updateMomentum);
+document.getElementById('p-vel').addEventListener('input', updateMomentum);
+updateMomentum();
+
+// ═══════════════════════════════════════════════════════════
+// COLLISION SIMULATOR
+// ═══════════════════════════════════════════════════════════
+const collCanvas = document.getElementById('collision-canvas');
+const cctx = collCanvas.getContext('2d');
+let collRunning = false, collDone = false;
+let aX = 80, bX = 420, avX = 0, bvX = 0, collTick = 0;
+
+function updateCollisionStats(){
+  const mA = parseFloat(document.getElementById('mA-slider').value);
+  const mB = parseFloat(document.getElementById('mB-slider').value);
+  const uA = parseFloat(document.getElementById('uA-slider').value);
+  document.getElementById('mA-val').textContent = mA;
+  document.getElementById('mB-val').textContent = mB;
+  document.getElementById('uA-val').textContent = uA;
+  document.getElementById('pA-before').textContent = (mA*uA).toFixed(0)+' kg·m/s';
+  document.getElementById('pB-before').textContent = '0 kg·m/s';
+  document.getElementById('pTot-before').textContent = (mA*uA).toFixed(0)+' kg·m/s';
+  document.getElementById('pA-after').textContent = '—';
+  document.getElementById('pB-after').textContent = '—';
+  document.getElementById('pTot-after').textContent = '—';
+  collDone = false; aX = 80; bX = 420; avX=0; bvX=0;
+}
+
+['mA-slider','mB-slider','uA-slider'].forEach(id => 
+  document.getElementById(id).addEventListener('input', ()=>{ if(!collRunning) updateCollisionStats(); }));
+
+function drawCollision(){
+  const mA = parseFloat(document.getElementById('mA-slider').value);
+  const mB = parseFloat(document.getElementById('mB-slider').value);
+  const uA = parseFloat(document.getElementById('uA-slider').value);
+
+  const W = collCanvas.width, H = 160;
+  cctx.clearRect(0,0,W,H);
+  cctx.fillStyle='rgba(102,187,106,0.06)'; cctx.fillRect(0,95,W,65);
+  cctx.strokeStyle='rgba(102,187,106,0.3)'; cctx.lineWidth=1;
+  cctx.beginPath(); cctx.moveTo(0,95); cctx.lineTo(W,95); cctx.stroke();
+
+  const rA = 10+mA*2.5; const rB = 10+mB*2.5;
+  // Ball A
+  cctx.beginPath(); cctx.arc(aX, 80, rA, 0, Math.PI*2);
+  cctx.fillStyle='rgba(79,195,247,0.8)'; cctx.fill();
+  cctx.font='11px DM Mono'; cctx.fillStyle='#fff'; cctx.textAlign='center';
+  cctx.fillText(`A: ${mA}kg`, aX, 82);
+
+  // Ball B
+  cctx.beginPath(); cctx.arc(bX, 80, rB, 0, Math.PI*2);
+  cctx.fillStyle='rgba(179,157,219,0.8)'; cctx.fill();
+  cctx.fillText(`B: ${mB}kg`, bX, 82);
+
+  if(collRunning && !collDone){
+    aX += avX || uA*0.4;
+    if(aX + rA >= bX - rB){
+      // Elastic collision
+      const vA = ((mA-mB)*uA)/(mA+mB);
+      const vB = (2*mA*uA)/(mA+mB);
+      avX = vA*0.4; bvX = vB*0.4;
+      collDone = true;
+      document.getElementById('pA-after').textContent = (mA*vA).toFixed(1)+' kg·m/s';
+      document.getElementById('pB-after').textContent = (mB*vB).toFixed(1)+' kg·m/s';
+      document.getElementById('pTot-after').textContent = (mA*uA).toFixed(1)+' kg·m/s';
+    }
+  } else if(collDone){
+    aX += avX; bX += bvX;
+    if(bX > W+100 || aX < -100) { collRunning=false; collDone=false; }
+  }
+  cctx.textAlign='left';
+}
+function startCollision(){ updateCollisionStats(); collRunning=true; aX=80; bX=420; }
+function resetCollision(){ collRunning=false; collDone=false; updateCollisionStats(); }
+setInterval(drawCollision,30);
+updateCollisionStats();
+
+// ═══════════════════════════════════════════════════════════
+// SANDBOX
+// ═══════════════════════════════════════════════════════════
+const sbCanvas = document.getElementById('sandbox-canvas');
+const sbctx = sbCanvas.getContext('2d');
+let sbRunning = false, sbX = 60, sbV = 0, sbDist = 0;
+
+function getSbValues(){
+  return {
+    F: parseFloat(document.getElementById('sb-force').value),
+    m: parseFloat(document.getElementById('sb-mass').value),
+    mu: parseFloat(document.getElementById('sb-mu').value)
+  };
+}
+['sb-force','sb-mass','sb-mu'].forEach(id => {
+  document.getElementById(id).addEventListener('input', ()=>{
+    const {F,m,mu} = getSbValues();
+    document.getElementById('sb-force-val').textContent=F;
+    document.getElementById('sb-mass-val').textContent=m;
+    document.getElementById('sb-mu-val').textContent=mu.toFixed(2);
+    const ff = mu*m*10*0.15;
+    const fnet = Math.max(0,F-ff);
+    const a = fnet/m;
+    document.getElementById('sb-net').textContent = fnet.toFixed(1)+' N';
+    document.getElementById('sb-acc').textContent = a.toFixed(2)+' m/s²';
+  });
+});
+
+function toggleSandbox(){
+  sbRunning = !sbRunning;
+  document.getElementById('sb-toggle').textContent = sbRunning ? '⏸ Pause' : '▶ Resume';
+}
+function resetSandbox(){
+  sbRunning=false; sbX=60; sbV=0; sbDist=0;
+  document.getElementById('sb-toggle').textContent='▶ Start';
+  document.getElementById('sb-vel').textContent='0.0 m/s';
+  document.getElementById('sb-dist').textContent='0.0 m';
+}
+
+function drawSandbox(){
+  const {F,m,mu} = getSbValues();
+  const ff = mu*m*10*0.15;
+  const fnet = Math.max(0, F-ff);
+  const a = fnet/m;
+
+  const W = sbCanvas.width, H = 180;
+  sbctx.clearRect(0,0,W,H);
+
+  // Ground
+  sbctx.fillStyle='rgba(245,166,35,0.06)'; sbctx.fillRect(0,115,W,65);
+  sbctx.strokeStyle='rgba(245,166,35,0.25)'; sbctx.lineWidth=1;
+  sbctx.beginPath(); sbctx.moveTo(0,115); sbctx.lineTo(W,115); sbctx.stroke();
+  // Grid lines
+  for(let i=0;i<W;i+=60){
+    sbctx.strokeStyle='rgba(255,255,255,0.03)'; sbctx.lineWidth=1;
+    sbctx.beginPath(); sbctx.moveTo(i,0); sbctx.lineTo(i,H); sbctx.stroke();
+  }
+
+  // Block
+  const bw = 40; const bh = 36;
+  roundRect(sbctx, sbX-bw/2, 79, bw, bh, 6, '#0f1522', 'rgba(245,166,35,0.8)');
+  sbctx.font='11px DM Mono'; sbctx.fillStyle='rgba(245,166,35,0.9)'; sbctx.textAlign='center';
+  sbctx.fillText(`${m}kg`, sbX, 101); sbctx.textAlign='left';
+
+  // Force arrows
+  if(F>0){
+    const flen = Math.min(F*1.2, 200);
+    drawArrow(sbctx, sbX-bw/2, 97, sbX-bw/2-flen, 97, '#f5a623', `F=${F}N`, 2.5);
+  }
+  if(ff>0){
+    const flen = Math.min(ff*1.2, 100);
+    drawArrow(sbctx, sbX+bw/2, 97, sbX+bw/2+flen, 97, '#ef5350', `f=${ff.toFixed(1)}N`, 2);
+  }
+  drawArrow(sbctx, sbX, 79, sbX, 45, '#66bb6a', `N`, 2);
+  drawArrow(sbctx, sbX, 115, sbX, 145, '#ef9a9a', `W`, 2);
+
+  // Info overlay
+  sbctx.font='11px DM Mono'; sbctx.fillStyle='rgba(79,195,247,0.7)';
+  sbctx.fillText(`Fnet=${fnet.toFixed(1)}N  a=${a.toFixed(2)}m/s²  v=${sbV.toFixed(1)}m/s`, 10, 20);
+
+  if(sbRunning){
+    sbV += a*0.05;
+    sbX -= sbV*0.5;
+    sbDist += sbV*0.05*0.5;
+    if(sbX < -bw/2){ sbX = W+bw/2; sbV = 0; }
+    document.getElementById('sb-vel').textContent = sbV.toFixed(2)+' m/s';
+    document.getElementById('sb-dist').textContent = sbDist.toFixed(1)+' m';
+  }
+  document.getElementById('sb-net').textContent = fnet.toFixed(1)+' N';
+  document.getElementById('sb-acc').textContent = a.toFixed(2)+' m/s²';
+}
+setInterval(drawSandbox, 40);
+
+// ═══════════════════════════════════════════════════════════
+// FBD CANVAS
+// ═══════════════════════════════════════════════════════════
+const fbdCanvas = document.getElementById('fbd-canvas');
+const fbdctx = fbdCanvas.getContext('2d');
+
+function drawFBD(){
+  const F = parseFloat(document.getElementById('fbd-horiz').value);
+  const m = parseFloat(document.getElementById('fbd-mass').value);
+  const mu = parseFloat(document.getElementById('fbd-mu').value);
+  document.getElementById('fbd-horiz-val').textContent = F;
+  document.getElementById('fbd-mass-val').textContent = m;
+  document.getElementById('fbd-mu-val').textContent = mu.toFixed(2);
+
+  const W = fbdCanvas.width, H = 300;
+  const cx = W/2, cy = 150;
+  fbdctx.clearRect(0,0,W,H);
+
+  // Block
+  roundRect(fbdctx, cx-35, cy-30, 70, 60, 6, '#0f1522', 'rgba(79,195,247,0.7)');
+  fbdctx.font='13px DM Mono'; fbdctx.fillStyle='rgba(255,255,255,0.8)'; fbdctx.textAlign='center';
+  fbdctx.fillText(`${m} kg`, cx, cy+5);
+
+  const W_f = m*10; // Weight
+  const N = W_f; // Normal force
+  const ff = mu*N;
+  const fnet = Math.max(0, F-ff);
+  const a = fnet/m;
+
+  document.getElementById('fbd-net').textContent = fnet.toFixed(1)+' N';
+  document.getElementById('fbd-acc-val').textContent = a.toFixed(2)+' m/s²';
+
+  const scale = 1.5;
+  // Weight (down)
+  drawArrow(fbdctx, cx, cy+30, cx, cy+30+W_f*scale*0.15, '#ef9a9a', `W=${W_f}N`, 2.5);
+  // Normal (up)
+  drawArrow(fbdctx, cx, cy-30, cx, cy-30-N*scale*0.15, '#66bb6a', `N=${N.toFixed(0)}N`, 2.5);
+  // Applied (left)
+  const fa = Math.min(F*2, 150);
+  drawArrow(fbdctx, cx-35, cy, cx-35-fa, cy, '#f5a623', `F=${F}N`, 2.5);
+  // Friction (right, if moving)
+  if(ff>0 && F>0){
+    const ffa = Math.min(ff*2, 100);
+    drawArrow(fbdctx, cx+35, cy, cx+35+ffa, cy, '#ef5350', `f=${ff.toFixed(1)}N`, 2);
+  }
+
+  // Labels
+  fbdctx.font='10px DM Mono'; fbdctx.fillStyle='rgba(255,255,255,0.3)';
+  fbdctx.fillText('Free Body Diagram', 10, 20);
+  fbdctx.textAlign='left';
+}
+['fbd-horiz','fbd-mass','fbd-mu'].forEach(id => document.getElementById(id).addEventListener('input', drawFBD));
+drawFBD();
+
+// ═══════════════════════════════════════════════════════════
+// MASS COMPARISON
+// ═══════════════════════════════════════════════════════════
+const compCanvas = document.getElementById('compare-canvas');
+const compctx = compCanvas.getContext('2d');
+let c1X = 60, c2X = 60;
+
+function drawCompare(){
+  const m1 = parseFloat(document.getElementById('m1-slider').value);
+  const m2 = parseFloat(document.getElementById('m2-slider').value);
+  const F = parseFloat(document.getElementById('both-force').value);
+  document.getElementById('m1-val').textContent = m1;
+  document.getElementById('m2-val').textContent = m2;
+  document.getElementById('both-f-val').textContent = F;
+  const a1 = F/m1, a2 = F/m2;
+  document.getElementById('a1-val').textContent = a1.toFixed(2)+' m/s²';
+  document.getElementById('a2-val').textContent = a2.toFixed(2)+' m/s²';
+
+  const W = compCanvas.width, H = 200;
+  compctx.clearRect(0,0,W,H);
+
+  // Rows
+  compctx.fillStyle='rgba(79,195,247,0.05)'; compctx.fillRect(0,10,W,80);
+  compctx.fillStyle='rgba(179,157,219,0.05)'; compctx.fillRect(0,110,W,80);
+
+  // Labels
+  compctx.font='11px DM Mono';
+  compctx.fillStyle='rgba(79,195,247,0.6)'; compctx.fillText(`Mass 1: ${m1}kg  |  a = ${a1.toFixed(2)} m/s²`, 10, 25);
+  compctx.fillStyle='rgba(179,157,219,0.6)'; compctx.fillText(`Mass 2: ${m2}kg  |  a = ${a2.toFixed(2)} m/s²`, 10, 125);
+
+  // Block 1
+  const bw1 = 20+m1*2;
+  roundRect(compctx, c1X-bw1/2, 30, bw1, 40, 4, '#0e1019', 'rgba(79,195,247,0.8)');
+  compctx.fillStyle='rgba(79,195,247,0.9)'; compctx.textAlign='center';
+  compctx.fillText(`${m1}kg`, c1X, 55);
+
+  // Block 2
+  const bw2 = 20+m2*2;
+  roundRect(compctx, c2X-bw2/2, 130, bw2, 40, 4, '#0e1019', 'rgba(179,157,219,0.8)');
+  compctx.fillStyle='rgba(179,157,219,0.9)';
+  compctx.fillText(`${m2}kg`, c2X, 155);
+
+  // Force arrows
+  drawArrow(compctx, c1X-bw1/2, 50, c1X-bw1/2-60, 50, '#f5a623', `${F}N`);
+  drawArrow(compctx, c2X-bw2/2, 150, c2X-bw2/2-60, 150, '#f5a623', `${F}N`);
+
+  compctx.textAlign='left';
+  c1X -= a1*0.25; c2X -= a2*0.25;
+  if(c1X < -50) c1X = W+50;
+  if(c2X < -50) c2X = W+50;
+}
+['m1-slider','m2-slider','both-force'].forEach(id => document.getElementById(id).addEventListener('input', ()=>{c1X=60;c2X=60;}));
+setInterval(drawCompare, 40);
+
+// ═══════════════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════════════
+function switchTab(btn, panelId){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+  if(panelId==='tab-fbd') drawFBD();
+}
+
+// ═══════════════════════════════════════════════════════════
+// ACCORDION
+// ═══════════════════════════════════════════════════════════
+function toggleAccordion(head){
+  const acc = head.parentElement;
+  acc.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════════
+const questions = [
+  {q:"Newton's First Law is also known as:", opts:["Law of Momentum","Law of Inertia","Law of Action-Reaction","Law of Conservation"], ans:1},
+  {q:"What is the SI unit of momentum?", opts:["N","kg·m/s²","kg·m/s","J"], ans:2},
+  {q:"If a 5 kg object has an acceleration of 4 m/s², the force applied is:", opts:["1.25 N","9 N","20 N","24 N"], ans:2},
+  {q:"Action and reaction forces in Newton's 3rd Law:", opts:["Act on the same body","Are unequal","Act on different bodies","Cancel each other"], ans:2},
+  {q:"The total momentum of a system is conserved when:", opts:["Friction is zero","No external unbalanced force acts","Velocity is constant","Mass is constant"], ans:1},
+  {q:"Inertia depends upon:", opts:["Speed","Velocity","Mass","Acceleration"], ans:2},
+  {q:"A 2 kg object moving at 10 m/s has momentum:", opts:["5 kg·m/s","20 kg·m/s","12 kg·m/s","8 kg·m/s"], ans:1},
+  {q:"When a gun fires, the gun recoils because of:", opts:["First Law","Second Law","Third Law","Law of Conservation of Energy"], ans:2},
+  {q:"1 Newton is defined as the force that gives a 1 kg mass an acceleration of:", opts:["10 m/s²","9.8 m/s²","1 m/s²","0.1 m/s²"], ans:2},
+  {q:"A passenger in a bus lurches forward when brakes are applied due to:", opts:["Inertia of rest","Inertia of motion","Action-reaction","Friction"], ans:1},
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function loadQuestion(){
+  const q = questions[qIdx];
+  document.getElementById('q-num').textContent = qIdx+1;
+  document.getElementById('score').textContent = score;
+  document.getElementById('quiz-progress').style.width = ((qIdx+1)/10*100)+'%';
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('next-btn').style.display='none';
+  answered = false;
+  const optsEl = document.getElementById('quiz-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i,btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(i, btn){
+  if(answered) return;
+  answered = true;
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((o,idx) => {
+    if(idx === q.ans) o.classList.add('correct');
+    else if(idx === i && i !== q.ans) o.classList.add('wrong');
+    o.style.pointerEvents='none';
+  });
+  if(i === q.ans){ score++; document.getElementById('quiz-feedback').textContent = '✅ Correct!'; document.getElementById('quiz-feedback').style.color='#66bb6a'; }
+  else { document.getElementById('quiz-feedback').textContent = `❌ Incorrect. The answer is: "${q.opts[q.ans]}"`; document.getElementById('quiz-feedback').style.color='#ef5350'; }
+  document.getElementById('next-btn').style.display='inline-block';
+}
+
+function nextQuestion(){
+  qIdx++;
+  if(qIdx >= 10){
+    document.getElementById('quiz-container').style.display='none';
+    document.getElementById('quiz-result').style.display='block';
+    document.getElementById('final-score').textContent = score;
+  } else { loadQuestion(); }
+}
+function restartQuiz(){ qIdx=0; score=0; answered=false; document.getElementById('quiz-container').style.display='block'; document.getElementById('quiz-result').style.display='none'; loadQuestion(); }
+loadQuestion();
+
+// ═══════════════════════════════════════════════════════════
+// SIDENAV ACTIVE
+// ═══════════════════════════════════════════════════════════
+const sections = ['hero','forces','law1','law2','law3','momentum','conservation','lab','quiz'];
+const navLinks = document.querySelectorAll('.sidenav a');
+window.addEventListener('scroll', ()=>{
+  const scrollY = window.scrollY + window.innerHeight/2;
+  sections.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(el && scrollY >= el.offsetTop){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      if(navLinks[i]) navLinks[i].classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>

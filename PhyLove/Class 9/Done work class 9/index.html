@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 9 Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="icon-btn" data-nav-toggle aria-label="Open content menu">☰</button>
+      <a class="brand" href="index.html" aria-label="Class 9 Learning Hub home">
+        <span class="brand-mark">9</span>
+        <h1>CODEXSEC <span>Class 9 Learning Hub</span></h1>
+      </a>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="home_page.html">Old Home</a>
+      <a class="pill-btn primary" href="#chapters">Start</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="overlay" data-overlay></div>
+    <main class="content">
+      <div class="main">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Home Page</p>
+            <h2>Class 9 modules, now in a <span>clear path</span>.</h2>
+            <p class="lead">Browse every chapter, open each chapter page, then jump into focused subtopic pages. The left slide-out structure stays available everywhere.</p>
+            <div class="hero-actions">
+              <a class="pill-btn primary" href="#chapters">Explore chapters</a>
+              <a class="pill-btn" href="force_laws_of_motion_interactive.html">Open a full module</a>
+            </div>
+          </div>
+          <div class="panel mission-panel">
+            <h3>Content Map</h3>
+            <div class="meter"><span></span></div>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <strong data-chapter-count>0</strong>
+                <span>Chapters</span>
+              </div>
+              <div class="mini-stat">
+                <strong data-topic-count>0</strong>
+                <span>Subtopics</span>
+              </div>
+              <div class="mini-stat">
+                <strong>3</strong>
+                <span>Page Levels</span>
+              </div>
+              <div class="mini-stat">
+                <strong>100%</strong>
+                <span>Linked</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="chapters">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Chapter Index</p>
+              <h2>Choose a chapter</h2>
+            </div>
+          </div>
+          <div class="grid" data-chapter-grid></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+  <script>renderHome();</script>
+</body>
+</html>

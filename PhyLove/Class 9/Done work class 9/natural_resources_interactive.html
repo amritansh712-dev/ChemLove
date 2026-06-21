@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CODEXSEC | Ch.14 Natural Resources</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --glass-bg: rgba(13,18,40,0.6);
+  --glass-border: rgba(255,255,255,0.1);
+  --glow-cyan: rgba(0,218,243,0.4);
+  --c-bg: #0d1228;
+  --c-primary: #00daf3;
+  --c-secondary: #ffb4a3;
+  --c-tertiary: #d1bcff;
+  --c-error: #ffb4ab;
+  --c-surface: #191e35;
+  --c-text: #dde1ff;
+  --c-muted: #bac9cc;
+}
+*{box-sizing:border-box;}
+body{
+  background-color:#0d1228;
+  background-image:
+    radial-gradient(ellipse at 70% 10%, rgba(0,218,243,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(136,39,15,0.07) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(100,50,200,0.04) 0%, transparent 60%);
+  background-attachment:fixed;
+  color:#dde1ff;
+  font-family:'Manrope',sans-serif;
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+.glass{background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);}
+.glow-border{border:1px solid rgba(0,218,243,0.3);box-shadow:0 0 20px rgba(0,218,243,0.08);}
+.holo{background:linear-gradient(135deg,rgba(0,218,243,0.12) 0%,rgba(0,104,117,0.04) 100%);border-top:1px solid rgba(0,218,243,0.35);}
+.scanline{width:100%;height:2px;background:linear-gradient(90deg,transparent,#00daf3,transparent);position:absolute;top:0;left:0;animation:scan 4s linear infinite;opacity:0.3;pointer-events:none;}
+@keyframes scan{0%{transform:translateY(0);}100%{transform:translateY(300px);}}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;font-weight:500;}
+.mono{font-family:'JetBrains Mono',monospace;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+
+/* Tabs */
+.tab-btn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;transition:all 0.3s;background:transparent;color:#bac9cc;}
+.tab-btn.active{background:rgba(0,218,243,0.15);border-color:rgba(0,218,243,0.5);color:#00daf3;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* Range inputs */
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,0.1);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#00daf3;cursor:pointer;box-shadow:0 0 8px rgba(0,218,243,0.6);}
+input[type=range].secondary::-webkit-slider-thumb{background:#ffb4a3;box-shadow:0 0 8px rgba(255,180,163,0.6);}
+input[type=range].tertiary::-webkit-slider-thumb{background:#d1bcff;box-shadow:0 0 8px rgba(209,188,255,0.6);}
+
+/* Pulse animations */
+@keyframes pulse-glow{0%,100%{opacity:1;}50%{opacity:0.5;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes spin-slow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes fade-in{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.float{animation:float 3s ease-in-out infinite;}
+.spin-slow{animation:spin-slow 20s linear infinite;}
+.fade-in{animation:fade-in 0.4s ease forwards;}
+
+/* Cycle diagram nodes */
+.cycle-node{cursor:pointer;transition:all 0.3s;}
+.cycle-node:hover .node-circle{filter:brightness(1.3);}
+.node-circle{transition:all 0.3s;}
+.active-node .node-circle{filter:brightness(1.5);stroke-width:3;}
+
+/* Theory card */
+.theory-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;margin-bottom:12px;transition:border-color 0.3s;}
+.theory-card:hover{border-color:rgba(0,218,243,0.3);}
+.formula-box{background:rgba(0,218,243,0.05);border:1px solid rgba(0,218,243,0.2);border-radius:8px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#00daf3;margin:10px 0;}
+
+/* Progress bars */
+.bar-fill{height:100%;border-radius:4px;transition:width 0.6s ease;}
+
+/* SVG arrows animation */
+@keyframes dash-flow{to{stroke-dashoffset:-20;}}
+.flowing-dash{stroke-dasharray:6 4;animation:dash-flow 1.5s linear infinite;}
+
+/* Accordion */
+.accordion-content{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.accordion-content.open{max-height:1000px;}
+
+/* Tooltip */
+.tooltip{position:absolute;background:rgba(13,18,40,0.95);border:1px solid rgba(0,218,243,0.4);border-radius:8px;padding:10px 14px;font-size:12px;color:#dde1ff;z-index:100;pointer-events:none;min-width:160px;max-width:220px;box-shadow:0 8px 32px rgba(0,0,0,0.5);}
+
+/* Quiz */
+.quiz-opt{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 16px;cursor:pointer;transition:all 0.3s;font-size:13px;}
+.quiz-opt:hover{border-color:rgba(0,218,243,0.4);background:rgba(0,218,243,0.06);}
+.quiz-opt.correct{border-color:#4caf50;background:rgba(76,175,80,0.1);}
+.quiz-opt.wrong{border-color:#f44336;background:rgba(244,67,54,0.1);}
+
+/* Scroll indicator */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(0,218,243,0.3);border-radius:4px;}
+
+.chapter-nav-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s;}
+.chapter-nav-dot.active{background:#00daf3;box-shadow:0 0 8px rgba(0,218,243,0.8);}
+
+.grid-bg{
+  background-image:linear-gradient(rgba(0,218,243,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,218,243,0.04) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+
+@media(min-width:768px){
+  .main-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{
+  colors:{
+    "surface-tint":"#00daf3","primary":"#c3f5ff","outline":"#849396",
+    "tertiary":"#f2e9ff","on-surface":"#dde1ff","secondary":"#ffb4a3",
+    "tertiary-container":"#d9c8ff","on-surface-variant":"#bac9cc",
+    "primary-container":"#00e5ff","background":"#0d1228",
+    "surface-container":"#191e35","surface-container-high":"#242940",
+    "surface-container-highest":"#2f334b","surface-dim":"#0d1228",
+    "surface-bright":"#333850","error":"#ffb4ab","on-primary":"#00363d",
+    "on-secondary":"#621000","on-tertiary":"#3c0090"
+  },
+  borderRadius:{DEFAULT:"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},
+  fontFamily:{
+    body:["Manrope"],"mono":["JetBrains Mono"],"display":["Space Grotesk"]
+  }
+}}}
+</script>
+</head>
+<body class="pb-28">
+
+<!-- Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-5 py-3 bg-[#0d1228]/60 backdrop-blur-xl border-b border-white/10">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-[#00daf3]/20 flex items-center justify-center border border-[#00daf3]/40">
+      <span class="material-symbols-outlined text-[#00daf3] text-sm">hub</span>
+    </div>
+    <div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#dde1ff;letter-spacing:-0.03em;">CODEXSEC</h1>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <div class="px-3 py-1 bg-[#00daf3]/10 border border-[#00daf3]/20 rounded-full">
+      <span class="mono text-[11px] text-[#00daf3]">CH.14 · NATURAL RESOURCES</span>
+    </div>
+    <div class="px-3 py-1 bg-[#ffb4a3]/10 border border-[#ffb4a3]/20 rounded-full hidden sm:block">
+      <span class="mono text-[11px] text-[#ffb4a3]">1250 XP</span>
+    </div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="mt-16 px-4 space-y-6 max-w-2xl mx-auto">
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="relative h-64 rounded-xl overflow-hidden mt-2 grid-bg border border-[#00daf3]/10">
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-10">
+      <div class="section-label text-[#00daf3] mb-3 opacity-70">CLASS 9 · CHAPTER 14</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-0.03em;color:#dde1ff;line-height:1.1;">Natural Resources</h2>
+      <p style="font-size:13px;color:#bac9cc;margin-top:10px;max-width:340px;line-height:1.6;">Earth's three spheres · Biogeochemical cycles · Pollution · Soil formation · Ozone layer</p>
+      <div class="flex gap-2 mt-4 flex-wrap justify-center">
+        <span class="px-3 py-1 text-[10px] mono border border-[#00daf3]/30 rounded-full text-[#00daf3]">LITHOSPHERE</span>
+        <span class="px-3 py-1 text-[10px] mono border border-[#ffb4a3]/30 rounded-full text-[#ffb4a3]">HYDROSPHERE</span>
+        <span class="px-3 py-1 text-[10px] mono border border-[#d1bcff]/30 rounded-full text-[#d1bcff]">ATMOSPHERE</span>
+      </div>
+    </div>
+    <!-- Animated orbs -->
+    <div class="absolute top-6 right-8 w-20 h-20 rounded-full bg-[#00daf3]/5 blur-xl float"></div>
+    <div class="absolute bottom-4 left-6 w-16 h-16 rounded-full bg-[#ffb4a3]/5 blur-xl float" style="animation-delay:1.5s;"></div>
+    <div class="scanline"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       1. THE BIOSPHERE — INTERACTIVE LAYERS
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="material-symbols-outlined text-[#00daf3]">public</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">The Biosphere</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 1 · EARTH'S COMPONENTS</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#bac9cc;margin:10px 0 16px;line-height:1.7;">The Earth has three non-living <strong style="color:#dde1ff;">abiotic</strong> components: the <em>Lithosphere</em> (outer crust), <em>Hydrosphere</em> (water bodies covering ~75% of Earth), and <em>Atmosphere</em> (air blanket). The zone where life is sustained — where all three overlap — is called the <strong style="color:#00daf3;">Biosphere</strong>. It has a <strong style="color:#dde1ff;">biotic component</strong> (living organisms) and an <strong style="color:#dde1ff;">abiotic component</strong> (air, water, soil).</p>
+
+    <!-- Interactive Sphere Selector -->
+    <div class="flex gap-2 mb-4 flex-wrap">
+      <button class="tab-btn active" onclick="showSphere('atmos', this)">🌫️ ATMOSPHERE</button>
+      <button class="tab-btn" onclick="showSphere('hydro', this)">💧 HYDROSPHERE</button>
+      <button class="tab-btn" onclick="showSphere('litho', this)">🪨 LITHOSPHERE</button>
+      <button class="tab-btn" onclick="showSphere('bio', this)">🌿 BIOSPHERE</button>
+    </div>
+
+    <div id="sphere-atmos" class="tab-panel active fade-in">
+      <div class="theory-card border-[#00daf3]/30">
+        <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-[#00daf3] text-lg">air</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">Atmosphere</span></div>
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;">The gaseous layer surrounding Earth. Composition: <strong style="color:#dde1ff;">78% Nitrogen (N₂)</strong>, <strong style="color:#dde1ff;">21% Oxygen (O₂)</strong>, ~0.04% CO₂, and traces of Argon, water vapour, and dust particles. It protects life from harmful solar radiation and regulates temperature.</p>
+        <div class="grid grid-cols-3 gap-3 mt-3">
+          <div class="text-center p-2 rounded-lg" style="background:rgba(0,218,243,0.07);">
+            <div class="mono text-[#00daf3] text-lg font-bold">78%</div>
+            <div class="text-[10px] text-[#bac9cc] mt-1">NITROGEN</div>
+          </div>
+          <div class="text-center p-2 rounded-lg" style="background:rgba(0,218,243,0.07);">
+            <div class="mono text-[#00daf3] text-lg font-bold">21%</div>
+            <div class="text-[10px] text-[#bac9cc] mt-1">OXYGEN</div>
+          </div>
+          <div class="text-center p-2 rounded-lg" style="background:rgba(255,180,163,0.07);">
+            <div class="mono text-[#ffb4a3] text-lg font-bold">0.04%</div>
+            <div class="text-[10px] text-[#bac9cc] mt-1">CO₂</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="sphere-hydro" class="tab-panel">
+      <div class="theory-card border-[#00daf3]/30">
+        <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-[#00daf3] text-lg">water_drop</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">Hydrosphere</span></div>
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;">All water bodies on Earth — oceans, rivers, lakes, glaciers, and groundwater. Water covers <strong style="color:#dde1ff;">~75% of Earth's surface</strong>. All cellular processes and biochemical reactions occur in a liquid medium. Terrestrial life needs <strong style="color:#dde1ff;">fresh water</strong> because their bodies cannot eliminate high concentrations of dissolved salts present in marine/saline water.</p>
+      </div>
+    </div>
+    <div id="sphere-litho" class="tab-panel">
+      <div class="theory-card border-[#d1bcff]/30">
+        <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-[#d1bcff] text-lg">landscape</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">Lithosphere</span></div>
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;">The rigid outermost shell of Earth — the crust and upper mantle. It provides the foundation for soil formation. The outermost layer (soil) is formed from <strong style="color:#dde1ff;">powdered rock and decayed organic material</strong>. Soil is indispensable for plant growth and terrestrial ecosystems.</p>
+      </div>
+    </div>
+    <div id="sphere-bio" class="tab-panel">
+      <div class="theory-card border-[#4caf50]/40">
+        <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-green-400 text-lg">eco</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">Biosphere</span></div>
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;">The zone of life on Earth where the atmosphere, hydrosphere, and lithosphere <strong style="color:#dde1ff;">all intersect</strong>. It includes all living organisms (biotic component) and their physical surroundings (abiotic component: air, water, soil). Life exists from the deep ocean floor to the upper atmosphere.</p>
+      </div>
+    </div>
+
+    <!-- Earth Layer SVG -->
+    <div class="mt-4 flex justify-center">
+      <svg viewBox="0 0 280 180" width="280" height="180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Atmosphere ring -->
+        <circle cx="140" cy="100" r="80" fill="none" stroke="rgba(0,218,243,0.15)" stroke-width="22"/>
+        <text x="140" y="24" text-anchor="middle" fill="rgba(0,218,243,0.8)" font-size="10" font-family="JetBrains Mono">ATMOSPHERE</text>
+        <!-- Hydrosphere ring -->
+        <circle cx="140" cy="100" r="60" fill="none" stroke="rgba(100,160,255,0.2)" stroke-width="12"/>
+        <text x="140" y="44" text-anchor="middle" fill="rgba(100,160,255,0.7)" font-size="9" font-family="JetBrains Mono">HYDROSPHERE</text>
+        <!-- Lithosphere -->
+        <circle cx="140" cy="100" r="46" fill="rgba(180,120,60,0.1)" stroke="rgba(209,188,255,0.3)" stroke-width="1"/>
+        <text x="140" y="57" text-anchor="middle" fill="rgba(209,188,255,0.7)" font-size="8" font-family="JetBrains Mono">LITHOSPHERE</text>
+        <!-- Biosphere label -->
+        <text x="140" y="98" text-anchor="middle" fill="#00daf3" font-size="12" font-family="Space Grotesk" font-weight="600">BIOSPHERE</text>
+        <text x="140" y="112" text-anchor="middle" fill="rgba(0,218,243,0.5)" font-size="8" font-family="JetBrains Mono">zone of life</text>
+        <!-- Small orbiting dot -->
+        <circle r="3" fill="#00daf3" opacity="0.8">
+          <animateMotion dur="4s" repeatCount="indefinite" path="M 140,100 m -80,0 a 80,80 0 1,1 0,0.001"/>
+        </circle>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       2. AIR — WINDS & AIR POLLUTION
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="material-symbols-outlined text-[#00daf3]">air</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Air, Winds & Pollution</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 2 · ATMOSPHERIC DYNAMICS</p>
+      </div>
+    </div>
+
+    <!-- Theory -->
+    <div class="theory-card mt-3">
+      <p style="font-size:13px;color:#bac9cc;line-height:1.7;"><strong style="color:#dde1ff;">Winds</strong> are created by the <strong style="color:#00daf3;">uneven heating of the atmosphere</strong> over land and water. During the <strong>day</strong>, land heats up faster than water → air above land rises → low-pressure zone → wind blows from sea to land (<em style="color:#00daf3;">Sea Breeze</em>). At <strong>night</strong>, land cools faster → air moves from land to sea (<em style="color:#00daf3;">Land Breeze</em>). On a larger scale, uneven heating creates seasonal winds like the <strong>monsoon</strong>.</p>
+    </div>
+
+    <!-- Wind Simulator -->
+    <div class="mt-4 rounded-xl overflow-hidden border border-white/10" style="background:rgba(0,0,0,0.3);">
+      <div class="flex border-b border-white/10">
+        <button id="wind-day-btn" class="flex-1 py-2 text-[11px] mono text-[#00daf3] border-r border-white/10" style="background:rgba(0,218,243,0.1);" onclick="setWindMode('day')">☀️ DAY · SEA BREEZE</button>
+        <button id="wind-night-btn" class="flex-1 py-2 text-[11px] mono text-[#bac9cc]" onclick="setWindMode('night')">🌙 NIGHT · LAND BREEZE</button>
+      </div>
+      <div class="p-4">
+        <svg id="wind-svg" viewBox="0 0 300 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sun/Moon -->
+          <circle id="wind-star" cx="150" cy="18" r="12" fill="#ffd54f" opacity="0.9"/>
+          <text id="wind-star-label" x="150" y="22" text-anchor="middle" font-size="10" fill="#ffd54f">☀</text>
+          <!-- Land -->
+          <rect x="0" y="80" width="150" height="50" fill="rgba(180,120,60,0.3)" rx="0"/>
+          <text x="75" y="108" text-anchor="middle" fill="rgba(209,188,255,0.8)" font-size="11" font-family="JetBrains Mono">LAND</text>
+          <!-- Sea -->
+          <rect x="150" y="88" width="150" height="42" fill="rgba(0,100,180,0.3)" rx="0"/>
+          <text x="225" y="113" text-anchor="middle" fill="rgba(100,180,255,0.8)" font-size="11" font-family="JetBrains Mono">SEA</text>
+          <!-- Hot/cold markers -->
+          <text id="land-temp" x="75" y="97" text-anchor="middle" fill="#ff7043" font-size="10" font-family="JetBrains Mono">HOT</text>
+          <text id="sea-temp" x="225" y="100" text-anchor="middle" fill="#00bcd4" font-size="10" font-family="JetBrains Mono">COOL</text>
+          <!-- Wind arrows group -->
+          <g id="wind-arrows">
+            <!-- Low pressure bubble over land -->
+            <ellipse id="pressure-bubble" cx="75" cy="65" rx="30" ry="12" fill="rgba(255,112,67,0.15)" stroke="rgba(255,112,67,0.4)" stroke-width="1" stroke-dasharray="4 2"/>
+            <text id="pressure-label" x="75" y="67" text-anchor="middle" fill="#ff7043" font-size="8" font-family="JetBrains Mono">LOW P.</text>
+            <!-- Arrow shaft 1 -->
+            <line x1="200" y1="60" x2="120" y2="60" stroke="#00daf3" stroke-width="2.5" stroke-linecap="round" class="flowing-dash"/>
+            <polygon points="120,56 108,60 120,64" fill="#00daf3"/>
+            <!-- Arrow shaft 2 -->
+            <line x1="220" y1="50" x2="140" y2="50" stroke="#00daf3" stroke-width="2" stroke-linecap="round" class="flowing-dash"/>
+            <polygon points="140,47 130,50 140,54" fill="#00daf3" opacity="0.7"/>
+          </g>
+          <text id="breeze-label" x="150" y="30" text-anchor="middle" fill="#00daf3" font-size="10" font-family="JetBrains Mono">SEA BREEZE →</text>
+        </svg>
+        <p id="wind-desc" style="font-size:12px;color:#bac9cc;text-align:center;margin-top:4px;line-height:1.6;">Day: Land heats faster → Low pressure → Wind flows from <strong style="color:#00daf3;">sea to land</strong></p>
+      </div>
+    </div>
+
+    <!-- Air Pollution -->
+    <div class="theory-card mt-4">
+      <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-[#ffb4a3] text-lg">smog</span><strong style="color:#ffb4a3;">Air Pollution</strong></div>
+      <p style="font-size:13px;color:#bac9cc;line-height:1.7;">Burning fossil fuels releases toxic <strong style="color:#dde1ff;">oxides of nitrogen and sulphur</strong> into the air. These dissolve in rain to form <em style="color:#ffb4a3;">acid rain</em>. High particulate pollutants cause <strong style="color:#dde1ff;">smog</strong> (smoke + fog), reducing visibility and causing respiratory/cardiovascular disorders. <strong style="color:#00daf3;">Lichens</strong> are highly sensitive to SO₂ and serve as natural <em>bio-indicators</em> of air quality.</p>
+    </div>
+
+    <!-- Acid Rain pH Simulator -->
+    <div class="rounded-xl p-4 mt-3 border border-[#ffb4a3]/20" style="background:rgba(255,180,163,0.04);">
+      <div class="flex justify-between items-center mb-3">
+        <span class="section-label text-[#ffb4a3]">ACID RAIN SIMULATOR</span>
+        <span id="ph-display" class="mono text-[#ffb4a3] font-bold text-lg">pH 7.0</span>
+      </div>
+      <input type="range" class="secondary" min="1" max="14" step="0.1" value="7" oninput="updatePH(this.value)"/>
+      <div class="flex justify-between text-[9px] text-[#bac9cc] mt-1 mono">
+        <span>1 (ACID)</span><span>7 (NEUTRAL)</span><span>14 (BASE)</span>
+      </div>
+      <div id="ph-bar" class="w-full h-4 rounded-full mt-3 overflow-hidden relative" style="background:linear-gradient(to right,#f44336,#ff9800,#ffeb3b,#4caf50,#2196f3,#9c27b0);"></div>
+      <div id="ph-marker" class="w-3 h-3 rounded-full bg-white border-2 border-[#0d1228] relative transition-all duration-300" style="margin-top:-22px;margin-left:50%;transform:translateX(-50%);box-shadow:0 0 6px white;"></div>
+      <p id="ph-desc" style="font-size:12px;color:#bac9cc;margin-top:14px;line-height:1.6;">Normal rain water (pH ~7). Neutral — no damage.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       3. WATER & WATER POLLUTION
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="material-symbols-outlined text-[#00daf3]">water_drop</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Water & Water Pollution</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 3 · HYDROLOGICAL SYSTEM</p>
+      </div>
+    </div>
+
+    <div class="theory-card mt-3">
+      <p style="font-size:13px;color:#bac9cc;line-height:1.7;">Water is essential because <strong style="color:#dde1ff;">all cellular processes and biochemical reactions occur in a liquid medium</strong>. Terrestrial life needs fresh water since their bodies cannot eliminate high salt concentrations present in saline marine water.</p>
+      <p style="font-size:13px;color:#bac9cc;line-height:1.7;margin-top:8px;"><strong style="color:#ffb4a3;">Water Pollution</strong> occurs by: (i) addition of harmful substances — fertilisers, pesticides, mercury salts from paper industries; (ii) depletion of dissolved oxygen; (iii) thermal shock — sudden temperature changes from industrial coolant outlets that destroy aquatic eggs and larvae.</p>
+    </div>
+
+    <!-- Water Pollution Dial -->
+    <div class="rounded-xl p-4 mt-3 border border-[#00daf3]/20" style="background:rgba(0,0,0,0.2);">
+      <div class="section-label text-[#00daf3] mb-3">WATER QUALITY MONITOR</div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="flex justify-between text-[10px] mono mb-1"><span class="text-[#bac9cc]">DISSOLVED O₂</span><span id="do-val" class="text-[#00daf3]">8 mg/L</span></div>
+          <input type="range" min="0" max="14" value="8" oninput="updateWaterQuality()" id="do-slider"/>
+        </div>
+        <div>
+          <div class="flex justify-between text-[10px] mono mb-1"><span class="text-[#bac9cc]">POLLUTANTS</span><span id="poll-val" class="text-[#ffb4a3]">LOW</span></div>
+          <input type="range" class="secondary" min="0" max="100" value="10" oninput="updateWaterQuality()" id="poll-slider"/>
+        </div>
+        <div>
+          <div class="flex justify-between text-[10px] mono mb-1"><span class="text-[#bac9cc]">TEMP (°C)</span><span id="temp-wval" class="text-[#d1bcff]">25°C</span></div>
+          <input type="range" class="tertiary" min="10" max="50" value="25" oninput="updateWaterQuality()" id="wtemp-slider"/>
+        </div>
+      </div>
+      <div id="water-status" class="mt-4 p-3 rounded-lg text-center text-sm mono" style="background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.3);color:#4caf50;">
+        🐟 HEALTHY AQUATIC ECOSYSTEM — Fish & larvae thriving
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       4. SOIL FORMATION
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="material-symbols-outlined text-[#d1bcff]">landscape</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Soil Formation</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 4 · PEDOGENESIS</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#bac9cc;line-height:1.7;margin:10px 0;">The outermost layer containing <strong style="color:#dde1ff;">powdered rock and decayed organic mass</strong> is called soil. Formed by the slow <em style="color:#d1bcff;">weathering of rocks</em> over millions of years by these agents:</p>
+
+    <!-- Weathering agents accordion -->
+    <div class="space-y-2 mt-3">
+      <div class="rounded-lg overflow-hidden border border-white/10">
+        <button onclick="toggleAcc('acc1',this)" class="w-full flex items-center gap-3 p-3 text-left hover:bg-white/5 transition-all">
+          <span class="text-lg">☀️</span>
+          <span style="font-size:13px;font-weight:600;color:#ffd54f;">Sun (Thermal Expansion)</span>
+          <span class="material-symbols-outlined ml-auto text-[#bac9cc] text-sm" id="acc1-icon">expand_more</span>
+        </button>
+        <div id="acc1" class="accordion-content px-4">
+          <p style="font-size:12px;color:#bac9cc;line-height:1.7;padding-bottom:12px;">Sun alternately heats and expands rocks during the day and allows them to contract at night. This repeated stress causes rocks to <strong style="color:#dde1ff;">crack and crumble</strong> into smaller fragments over millions of years.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden border border-white/10">
+        <button onclick="toggleAcc('acc2',this)" class="w-full flex items-center gap-3 p-3 text-left hover:bg-white/5 transition-all">
+          <span class="text-lg">💧</span>
+          <span style="font-size:13px;font-weight:600;color:#64b5f6;">Water (Hydraulic & Freeze–Thaw)</span>
+          <span class="material-symbols-outlined ml-auto text-[#bac9cc] text-sm" id="acc2-icon">expand_more</span>
+        </button>
+        <div id="acc2" class="accordion-content px-4">
+          <p style="font-size:12px;color:#bac9cc;line-height:1.7;padding-bottom:12px;">Water enters cracks in rocks, <strong style="color:#dde1ff;">freezes and expands</strong> (ice wedging), widening the crack. Flowing water also physically breaks rocks down through friction and abrasion, carrying rock particles downstream.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden border border-white/10">
+        <button onclick="toggleAcc('acc3',this)" class="w-full flex items-center gap-3 p-3 text-left hover:bg-white/5 transition-all">
+          <span class="text-lg">🌬️</span>
+          <span style="font-size:13px;font-weight:600;color:#90caf9;">Wind (Aeolian Erosion)</span>
+          <span class="material-symbols-outlined ml-auto text-[#bac9cc] text-sm" id="acc3-icon">expand_more</span>
+        </button>
+        <div id="acc3" class="accordion-content px-4">
+          <p style="font-size:12px;color:#bac9cc;line-height:1.7;padding-bottom:12px;">Wind scrapes and erodes rock surfaces via <strong style="color:#dde1ff;">wind-borne sand particles</strong> acting like sandpaper. Over geological time, this abrasion breaks down rock surfaces into fine particles.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden border border-white/10">
+        <button onclick="toggleAcc('acc4',this)" class="w-full flex items-center gap-3 p-3 text-left hover:bg-white/5 transition-all">
+          <span class="text-lg">🌱</span>
+          <span style="font-size:13px;font-weight:600;color:#a5d6a7;">Lichens & Mosses (Biological)</span>
+          <span class="material-symbols-outlined ml-auto text-[#bac9cc] text-sm" id="acc4-icon">expand_more</span>
+        </button>
+        <div id="acc4" class="accordion-content px-4">
+          <p style="font-size:12px;color:#bac9cc;line-height:1.7;padding-bottom:12px;"><strong style="color:#dde1ff;">Lichens</strong> are the first colonisers of bare rock. They secrete <strong style="color:#dde1ff;">acidic substances</strong> that slowly dissolve and powder the rock surface, creating a thin base layer of soil. Mosses then grow on this layer, and their roots further split and crack the rock.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-card mt-3 border-[#d1bcff]/30">
+      <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-[#d1bcff] text-lg">compost</span><strong style="color:#d1bcff;">Humus</strong></div>
+      <p style="font-size:13px;color:#bac9cc;line-height:1.7;">Decayed organic material within soil. Humus determines the <strong style="color:#dde1ff;">structure</strong> of soil, making it porous and facilitating <strong style="color:#dde1ff;">water penetration</strong>. More humus = better soil fertility and water retention.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       5. BIOGEOCHEMICAL CYCLES
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="material-symbols-outlined text-[#00daf3]">cycle</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Biogeochemical Cycles</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 5 · NUTRIENT CYCLING</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#bac9cc;line-height:1.7;margin:10px 0 16px;">Nutrients are repeatedly cycled between <strong style="color:#dde1ff;">biotic</strong> (living) and <strong style="color:#dde1ff;">abiotic</strong> (non-living) components of the environment. Click a cycle to explore it interactively.</p>
+
+    <!-- Cycle tabs -->
+    <div class="flex gap-2 mb-4 flex-wrap">
+      <button class="tab-btn active" onclick="showCycle('water',this)">💧 WATER</button>
+      <button class="tab-btn" onclick="showCycle('nitrogen',this)">🧪 NITROGEN</button>
+      <button class="tab-btn" onclick="showCycle('carbon',this)">🌿 CARBON</button>
+      <button class="tab-btn" onclick="showCycle('oxygen',this)">⚡ OXYGEN</button>
+    </div>
+
+    <!-- WATER CYCLE -->
+    <div id="cycle-water" class="tab-panel active fade-in">
+      <div class="theory-card border-[#64b5f6]/30">
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;"><strong style="color:#64b5f6;">Evaporation</strong> and <strong style="color:#64b5f6;">transpiration</strong> lead to water accumulation in the air. Cooling causes <strong style="color:#dde1ff;">condensation</strong> around dust particles to form clouds. This results in <strong style="color:#dde1ff;">precipitation</strong> as rain or snow, replenishing water bodies.</p>
+      </div>
+      <!-- Animated Water Cycle SVG -->
+      <svg viewBox="0 0 320 200" width="100%" xmlns="http://www.w3.org/2000/svg" style="margin-top:12px;">
+        <!-- Sky -->
+        <rect x="0" y="0" width="320" height="200" fill="rgba(0,0,0,0)" rx="8"/>
+        <!-- Sun -->
+        <circle cx="270" cy="30" r="18" fill="rgba(255,213,79,0.3)" stroke="#ffd54f" stroke-width="1.5"/>
+        <text x="270" y="35" text-anchor="middle" font-size="14" fill="#ffd54f">☀</text>
+        <!-- Cloud -->
+        <ellipse cx="130" cy="30" rx="40" ry="16" fill="rgba(180,200,255,0.25)" stroke="rgba(100,181,246,0.5)" stroke-width="1.5"/>
+        <ellipse cx="115" cy="28" rx="25" ry="14" fill="rgba(180,200,255,0.2)" stroke="rgba(100,181,246,0.4)" stroke-width="1"/>
+        <text x="130" y="34" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="rgba(100,181,246,0.9)">CLOUD</text>
+        <!-- Mountain -->
+        <polygon points="40,150 80,90 120,150" fill="rgba(100,80,60,0.3)" stroke="rgba(209,188,255,0.3)" stroke-width="1"/>
+        <!-- Ground/Sea -->
+        <rect x="0" y="150" width="320" height="50" fill="rgba(0,80,150,0.25)" rx="0"/>
+        <text x="160" y="175" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="rgba(100,181,246,0.7)">OCEAN / WATER BODIES</text>
+        <!-- EVAPORATION arrows (upward from ocean) -->
+        <g>
+          <line x1="220" y1="150" x2="180" y2="60" stroke="#00daf3" stroke-width="1.5" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="0s"/>
+          </line>
+          <line x1="250" y1="150" x2="210" y2="60" stroke="#00daf3" stroke-width="1.5" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+          </line>
+          <line x1="280" y1="150" x2="240" y2="60" stroke="#00daf3" stroke-width="1.5" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+          </line>
+          <text x="245" y="115" fill="rgba(0,218,243,0.8)" font-size="8" font-family="JetBrains Mono">EVAPORATION</text>
+        </g>
+        <!-- PRECIPITATION (rain drops from cloud) -->
+        <g>
+          <line x1="115" y1="45" x2="100" y2="80" stroke="#64b5f6" stroke-width="1.5">
+            <animate attributeName="y1" values="45;50;45" dur="1s" repeatCount="indefinite"/>
+            <animate attributeName="y2" values="80;90;80" dur="1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/>
+          </line>
+          <line x1="130" y1="46" x2="118" y2="82" stroke="#64b5f6" stroke-width="1.5">
+            <animate attributeName="y1" values="46;51;46" dur="1s" repeatCount="indefinite" begin="0.2s"/>
+            <animate attributeName="y2" values="82;92;82" dur="1s" repeatCount="indefinite" begin="0.2s"/>
+            <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite" begin="0.2s"/>
+          </line>
+          <line x1="145" y1="45" x2="136" y2="80" stroke="#64b5f6" stroke-width="1.5">
+            <animate attributeName="y1" values="45;50;45" dur="1s" repeatCount="indefinite" begin="0.4s"/>
+            <animate attributeName="y2" values="80;90;80" dur="1s" repeatCount="indefinite" begin="0.4s"/>
+            <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite" begin="0.4s"/>
+          </line>
+          <text x="108" y="100" fill="rgba(100,181,246,0.8)" font-size="8" font-family="JetBrains Mono">RAIN/SNOW</text>
+        </g>
+        <!-- RUNOFF arrow -->
+        <path d="M 85 140 Q 130 155 190 155" fill="none" stroke="rgba(100,181,246,0.6)" stroke-width="1.5" stroke-dasharray="5 3">
+          <animate attributeName="stroke-dashoffset" values="0;-16" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+        <text x="130" y="148" fill="rgba(100,181,246,0.6)" font-size="8" font-family="JetBrains Mono">RUNOFF</text>
+        <!-- Transpiration from plant on mountain -->
+        <text x="78" y="125" text-anchor="middle" font-size="12" fill="#4caf50">🌲</text>
+        <line x1="78" y1="112" x2="95" y2="55" stroke="rgba(76,175,80,0.5)" stroke-width="1" stroke-dasharray="3 2">
+          <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+        </line>
+        <text x="100" y="68" fill="rgba(76,175,80,0.7)" font-size="7" font-family="JetBrains Mono">TRANSPIRATION</text>
+        <!-- Labels -->
+        <text x="160" y="12" text-anchor="middle" fill="rgba(0,218,243,0.7)" font-size="9" font-family="JetBrains Mono">CONDENSATION &amp; CLOUD FORMATION</text>
+      </svg>
+    </div>
+
+    <!-- NITROGEN CYCLE -->
+    <div id="cycle-nitrogen" class="tab-panel fade-in">
+      <div class="theory-card border-[#ffb4a3]/30">
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;"><strong style="color:#dde1ff;">Nitrogen (78% in air)</strong> is fixed into usable nitrates/nitrites via <strong style="color:#00daf3;">atmospheric lightning</strong> or <strong style="color:#00daf3;">biological nitrogen-fixing bacteria</strong> (e.g., <em>Rhizobium</em> in root nodules of leguminous plants; free-living <em>Azotobacter</em>). Plants convert these into amino acids and proteins. <strong style="color:#ffb4a3;">Decomposers</strong> convert nitrogenous waste back to ammonia/nitrates. <strong style="color:#d1bcff;">Denitrifying bacteria</strong> return nitrogen gas (N₂) to the atmosphere.</p>
+      </div>
+      <svg viewBox="0 0 300 220" width="100%" xmlns="http://www.w3.org/2000/svg" style="margin-top:12px;">
+        <!-- Central atoms -->
+        <!-- N2 in atmosphere -->
+        <ellipse cx="150" cy="25" rx="55" ry="16" fill="rgba(0,0,0,0)" stroke="rgba(0,218,243,0.3)" stroke-dasharray="5 3"/>
+        <text x="150" y="20" text-anchor="middle" fill="#00daf3" font-size="9" font-family="JetBrains Mono">ATMOSPHERE</text>
+        <text x="150" y="32" text-anchor="middle" fill="#00daf3" font-size="10" font-family="Space Grotesk" font-weight="600">N₂ (78%)</text>
+
+        <!-- Nodes -->
+        <!-- Fixation (left) -->
+        <rect x="10" y="70" width="85" height="38" rx="8" fill="rgba(0,218,243,0.1)" stroke="rgba(0,218,243,0.4)" stroke-width="1.5"/>
+        <text x="52" y="84" text-anchor="middle" fill="#00daf3" font-size="8" font-family="JetBrains Mono">NITROGEN</text>
+        <text x="52" y="97" text-anchor="middle" fill="#00daf3" font-size="8" font-family="JetBrains Mono">FIXATION</text>
+
+        <!-- Nitrites/Nitrates (center) -->
+        <rect x="108" y="90" width="84" height="38" rx="8" fill="rgba(76,175,80,0.1)" stroke="rgba(76,175,80,0.4)" stroke-width="1.5"/>
+        <text x="150" y="105" text-anchor="middle" fill="#4caf50" font-size="8" font-family="JetBrains Mono">NITRATES /</text>
+        <text x="150" y="117" text-anchor="middle" fill="#4caf50" font-size="8" font-family="JetBrains Mono">NITRITES</text>
+
+        <!-- Plant uptake (bottom center) -->
+        <rect x="108" y="155" width="84" height="38" rx="8" fill="rgba(129,199,132,0.1)" stroke="rgba(129,199,132,0.4)" stroke-width="1.5"/>
+        <text x="150" y="169" text-anchor="middle" fill="#81c784" font-size="8" font-family="JetBrains Mono">PLANTS &amp;</text>
+        <text x="150" y="181" text-anchor="middle" fill="#81c784" font-size="8" font-family="JetBrains Mono">ANIMALS</text>
+
+        <!-- Decomposers (right) -->
+        <rect x="205" y="70" width="85" height="38" rx="8" fill="rgba(255,180,163,0.1)" stroke="rgba(255,180,163,0.4)" stroke-width="1.5"/>
+        <text x="247" y="84" text-anchor="middle" fill="#ffb4a3" font-size="8" font-family="JetBrains Mono">DECOMPOSERS</text>
+        <text x="247" y="97" text-anchor="middle" fill="#ffb4a3" font-size="8" font-family="JetBrains Mono">AMMONIFICATION</text>
+
+        <!-- Denitrification (top right) -->
+        <rect x="215" y="148" width="80" height="38" rx="8" fill="rgba(209,188,255,0.1)" stroke="rgba(209,188,255,0.4)" stroke-width="1.5"/>
+        <text x="255" y="162" text-anchor="middle" fill="#d1bcff" font-size="8" font-family="JetBrains Mono">DENITRIFYING</text>
+        <text x="255" y="175" text-anchor="middle" fill="#d1bcff" font-size="8" font-family="JetBrains Mono">BACTERIA</text>
+
+        <!-- Arrows -->
+        <!-- Atmosphere → Fixation -->
+        <path d="M 100,32 Q 55,50 55,70" fill="none" stroke="#00daf3" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+        <text x="60" y="55" fill="#00daf3" font-size="7" font-family="JetBrains Mono">Lightning/</text>
+        <text x="60" y="64" fill="#00daf3" font-size="7" font-family="JetBrains Mono">Bacteria</text>
+        <!-- Fixation → Nitrates -->
+        <line x1="95" y1="89" x2="108" y2="105" stroke="#00daf3" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+        <!-- Nitrates → Plants -->
+        <line x1="150" y1="128" x2="150" y2="155" stroke="#4caf50" stroke-width="1.5" marker-end="url(#arr-green)"/>
+        <text x="155" y="145" fill="#4caf50" font-size="7" font-family="JetBrains Mono">uptake</text>
+        <!-- Plants → Decomposers -->
+        <path d="M 192,174 Q 240,174 247,108" fill="none" stroke="#ffb4a3" stroke-width="1.5" marker-end="url(#arr-pink)"/>
+        <text x="215" y="172" fill="#ffb4a3" font-size="7" font-family="JetBrains Mono">death</text>
+        <!-- Decomposers → Nitrates -->
+        <line x1="215" y1="89" x2="192" y2="107" stroke="#ffb4a3" stroke-width="1.5" marker-end="url(#arr-pink)"/>
+        <!-- Decomposers → Denitrifying -->
+        <line x1="255" y1="108" x2="255" y2="148" stroke="#d1bcff" stroke-width="1.5" marker-end="url(#arr-lav)"/>
+        <!-- Denitrifying → N2 atmosphere -->
+        <path d="M 255,148 Q 255,35 205,35" fill="none" stroke="#d1bcff" stroke-width="1.5" marker-end="url(#arr-lav)" stroke-dasharray="5 3"/>
+        <text x="262" y="80" fill="#d1bcff" font-size="7" font-family="JetBrains Mono" transform="rotate(90,262,80)">Denitrification</text>
+
+        <!-- Arrow markers -->
+        <defs>
+          <marker id="arr-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#00daf3"/>
+          </marker>
+          <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#4caf50"/>
+          </marker>
+          <marker id="arr-pink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#ffb4a3"/>
+          </marker>
+          <marker id="arr-lav" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#d1bcff"/>
+          </marker>
+          <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#ff7043"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <div class="p-2 rounded-lg text-[11px]" style="background:rgba(0,218,243,0.07);border:1px solid rgba(0,218,243,0.2);">
+          <div class="text-[#00daf3] font-bold mb-1">Nitrogen Fixers</div>
+          <div class="text-[#bac9cc]"><em>Rhizobium</em> (legume root nodules), <em>Azotobacter</em> (free-living)</div>
+        </div>
+        <div class="p-2 rounded-lg text-[11px]" style="background:rgba(209,188,255,0.07);border:1px solid rgba(209,188,255,0.2);">
+          <div class="text-[#d1bcff] font-bold mb-1">Denitrifiers</div>
+          <div class="text-[#bac9cc]">Convert nitrates → N₂ gas, returning it to the atmosphere</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARBON CYCLE -->
+    <div id="cycle-carbon" class="tab-panel fade-in">
+      <div class="theory-card border-[#4caf50]/30">
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;">CO₂ is fixed by green plants via <strong style="color:#4caf50;">photosynthesis</strong> into glucose. <strong style="color:#dde1ff;">Respiration</strong> and <strong style="color:#ffb4a3;">combustion</strong> break glucose down, releasing CO₂ back. The <strong style="color:#ff7043;">Greenhouse Effect</strong>: gases like CO₂ and CH₄ trap heat in the atmosphere. Increased fossil fuel burning has raised CO₂ levels, causing <strong style="color:#ff7043;">global warming</strong>.</p>
+      </div>
+      <div class="formula-box mt-3">
+        6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂ &nbsp; [Photosynthesis]
+      </div>
+      <svg viewBox="0 0 300 180" width="100%" xmlns="http://www.w3.org/2000/svg" style="margin-top:12px;">
+        <!-- Atmosphere CO2 -->
+        <ellipse cx="150" cy="25" rx="65" ry="18" fill="rgba(255,112,67,0.1)" stroke="rgba(255,112,67,0.4)" stroke-width="1.5"/>
+        <text x="150" y="21" text-anchor="middle" fill="#ff7043" font-size="9" font-family="JetBrains Mono">CO₂ IN ATMOSPHERE</text>
+        <text x="150" y="33" text-anchor="middle" fill="rgba(255,112,67,0.6)" font-size="8" font-family="JetBrains Mono">Greenhouse Gas</text>
+        <!-- Photosynthesis -->
+        <rect x="10" y="70" width="90" height="40" rx="8" fill="rgba(76,175,80,0.1)" stroke="rgba(76,175,80,0.5)" stroke-width="1.5"/>
+        <text x="55" y="86" text-anchor="middle" fill="#4caf50" font-size="9" font-family="JetBrains Mono">PHOTOSYN-</text>
+        <text x="55" y="98" text-anchor="middle" fill="#4caf50" font-size="9" font-family="JetBrains Mono">THESIS</text>
+        <!-- Glucose/Organic matter -->
+        <rect x="108" y="85" width="84" height="35" rx="8" fill="rgba(255,213,79,0.1)" stroke="rgba(255,213,79,0.4)" stroke-width="1.5"/>
+        <text x="150" y="100" text-anchor="middle" fill="#ffd54f" font-size="9" font-family="JetBrains Mono">GLUCOSE /</text>
+        <text x="150" y="112" text-anchor="middle" fill="#ffd54f" font-size="9" font-family="JetBrains Mono">BIOMASS</text>
+        <!-- Respiration/Combustion -->
+        <rect x="200" y="70" width="90" height="40" rx="8" fill="rgba(255,112,67,0.1)" stroke="rgba(255,112,67,0.4)" stroke-width="1.5"/>
+        <text x="245" y="86" text-anchor="middle" fill="#ff7043" font-size="9" font-family="JetBrains Mono">RESPIRATION</text>
+        <text x="245" y="98" text-anchor="middle" fill="#ff7043" font-size="9" font-family="JetBrains Mono">COMBUSTION</text>
+        <!-- Fossil fuels -->
+        <rect x="108" y="145" width="84" height="28" rx="8" fill="rgba(100,100,120,0.2)" stroke="rgba(150,150,180,0.3)" stroke-width="1"/>
+        <text x="150" y="162" text-anchor="middle" fill="rgba(200,200,220,0.7)" font-size="8" font-family="JetBrains Mono">FOSSIL FUELS</text>
+        <!-- Arrows -->
+        <!-- CO2 → Photosyn -->
+        <path d="M 85,38 Q 30,55 55,70" fill="none" stroke="#4caf50" stroke-width="1.5" marker-end="url(#arr-green)"/>
+        <text x="30" y="55" fill="#4caf50" font-size="7" font-family="JetBrains Mono">fixation</text>
+        <!-- Photosyn → Glucose -->
+        <line x1="100" y1="93" x2="108" y2="100" stroke="#ffd54f" stroke-width="1.5" marker-end="url(#arr-yellow)"/>
+        <!-- Glucose → Respiration -->
+        <line x1="192" y1="100" x2="200" y2="93" stroke="#ff7043" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+        <!-- Respiration → CO2 -->
+        <path d="M 245,70 Q 245,38 215,38" fill="none" stroke="#ff7043" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+        <text x="240" y="52" fill="#ff7043" font-size="7" font-family="JetBrains Mono">releases CO₂</text>
+        <!-- Fossil → CO2 -->
+        <path d="M 150,145 Q 150,130 200,80" fill="none" stroke="rgba(150,150,180,0.6)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-grey)"/>
+        <text x="168" y="120" fill="rgba(180,180,200,0.7)" font-size="7" font-family="JetBrains Mono">burning</text>
+        <defs>
+          <marker id="arr-yellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#ffd54f"/>
+          </marker>
+          <marker id="arr-grey" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(180,180,200,0.7)"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- OXYGEN CYCLE -->
+    <div id="cycle-oxygen" class="tab-panel fade-in">
+      <div class="theory-card border-[#00daf3]/30">
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;"><strong style="color:#00daf3;">Oxygen (21% in air)</strong> is consumed during <strong style="color:#dde1ff;">respiration</strong>, <strong style="color:#ffb4a3;">combustion</strong>, and the formation of metal oxides. It is replenished <em>solely</em> through <strong style="color:#4caf50;">plant photosynthesis</strong>. Elemental ozone (O₃) forms a protective layer in the stratosphere that absorbs harmful <strong style="color:#ff7043;">ultraviolet (UV) radiation</strong>. It is severely depleted by man-made <strong style="color:#ff7043;">Chlorofluorocarbons (CFCs)</strong>.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <div class="p-3 rounded-lg" style="background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.3);">
+          <div class="text-[#4caf50] text-[11px] font-bold mono mb-2">O₂ PRODUCTION</div>
+          <div class="text-[#bac9cc] text-[12px] leading-relaxed">Photosynthesis by green plants: CO₂ + H₂O + Light → Glucose + <strong style="color:#4caf50;">O₂</strong></div>
+        </div>
+        <div class="p-3 rounded-lg" style="background:rgba(255,112,67,0.08);border:1px solid rgba(255,112,67,0.3);">
+          <div class="text-[#ff7043] text-[11px] font-bold mono mb-2">O₂ CONSUMPTION</div>
+          <div class="text-[#bac9cc] text-[12px] leading-relaxed">Respiration, combustion, and formation of metal oxides (rusting)</div>
+        </div>
+      </div>
+      <!-- Ozone Layer section -->
+      <div class="mt-4 rounded-xl p-4 border border-[#ff7043]/20" style="background:rgba(255,112,67,0.04);">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="material-symbols-outlined text-[#ff7043]">wb_sunny</span>
+          <strong style="color:#ff7043;font-size:14px;">Ozone Layer (O₃)</strong>
+        </div>
+        <p style="font-size:13px;color:#bac9cc;line-height:1.7;margin-bottom:12px;">Located in the <strong style="color:#dde1ff;">stratosphere</strong>. Absorbs harmful UV radiation from the sun. Depleted by man-made <strong style="color:#ff7043;">CFCs (Chlorofluorocarbons)</strong> used in refrigerants and aerosols — each CFC molecule can destroy thousands of ozone molecules.</p>
+        <!-- CFC Ozone Depletion Simulator -->
+        <div class="section-label text-[#ff7043] mb-2">CFC LEVEL → OZONE DEPLETION</div>
+        <input type="range" min="0" max="100" value="10" oninput="updateOzone(this.value)" id="cfc-slider" style="accent-color:#ff7043;"/>
+        <div class="flex justify-between text-[9px] mono text-[#bac9cc] mt-1">
+          <span>0 CFC</span><span>HIGH CFC</span>
+        </div>
+        <div class="mt-3 p-3 rounded-lg flex items-center gap-3" style="background:rgba(0,0,0,0.2);">
+          <div class="flex-1">
+            <div class="text-[10px] mono text-[#bac9cc] mb-1">OZONE LAYER THICKNESS</div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+              <div id="ozone-bar" class="h-full rounded-full transition-all duration-500" style="width:90%;background:linear-gradient(to right,#00daf3,#4caf50);"></div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div id="ozone-pct" class="mono text-[#00daf3] font-bold text-lg">90%</div>
+            <div class="text-[10px] text-[#bac9cc] mono">INTACT</div>
+          </div>
+        </div>
+        <p id="ozone-desc" style="font-size:12px;color:#4caf50;margin-top:8px;line-height:1.6;">✅ Ozone layer healthy — UV radiation well blocked.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       6. GREENHOUSE EFFECT SANDBOX
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 border border-[#ff7043]/20" style="background:linear-gradient(135deg,rgba(255,112,67,0.06),rgba(13,18,40,0.8));">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="material-symbols-outlined text-[#ff7043]">thermostat</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Greenhouse Effect Sandbox</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 6 · CLIMATE MODELLING</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#bac9cc;line-height:1.7;margin:10px 0 16px;">Greenhouse gases like <strong style="color:#ff7043;">CO₂ and CH₄</strong> trap outgoing infrared radiation, warming Earth's surface. Increased fossil fuel burning has elevated CO₂ levels, leading to <strong style="color:#ff7043;">global warming</strong> and climate change. Adjust both gases to observe the combined thermal effect.</p>
+    <div class="space-y-4">
+      <div>
+        <div class="flex justify-between mb-2">
+          <label class="section-label text-[#ffb4a3]">CO₂ CONCENTRATION</label>
+          <span id="co2-ppm" class="mono text-[#ffb4a3] font-bold">400 ppm</span>
+        </div>
+        <input type="range" class="secondary" min="200" max="1200" value="400" oninput="updateGreenhouse()" id="co2-slider"/>
+        <div class="flex justify-between text-[9px] mono text-[#bac9cc] mt-1">
+          <span>200 ppm (pre-industrial)</span><span>1200 ppm (extreme)</span>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2">
+          <label class="section-label text-[#d1bcff]">CH₄ CONCENTRATION</label>
+          <span id="ch4-ppb" class="mono text-[#d1bcff] font-bold">1800 ppb</span>
+        </div>
+        <input type="range" class="tertiary" min="700" max="4000" value="1800" oninput="updateGreenhouse()" id="ch4-slider"/>
+      </div>
+    </div>
+    <!-- Visualization -->
+    <div id="gh-visual" class="mt-4 h-40 rounded-xl relative overflow-hidden border border-white/10 flex flex-col justify-end" style="background:linear-gradient(to bottom, #0d1228, #1a0d05);">
+      <div id="gh-glow" class="absolute inset-0 flex items-center justify-center">
+        <div id="gh-core" class="w-20 h-20 rounded-full transition-all duration-700" style="background:rgba(255,112,67,0.2);filter:blur(20px);"></div>
+      </div>
+      <!-- Earth surface strip -->
+      <div class="relative z-10 h-8 flex items-center justify-center border-t border-white/10" style="background:rgba(100,70,40,0.3);">
+        <span style="font-size:10px;font-family:'JetBrains Mono';color:#bac9cc;">🌍 EARTH SURFACE</span>
+      </div>
+      <!-- Heat trapped indicator -->
+      <div class="absolute top-3 left-1/2 transform -translate-x-1/2 text-center z-10">
+        <div id="gh-temp" class="mono font-bold text-xl text-[#ff7043]">+0.0°C</div>
+        <div class="text-[9px] mono text-[#bac9cc]">TEMP ANOMALY</div>
+      </div>
+      <!-- UV lines -->
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 300 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="ir-rays" opacity="0.5">
+          <line x1="80" y1="130" x2="80" y2="10" stroke="#ff7043" stroke-width="1" stroke-dasharray="4 3"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></line>
+          <line x1="140" y1="130" x2="100" y2="10" stroke="#ff7043" stroke-width="1" stroke-dasharray="4 3"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="0.5s"/></line>
+          <line x1="200" y1="130" x2="200" y2="10" stroke="#ff7043" stroke-width="1" stroke-dasharray="4 3"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="1s"/></line>
+          <!-- Trapped rays (bouncing back) -->
+          <line id="trapped1" x1="80" y1="30" x2="80" y2="120" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="4 3" opacity="0"><animate attributeName="opacity" values="0;0.7;0" dur="2s" repeatCount="indefinite"/></line>
+        </g>
+        <!-- Gas layer -->
+        <rect id="gas-layer" x="0" y="8" width="300" height="20" fill="rgba(255,112,67,0.08)" rx="0"/>
+        <text x="150" y="22" text-anchor="middle" fill="rgba(255,112,67,0.7)" font-size="9" font-family="JetBrains Mono">CO₂ + CH₄ LAYER (GREENHOUSE GASES)</text>
+      </svg>
+    </div>
+    <div id="gh-status" class="mt-3 p-3 rounded-lg text-center text-sm mono" style="background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.3);color:#4caf50;">
+      🌡️ STABLE CLIMATE — Current CO₂ near pre-industrial levels
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       7. QUICK THEORY REFERENCE
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="material-symbols-outlined text-[#00daf3]">menu_book</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Key Facts & Formulas</h3>
+        <p class="section-label text-[#bac9cc]">ZONE 7 · EXAM REFERENCE</p>
+      </div>
+    </div>
+    <div class="space-y-3">
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">🌿</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#4caf50;margin-bottom:4px;">Photosynthesis</div>
+            <div class="formula-box">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</div>
+            <div style="font-size:12px;color:#bac9cc;">Carbon dioxide + Water + Sunlight → Glucose + Oxygen</div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">🌬️</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#00daf3;margin-bottom:4px;">Sea & Land Breeze</div>
+            <div style="font-size:12px;color:#bac9cc;line-height:1.7;"><strong style="color:#dde1ff;">Day → Sea Breeze:</strong> Land heats faster → Low pressure over land → Wind from sea to land.<br><strong style="color:#dde1ff;">Night → Land Breeze:</strong> Sea retains heat → Low pressure over sea → Wind from land to sea.</div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">🧪</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#ffb4a3;margin-bottom:4px;">Nitrogen Cycle — Key Organisms</div>
+            <div style="font-size:12px;color:#bac9cc;line-height:1.7;">
+              <strong style="color:#dde1ff;">Rhizobium:</strong> Root nodules of legumes — fix N₂ → nitrates<br>
+              <strong style="color:#dde1ff;">Azotobacter:</strong> Free-living soil bacteria — fix atmospheric N₂<br>
+              <strong style="color:#dde1ff;">Decomposers:</strong> Ammonification — convert organic N → NH₃<br>
+              <strong style="color:#dde1ff;">Denitrifiers:</strong> Nitrates → N₂ (back to atmosphere)
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">☁️</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#d1bcff;margin-bottom:4px;">Atmospheric Composition</div>
+            <div style="font-size:12px;color:#bac9cc;line-height:1.7;"><strong style="color:#dde1ff;">N₂:</strong> 78% &nbsp;|&nbsp; <strong style="color:#dde1ff;">O₂:</strong> 21% &nbsp;|&nbsp; <strong style="color:#ffb4a3;">CO₂:</strong> ~0.04% &nbsp;|&nbsp; Argon + others: ~1%</div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">🛡️</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#ff7043;margin-bottom:4px;">Ozone Layer Facts</div>
+            <div style="font-size:12px;color:#bac9cc;line-height:1.7;">Located in the <strong style="color:#dde1ff;">stratosphere</strong>. Chemical formula: <strong style="color:#dde1ff;">O₃</strong>. Absorbs harmful UV radiation. Depleted by <strong style="color:#ff7043;">CFCs</strong> (Chlorofluorocarbons) used in aerosols and refrigerants.</div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">🌱</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#a5d6a7;margin-bottom:4px;">Lichens as Bio-indicators</div>
+            <div style="font-size:12px;color:#bac9cc;line-height:1.7;">Lichens are <em>highly sensitive to SO₂</em> (sulphur dioxide) and serve as natural indicators of air quality. Their absence signals high air pollution. They are also pioneers in rock weathering — secreting acids that begin soil formation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="flex gap-2 items-start">
+          <span class="text-lg mt-0.5">🌊</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#64b5f6;margin-bottom:4px;">Water Pollution Sources</div>
+            <div style="font-size:12px;color:#bac9cc;line-height:1.7;">Fertilisers, pesticides (agricultural runoff) · Mercury salts from paper industries · Industrial thermal discharge (raises water temperature, kills aquatic eggs/larvae) · Sewage reducing dissolved oxygen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       8. QUIZ
+  ══════════════════════════════════════════ -->
+  <section class="glass rounded-xl p-5 glow-border">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="material-symbols-outlined text-[#ffd54f]">quiz</span>
+      <div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;">Quick Quiz</h3>
+        <p class="section-label text-[#bac9cc]">TEST YOUR KNOWLEDGE</p>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+    <div class="flex justify-between items-center mt-4">
+      <span id="quiz-score" class="mono text-[#00daf3] text-sm">Score: 0/0</span>
+      <button onclick="nextQuestion()" id="quiz-next-btn" class="px-4 py-2 rounded-lg text-[11px] mono text-[#00daf3] border border-[#00daf3]/40 hover:bg-[#00daf3]/10 transition-all">NEXT →</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-5 pt-2 bg-[#080d22]/80 backdrop-blur-2xl border-t border-[#00daf3]/15 shadow-[0_-8px_30px_rgba(0,218,243,0.1)] rounded-t-2xl">
+  <a class="flex flex-col items-center justify-center text-[#bac9cc] p-2 hover:text-[#00daf3] transition-all" href="#" onclick="scrollToSection(0)">
+    <span class="material-symbols-outlined text-xl">hub</span>
+    <span class="text-[9px] mono mt-1">HOME</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-[#bac9cc] p-2 hover:text-[#00daf3] transition-all" href="#" onclick="scrollToSection(1)">
+    <span class="material-symbols-outlined text-xl">public</span>
+    <span class="text-[9px] mono mt-1">BIOSPHERE</span>
+  </a>
+  <a class="flex flex-col items-center justify-center bg-[#00daf3] text-[#00363d] rounded-full px-5 py-2 shadow-[0_0_15px_rgba(0,218,243,0.4)]" href="#" onclick="scrollToSection(4)">
+    <span class="material-symbols-outlined text-xl">cycle</span>
+    <span class="text-[9px] mono mt-1">CYCLES</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-[#bac9cc] p-2 hover:text-[#00daf3] transition-all" href="#" onclick="scrollToSection(6)">
+    <span class="material-symbols-outlined text-xl">menu_book</span>
+    <span class="text-[9px] mono mt-1">FACTS</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-[#bac9cc] p-2 hover:text-[#00daf3] transition-all" href="#" onclick="scrollToSection(7)">
+    <span class="material-symbols-outlined text-xl">quiz</span>
+    <span class="text-[9px] mono mt-1">QUIZ</span>
+  </a>
+</nav>
+
+<script>
+// ── TABS ──────────────────────────────────────────
+function showSphere(id, btn) {
+  ['atmos','hydro','litho','bio'].forEach(s => {
+    document.getElementById('sphere-'+s).classList.remove('active');
+  });
+  document.getElementById('sphere-'+id).classList.add('active');
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showCycle(id, btn) {
+  ['water','nitrogen','carbon','oxygen'].forEach(s => {
+    document.getElementById('cycle-'+s).classList.remove('active');
+  });
+  document.getElementById('cycle-'+id).classList.add('active');
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── ACCORDION ────────────────────────────────────
+function toggleAcc(id, btn) {
+  const content = document.getElementById(id);
+  const icon = document.getElementById(id+'-icon');
+  const isOpen = content.classList.contains('open');
+  content.classList.toggle('open', !isOpen);
+  if (icon) icon.textContent = isOpen ? 'expand_more' : 'expand_less';
+}
+
+// ── WIND SIMULATOR ───────────────────────────────
+let windMode = 'day';
+function setWindMode(mode) {
+  windMode = mode;
+  const svg = document.getElementById('wind-svg');
+  const star = document.getElementById('wind-star');
+  const starLabel = document.getElementById('wind-star-label');
+  const arrows = document.getElementById('wind-arrows');
+  const breezeLabel = document.getElementById('breeze-label');
+  const landTemp = document.getElementById('land-temp');
+  const seaTemp = document.getElementById('sea-temp');
+  const desc = document.getElementById('wind-desc');
+  const dayBtn = document.getElementById('wind-day-btn');
+  const nightBtn = document.getElementById('wind-night-btn');
+  const pressureBubble = document.getElementById('pressure-bubble');
+  const pressureLabel = document.getElementById('pressure-label');
+
+  if (mode === 'day') {
+    star.setAttribute('fill','#ffd54f');
+    starLabel.textContent = '☀';
+    landTemp.textContent = 'HOT'; landTemp.setAttribute('fill','#ff7043');
+    seaTemp.textContent = 'COOL'; seaTemp.setAttribute('fill','#00bcd4');
+    pressureBubble.setAttribute('cx','75'); pressureBubble.setAttribute('fill','rgba(255,112,67,0.15)'); pressureBubble.setAttribute('stroke','rgba(255,112,67,0.4)');
+    pressureLabel.setAttribute('x','75'); pressureLabel.setAttribute('fill','#ff7043'); pressureLabel.textContent = 'LOW P.';
+    // Arrows from sea (right) to land (left)
+    arrows.innerHTML = `
+      <ellipse cx="75" cy="65" rx="30" ry="12" fill="rgba(255,112,67,0.15)" stroke="rgba(255,112,67,0.4)" stroke-width="1" stroke-dasharray="4 2"/>
+      <text x="75" y="67" text-anchor="middle" fill="#ff7043" font-size="8" font-family="JetBrains Mono">LOW P.</text>
+      <line x1="200" y1="60" x2="120" y2="60" stroke="#00daf3" stroke-width="2.5" stroke-linecap="round" class="flowing-dash"/>
+      <polygon points="120,56 108,60 120,64" fill="#00daf3"/>
+      <line x1="220" y1="50" x2="140" y2="50" stroke="#00daf3" stroke-width="2" stroke-linecap="round" class="flowing-dash"/>
+      <polygon points="140,47 130,50 140,54" fill="#00daf3" opacity="0.7"/>
+    `;
+    breezeLabel.textContent = '← SEA BREEZE'; breezeLabel.setAttribute('fill','#00daf3');
+    desc.innerHTML = 'Day: Land heats faster → Low pressure → Wind flows from <strong style="color:#00daf3;">sea to land</strong>';
+    dayBtn.style.background = 'rgba(0,218,243,0.1)'; dayBtn.style.color = '#00daf3';
+    nightBtn.style.background = ''; nightBtn.style.color = '#bac9cc';
+  } else {
+    star.setAttribute('fill','#90caf9');
+    starLabel.textContent = '🌙';
+    landTemp.textContent = 'COOL'; landTemp.setAttribute('fill','#00bcd4');
+    seaTemp.textContent = 'WARM'; seaTemp.setAttribute('fill','#ff7043');
+    arrows.innerHTML = `
+      <ellipse cx="225" cy="65" rx="30" ry="12" fill="rgba(0,100,180,0.15)" stroke="rgba(100,180,255,0.4)" stroke-width="1" stroke-dasharray="4 2"/>
+      <text x="225" y="67" text-anchor="middle" fill="#64b5f6" font-size="8" font-family="JetBrains Mono">LOW P.</text>
+      <line x1="100" y1="60" x2="180" y2="60" stroke="#d1bcff" stroke-width="2.5" stroke-linecap="round" class="flowing-dash"/>
+      <polygon points="180,56 192,60 180,64" fill="#d1bcff"/>
+      <line x1="80" y1="50" x2="160" y2="50" stroke="#d1bcff" stroke-width="2" stroke-linecap="round" class="flowing-dash"/>
+      <polygon points="160,47 170,50 160,54" fill="#d1bcff" opacity="0.7"/>
+    `;
+    breezeLabel.textContent = 'LAND BREEZE →'; breezeLabel.setAttribute('fill','#d1bcff');
+    desc.innerHTML = 'Night: Land cools faster → Sea retains heat → Low pressure → Wind flows from <strong style="color:#d1bcff;">land to sea</strong>';
+    dayBtn.style.background = ''; dayBtn.style.color = '#bac9cc';
+    nightBtn.style.background = 'rgba(209,188,255,0.1)'; nightBtn.style.color = '#d1bcff';
+  }
+}
+
+// ── ACID RAIN pH ─────────────────────────────────
+function updatePH(val) {
+  const ph = parseFloat(val);
+  document.getElementById('ph-display').textContent = 'pH ' + ph.toFixed(1);
+  const pct = ((ph - 1) / 13) * 100;
+  document.getElementById('ph-marker').style.marginLeft = pct + '%';
+  const desc = document.getElementById('ph-desc');
+  if (ph < 4) {
+    desc.innerHTML = `<span style="color:#f44336">⚠️ STRONG ACID RAIN (pH ${ph.toFixed(1)}) — Severe damage to soil, forests, aquatic life, and stone monuments. Dissolves metals from pipes.</span>`;
+    document.getElementById('ph-display').style.color = '#f44336';
+  } else if (ph < 5.6) {
+    desc.innerHTML = `<span style="color:#ff9800">⚡ ACID RAIN (pH ${ph.toFixed(1)}) — Normal rain is ~pH 5.6. This is acidic from NOx and SOx emissions. Harms vegetation and aquatic ecosystems.</span>`;
+    document.getElementById('ph-display').style.color = '#ff9800';
+  } else if (ph <= 7.5) {
+    desc.innerHTML = `<span style="color:#4caf50">✅ NORMAL / CLEAN RAIN (pH ${ph.toFixed(1)}) — Safe for ecosystems.</span>`;
+    document.getElementById('ph-display').style.color = '#4caf50';
+  } else {
+    desc.innerHTML = `<span style="color:#2196f3">💧 ALKALINE (pH ${ph.toFixed(1)}) — Unusual for rain. Could indicate industrial dust or limestone-rich area.</span>`;
+    document.getElementById('ph-display').style.color = '#2196f3';
+  }
+}
+
+// ── WATER QUALITY ────────────────────────────────
+function updateWaterQuality() {
+  const doVal = parseInt(document.getElementById('do-slider').value);
+  const pollVal = parseInt(document.getElementById('poll-slider').value);
+  const tempVal = parseInt(document.getElementById('wtemp-slider').value);
+  document.getElementById('do-val').textContent = doVal + ' mg/L';
+  document.getElementById('poll-val').textContent = pollVal < 30 ? 'LOW' : pollVal < 70 ? 'MED' : 'HIGH';
+  document.getElementById('temp-wval').textContent = tempVal + '°C';
+  const status = document.getElementById('water-status');
+  const score = doVal * 2 - pollVal - Math.max(0, tempVal - 30) * 3;
+  if (score > 70 && pollVal < 30) {
+    status.textContent = '🐟 HEALTHY AQUATIC ECOSYSTEM — Fish & larvae thriving';
+    status.style.cssText = 'background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.3);color:#4caf50;margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-size:13px;font-family:JetBrains Mono;';
+  } else if (score > 30) {
+    status.textContent = '⚠️ STRESSED ECOSYSTEM — Reduced dissolved O₂, some aquatic life dying';
+    status.style.cssText = 'background:rgba(255,152,0,0.1);border:1px solid rgba(255,152,0,0.3);color:#ff9800;margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-size:13px;font-family:JetBrains Mono;';
+  } else {
+    status.textContent = '☠️ TOXIC WATER — Eutrophication, thermal shock, aquatic life destroyed';
+    status.style.cssText = 'background:rgba(244,67,54,0.1);border:1px solid rgba(244,67,54,0.3);color:#f44336;margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-size:13px;font-family:JetBrains Mono;';
+  }
+}
+
+// ── OZONE DEPLETION ──────────────────────────────
+function updateOzone(val) {
+  const cfc = parseInt(val);
+  const ozonePct = Math.max(5, 100 - cfc * 0.95);
+  document.getElementById('ozone-bar').style.width = ozonePct + '%';
+  document.getElementById('ozone-pct').textContent = Math.round(ozonePct) + '%';
+  const desc = document.getElementById('ozone-desc');
+  if (cfc < 20) {
+    desc.textContent = '✅ Ozone layer healthy — UV radiation well blocked.';
+    desc.style.color = '#4caf50';
+    document.getElementById('ozone-pct').style.color = '#00daf3';
+  } else if (cfc < 60) {
+    desc.textContent = '⚠️ Moderate CFC levels — ozone thinning, increased UV reaching surface.';
+    desc.style.color = '#ff9800';
+    document.getElementById('ozone-pct').style.color = '#ff9800';
+  } else {
+    desc.textContent = '☠️ CRITICAL: Severe ozone depletion — dangerous UV radiation, DNA damage, skin cancer, eye cataracts.';
+    desc.style.color = '#f44336';
+    document.getElementById('ozone-pct').style.color = '#f44336';
+  }
+}
+
+// ── GREENHOUSE SANDBOX ───────────────────────────
+function updateGreenhouse() {
+  const co2 = parseInt(document.getElementById('co2-slider').value);
+  const ch4 = parseInt(document.getElementById('ch4-slider').value);
+  document.getElementById('co2-ppm').textContent = co2 + ' ppm';
+  document.getElementById('ch4-ppb').textContent = ch4 + ' ppb';
+  const co2Anom = (co2 - 280) / 280;
+  const ch4Anom = (ch4 - 700) / 700;
+  const tempAnom = (co2Anom * 3.5 + ch4Anom * 1.5).toFixed(1);
+  document.getElementById('gh-temp').textContent = (tempAnom > 0 ? '+' : '') + tempAnom + '°C';
+  const intensity = Math.min(1, (co2 - 200) / 1000 + (ch4 - 700) / 3300);
+  const r = Math.round(255 * Math.min(1, intensity * 2));
+  const g = Math.round(200 * (1 - intensity));
+  const b = 50;
+  document.getElementById('gh-core').style.background = `rgba(${r},${g},${b},${0.15 + intensity * 0.5})`;
+  document.getElementById('gh-core').style.width = (80 + intensity * 80) + 'px';
+  document.getElementById('gh-core').style.height = (80 + intensity * 80) + 'px';
+  document.getElementById('gh-visual').style.background = `linear-gradient(to bottom, ${`rgba(${r*0.1|0},0,0,1)`}, #1a0d05)`;
+  const status = document.getElementById('gh-status');
+  if (parseFloat(tempAnom) < 1.5) {
+    status.textContent = '🌡️ STABLE CLIMATE — Manageable warming within safe limits';
+    status.style.cssText = 'background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.3);color:#4caf50;margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-size:12px;font-family:JetBrains Mono;';
+  } else if (parseFloat(tempAnom) < 3) {
+    status.textContent = '⚠️ DANGEROUS WARMING — Sea level rise, extreme weather, ecosystem collapse';
+    status.style.cssText = 'background:rgba(255,152,0,0.08);border:1px solid rgba(255,152,0,0.3);color:#ff9800;margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-size:12px;font-family:JetBrains Mono;';
+  } else {
+    status.textContent = '🔥 CATASTROPHIC — Mass extinction, uninhabitable zones, runaway greenhouse effect';
+    status.style.cssText = 'background:rgba(244,67,54,0.08);border:1px solid rgba(244,67,54,0.3);color:#f44336;margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-size:12px;font-family:JetBrains Mono;';
+  }
+}
+
+// ── QUIZ ─────────────────────────────────────────
+const quizData = [
+  {
+    q: "Which bacteria present in root nodules of leguminous plants fix atmospheric nitrogen?",
+    opts: ["Azotobacter", "Rhizobium", "Nitrosomonas", "Clostridium"],
+    ans: 1,
+    exp: "Rhizobium lives symbiotically in root nodules of leguminous plants (like beans, peas) and converts N₂ into nitrates usable by plants."
+  },
+  {
+    q: "What percentage of the atmosphere is made up of nitrogen?",
+    opts: ["21%", "0.04%", "78%", "65%"],
+    ans: 2,
+    exp: "Nitrogen (N₂) constitutes about 78% of the atmosphere, making it the most abundant atmospheric gas."
+  },
+  {
+    q: "Lichens serve as bio-indicators of which type of air pollution?",
+    opts: ["Carbon monoxide", "Sulphur dioxide (SO₂)", "Nitrogen oxide", "CFC"],
+    ans: 1,
+    exp: "Lichens are highly sensitive to SO₂. Their absence from an area indicates high levels of sulphur dioxide pollution from burning fossil fuels."
+  },
+  {
+    q: "During the day, wind blows from sea to land. This is called:",
+    opts: ["Land Breeze", "Monsoon", "Sea Breeze", "Trade Wind"],
+    ans: 2,
+    exp: "During the day, land heats faster than sea, creating low pressure over land. Air flows from sea (high pressure) to land — this is the Sea Breeze."
+  },
+  {
+    q: "The Greenhouse Effect is mainly caused by which gases?",
+    opts: ["O₂ and N₂", "CO₂ and CH₄", "H₂ and He", "SO₂ and NO₂"],
+    ans: 1,
+    exp: "CO₂ (carbon dioxide) and CH₄ (methane) are major greenhouse gases that trap outgoing infrared radiation, warming the Earth's surface."
+  },
+  {
+    q: "Which layer of the atmosphere absorbs harmful UV radiation?",
+    opts: ["Troposphere", "Stratosphere / Ozone Layer", "Mesosphere", "Thermosphere"],
+    ans: 1,
+    exp: "The ozone layer (O₃) in the stratosphere absorbs harmful UV radiation from the sun, protecting life on Earth."
+  },
+  {
+    q: "What is smog formed from?",
+    opts: ["Snow + Fog", "Smoke + Fog", "Sulphur + Oxygen", "Steam + Mist"],
+    ans: 1,
+    exp: "Smog = Smoke + Fog. High particulate matter from burning fossil fuels combines with fog, drastically reducing visibility and causing health problems."
+  },
+  {
+    q: "Which of the following is NOT a cause of weathering of rocks?",
+    opts: ["Sun (thermal expansion)", "Wind (abrasion)", "Photosynthesis by plants", "Water (freeze-thaw)"],
+    ans: 2,
+    exp: "Photosynthesis is NOT a weathering agent. Weathering is caused by sun, water, wind, and biological agents like lichens/mosses that secrete acids."
+  },
+  {
+    q: "The zone where lithosphere, hydrosphere, and atmosphere all intersect to support life is called:",
+    opts: ["Stratosphere", "Ecosphere", "Biosphere", "Ionosphere"],
+    ans: 2,
+    exp: "The Biosphere is the zone of life on Earth — the narrow region where the three spheres overlap, sustaining all living organisms."
+  },
+  {
+    q: "Acid rain is formed when oxides of nitrogen and sulphur dissolve in:",
+    opts: ["Seawater", "Rainwater", "Groundwater", "River water"],
+    ans: 1,
+    exp: "NOx and SOx emissions from burning fossil fuels dissolve in atmospheric water vapour to form nitric acid and sulphuric acid — producing acid rain."
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+const shuffled = [...quizData].sort(() => Math.random() - 0.5);
+
+function renderQuestion() {
+  const qData = shuffled[currentQ];
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = `
+    <div class="mb-3">
+      <div class="section-label text-[#ffd54f] mb-2">Q${currentQ+1} / ${shuffled.length}</div>
+      <p style="font-size:14px;color:#dde1ff;line-height:1.6;font-weight:500;">${qData.q}</p>
+    </div>
+    <div class="space-y-2" id="quiz-opts">
+      ${qData.opts.map((opt,i) => `
+        <div class="quiz-opt" onclick="selectOpt(${i})">${String.fromCharCode(65+i)}. ${opt}</div>
+      `).join('')}
+    </div>
+    <div id="quiz-exp" style="display:none;" class="mt-3 p-3 rounded-lg text-sm" style="background:rgba(0,218,243,0.06);border:1px solid rgba(0,218,243,0.2);color:#bac9cc;line-height:1.6;"></div>
+  `;
+  answered = false;
+  document.getElementById('quiz-score').textContent = `Score: ${score}/${currentQ}`;
+}
+
+function selectOpt(idx) {
+  if (answered) return;
+  answered = true;
+  const qData = shuffled[currentQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts[idx].classList.add(idx === qData.ans ? 'correct' : 'wrong');
+  opts[qData.ans].classList.add('correct');
+  if (idx === qData.ans) score++;
+  const exp = document.getElementById('quiz-exp');
+  exp.textContent = '💡 ' + qData.exp;
+  exp.style.display = 'block';
+  exp.style.background = 'rgba(0,218,243,0.04)';
+  exp.style.border = '1px solid rgba(0,218,243,0.2)';
+  exp.style.color = '#bac9cc';
+  exp.style.padding = '12px';
+  exp.style.borderRadius = '8px';
+  exp.style.marginTop = '12px';
+  exp.style.fontSize = '12px';
+  exp.style.lineHeight = '1.6';
+  document.getElementById('quiz-score').textContent = `Score: ${score}/${currentQ+1}`;
+}
+
+function nextQuestion() {
+  currentQ = (currentQ + 1) % shuffled.length;
+  if (currentQ === 0) { score = 0; }
+  renderQuestion();
+}
+
+// ── NAV SCROLL ────────────────────────────────────
+function scrollToSection(idx) {
+  const sections = document.querySelectorAll('main > section');
+  if (sections[idx]) sections[idx].scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ── INIT ─────────────────────────────────────────
+renderQuestion();
+updateGreenhouse();
+</script>
+</body>
+</html>

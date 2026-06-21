@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CODEXSEC | Chapter 12: Sound</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary-glow: rgba(0, 218, 243, 0.4);
+    --secondary-glow: rgba(242, 233, 255, 0.2);
+    --accent-magenta: #f2e9ff;
+  }
+  body {
+    background: radial-gradient(circle at 50% 0%, #151a31 0%, #0d1228 60%);
+    overflow-x: hidden;
+    color: #dde1ff;
+    font-family: 'Manrope', sans-serif;
+  }
+  .glass-panel {
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .holographic-card {
+    background: linear-gradient(135deg, rgba(195,245,255,0.1) 0%, rgba(217,200,255,0.05) 100%);
+    border-top: 1px solid rgba(0,218,243,0.5);
+    transition: all 0.3s ease;
+  }
+  .holographic-card:hover {
+    box-shadow: 0 0 30px rgba(0,218,243,0.18);
+    border-top: 1px solid rgba(0,218,243,0.9);
+  }
+  .oscilloscope-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(0,218,243,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,218,243,0.05) 1px, transparent 1px);
+  }
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+  .scanning::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(to bottom, transparent, rgba(0,218,243,0.15), transparent);
+    animation: scanline 4s linear infinite;
+    pointer-events: none;
+  }
+  .stellar-path { stroke-dasharray: 4; animation: dash 20s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -100; } }
+  .orbital-arc {
+    position: absolute; border-radius: 50%;
+    border: 1px dashed rgba(0,218,243,0.2);
+  }
+  /* Range slider custom */
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: rgba(0,218,243,0.2); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #00daf3; cursor: pointer; box-shadow: 0 0 10px rgba(0,218,243,0.6); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #00daf3; cursor: pointer; border: none; box-shadow: 0 0 10px rgba(0,218,243,0.6); }
+
+  /* Section reveal animation */
+  .section-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .section-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Theory card */
+  .theory-card {
+    background: linear-gradient(135deg, rgba(195,245,255,0.06) 0%, rgba(217,200,255,0.03) 100%);
+    border-left: 3px solid rgba(0,218,243,0.5);
+    transition: all 0.3s;
+  }
+  .theory-card:hover { border-left-color: #00daf3; background: linear-gradient(135deg, rgba(195,245,255,0.1) 0%, rgba(217,200,255,0.06) 100%); }
+
+  /* Formula box */
+  .formula-box {
+    background: rgba(0,218,243,0.07);
+    border: 1px solid rgba(0,218,243,0.3);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Compression/Rarefaction wave */
+  @keyframes wavePulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+  /* Tab system */
+  .tab-btn { transition: all 0.2s; }
+  .tab-btn.active { background: rgba(0,218,243,0.15); color: #c3f5ff; border-color: rgba(0,218,243,0.5); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Tooltip */
+  .tooltip-trigger { position: relative; cursor: help; }
+  .tooltip-trigger:hover .tooltip-box { opacity: 1; pointer-events: auto; transform: translateY(-5px); }
+  .tooltip-box { opacity: 0; pointer-events: none; transform: translateY(0); transition: all 0.2s; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #191e35; border: 1px solid rgba(0,218,243,0.4); border-radius: 6px; padding: 6px 12px; font-size: 11px; z-index: 100; }
+
+  .glow-text { text-shadow: 0 0 20px rgba(0,218,243,0.5); }
+  .glow-box { box-shadow: 0 0 25px rgba(0,218,243,0.2); }
+
+  /* Accordion */
+  .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion-content.open { max-height: 600px; }
+  .accordion-arrow { transition: transform 0.3s; }
+  .accordion-arrow.open { transform: rotate(180deg); }
+
+  /* Ear anatomy labels */
+  .ear-label {
+    position: absolute;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #00daf3;
+    background: rgba(13,18,40,0.85);
+    border: 1px solid rgba(0,218,243,0.3);
+    border-radius: 4px;
+    padding: 2px 6px;
+    pointer-events: none;
+  }
+
+  /* Badge */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; }
+
+  /* Progress bar */
+  .xp-bar { background: linear-gradient(90deg, #00daf3, #6c00f7); border-radius: 2px; }
+
+  @keyframes ripple { 0%{transform:scale(0);opacity:1} 100%{transform:scale(4);opacity:0} }
+  .ripple-effect { position:absolute; border-radius:50%; background:rgba(0,218,243,0.3); animation: ripple 0.8s linear; pointer-events:none; }
+
+  /* Sound wave propagation */
+  @keyframes expandRing {
+    0% { transform: scale(0.3); opacity: 0.9; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .sound-ring { animation: expandRing 2s ease-out infinite; }
+  .sound-ring:nth-child(2) { animation-delay: 0.5s; }
+  .sound-ring:nth-child(3) { animation-delay: 1s; }
+  .sound-ring:nth-child(4) { animation-delay: 1.5s; }
+
+  /* Compression visualization */
+  @keyframes compress {
+    0%,100% { letter-spacing: 0.4em; opacity: 0.5; }
+    50% { letter-spacing: -0.05em; opacity: 1; }
+  }
+  .compress-text { animation: compress 2s ease-in-out infinite; }
+
+  /* SONAR pulse */
+  @keyframes sonarPulse {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+  .sonar-pulse { animation: sonarPulse 2s ease-out infinite; }
+  .sonar-pulse:nth-child(2) { animation-delay: 0.7s; }
+  .sonar-pulse:nth-child(3) { animation-delay: 1.4s; }
+</style>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline":"#849396","on-primary-container":"#00626e","surface-container":"#191e35",
+          "surface-container-low":"#151a31","error-container":"#93000a","primary-container":"#00e5ff",
+          "tertiary-fixed-dim":"#d1bcff","on-surface-variant":"#bac9cc","inverse-primary":"#006875",
+          "surface-bright":"#333850","primary-fixed":"#9cf0ff","on-error-container":"#ffdad6",
+          "surface-container-lowest":"#080d22","primary":"#c3f5ff","on-secondary-container":"#ffa089",
+          "surface-tint":"#00daf3","on-background":"#dde1ff","secondary-container":"#88270f",
+          "on-surface":"#dde1ff","surface-container-highest":"#2f334b","secondary-fixed-dim":"#ffb4a3",
+          "on-primary-fixed":"#001f24","inverse-on-surface":"#2a2f47","outline-variant":"#3b494c",
+          "primary-fixed-dim":"#00daf3","tertiary-fixed":"#e9ddff","secondary":"#ffb4a3",
+          "on-secondary":"#621000","tertiary":"#f2e9ff","on-tertiary-container":"#6c00f7",
+          "on-secondary-fixed":"#3d0700","on-primary-fixed-variant":"#004f58","surface-variant":"#2f334b",
+          "on-primary":"#00363d","on-tertiary":"#3c0090","secondary-fixed":"#ffdad2","surface":"#0d1228",
+          "inverse-surface":"#dde1ff","on-tertiary-fixed-variant":"#5700c9","surface-dim":"#0d1228",
+          "on-error":"#690005","tertiary-container":"#d9c8ff","error":"#ffb4ab",
+          "surface-container-high":"#242940","background":"#0d1228"
+        },
+        fontFamily: {
+          "display-lg":["Space Grotesk"],"data-mono":["JetBrains Mono"],"label-caps":["JetBrains Mono"],
+          "headline-lg":["Space Grotesk"],"body-md":["Manrope"]
+        },
+        fontSize: {
+          "display-lg":["48px",{lineHeight:"1.1",letterSpacing:"-0.02em",fontWeight:"700"}],
+          "data-mono":["14px",{lineHeight:"1.4",fontWeight:"400"}],
+          "label-caps":["12px",{lineHeight:"1.0",letterSpacing:"0.1em",fontWeight:"500"}],
+          "headline-lg":["32px",{lineHeight:"1.2",fontWeight:"600"}],
+          "body-md":["16px",{lineHeight:"1.6",fontWeight:"400"}],
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="font-body-md text-on-surface">
+
+<!-- ── TOP NAV ─────────────────────────────────────────────── -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-surface/40 backdrop-blur-xl border-b border-white/10">
+  <div class="flex items-center gap-4">
+    <span class="font-display-lg text-xl font-bold tracking-tighter text-on-surface">CODEXSEC</span>
+    <span class="badge bg-primary/10 border border-primary/30 text-primary">
+      <span class="material-symbols-outlined text-xs">waves</span> CH.12
+    </span>
+  </div>
+  <nav class="hidden md:flex gap-8 items-center">
+    <a class="font-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">DASHBOARD</a>
+    <a class="font-label-caps text-xs text-primary-container font-bold" href="#">SOUND</a>
+    <a class="font-label-caps text-xs text-on-surface-variant hover:text-primary transition-colors" href="#">QUIZ</a>
+    <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+      <span class="material-symbols-outlined text-sm text-primary">workspace_premium</span>
+      <span class="font-label-caps text-xs text-primary" id="xpCount">1250 XP</span>
+    </div>
+  </nav>
+  <!-- progress bar -->
+  <div class="hidden md:block w-32 h-1 bg-surface-variant rounded-full overflow-hidden">
+    <div class="xp-bar h-full" style="width:68%"></div>
+  </div>
+</header>
+
+<!-- ── MAIN ───────────────────────────────────────────────── -->
+<main class="pt-28 pb-40 px-6 md:px-10 max-w-7xl mx-auto">
+
+  <!-- ── HERO ────────────────────────────────────────────── -->
+  <section class="relative mb-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="z-10">
+      <div class="inline-flex items-center gap-2 text-tertiary mb-4">
+        <span class="material-symbols-outlined">waves</span>
+        <span class="font-label-caps text-xs">CHAPTER 12: SOUND — CLASS IX NCERT</span>
+      </div>
+      <h1 class="font-display-lg text-4xl md:text-5xl mb-6 leading-tight glow-text">
+        The Science of<br/><span class="text-primary-container">Sound & Vibration</span>
+      </h1>
+      <p class="text-on-surface-variant text-base max-w-lg mb-8 leading-relaxed">
+        From vibrating tuning forks to submarine SONAR — master every concept of Class 9 Chapter 12 through interactive simulations, real-time calculators & visual models.
+      </p>
+      <!-- chapter stats -->
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="theory-card p-4 rounded-xl">
+          <div class="font-label-caps text-xs text-on-surface-variant mb-1">TOPICS</div>
+          <div class="font-display-lg text-2xl text-primary font-bold">8</div>
+        </div>
+        <div class="theory-card p-4 rounded-xl">
+          <div class="font-label-caps text-xs text-on-surface-variant mb-1">SIMULATORS</div>
+          <div class="font-display-lg text-2xl text-primary-container font-bold">5</div>
+        </div>
+        <div class="theory-card p-4 rounded-xl">
+          <div class="font-label-caps text-xs text-on-surface-variant mb-1">FORMULAS</div>
+          <div class="font-display-lg text-2xl text-tertiary font-bold">6</div>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="scrollTo({top:800,behavior:'smooth'})" class="px-6 py-3 bg-primary text-on-primary font-bold rounded-lg shadow-[0_0_20px_rgba(0,218,243,0.3)] hover:scale-105 transition-transform text-sm">
+          START LEARNING
+        </button>
+        <button onclick="document.getElementById('calcSection').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 bg-transparent border border-primary/40 text-primary font-medium rounded-lg hover:bg-primary/10 transition-colors text-sm">
+          CALCULATORS
+        </button>
+      </div>
+    </div>
+
+    <!-- Sound wave visual -->
+    <div class="relative flex justify-center items-center h-80">
+      <div class="orbital-arc w-72 h-72"></div>
+      <div class="orbital-arc w-52 h-52"></div>
+      <!-- Sound rings -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="sound-ring absolute w-16 h-16 rounded-full border-2 border-primary/60"></div>
+        <div class="sound-ring absolute w-16 h-16 rounded-full border-2 border-primary/60"></div>
+        <div class="sound-ring absolute w-16 h-16 rounded-full border-2 border-primary/40"></div>
+        <div class="sound-ring absolute w-16 h-16 rounded-full border-2 border-primary/20"></div>
+      </div>
+      <!-- Center icon -->
+      <div class="relative w-24 h-24 rounded-full glass-panel flex items-center justify-center border-2 border-primary/30 shadow-[0_0_60px_rgba(0,218,243,0.2)] z-10">
+        <span class="material-symbols-outlined text-5xl text-primary">graphic_eq</span>
+      </div>
+      <!-- Floating badges -->
+      <div class="absolute top-6 right-12 glass-panel px-3 py-2 rounded-xl border border-tertiary-fixed-dim/30 animate-bounce" style="animation-duration:3.5s">
+        <span class="font-label-caps text-xs text-tertiary">ν = 1/T</span>
+      </div>
+      <div class="absolute bottom-10 left-8 glass-panel px-3 py-2 rounded-xl border border-primary/30 animate-pulse">
+        <span class="font-label-caps text-xs text-primary">v = νλ</span>
+      </div>
+      <div class="absolute top-1/2 right-4 glass-panel px-3 py-2 rounded-xl border border-secondary/30" style="animation-delay:1s">
+        <span class="font-label-caps text-xs text-secondary">2d = v×t</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 1: PRODUCTION & PROPAGATION -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec1">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-primary">01</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Production &amp; Propagation of Sound</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-6">
+      <!-- Theory cards -->
+      <div class="theory-card p-6 rounded-xl md:col-span-2">
+        <h3 class="font-headline-lg text-lg text-primary mb-4">Core Theory</h3>
+        <div class="space-y-4 text-sm text-on-surface-variant leading-relaxed">
+          <p><span class="text-primary font-semibold">Nature:</span> Sound is a <span class="text-primary-container">mechanical longitudinal wave</span> produced by the <strong class="text-on-surface">vibration of objects</strong>. It requires a material medium (solid, liquid, or gas) to travel — it <span class="text-secondary font-semibold">cannot travel through vacuum</span>.</p>
+          <p><span class="text-primary font-semibold">Wave Mechanism:</span> Sound travels as alternating compressions and rarefactions through the medium.</p>
+          <div class="grid grid-cols-2 gap-4 mt-4">
+            <div class="formula-box p-4 rounded-lg text-center">
+              <div class="text-primary font-bold text-xs mb-1 font-label-caps">COMPRESSION</div>
+              <div class="text-on-surface text-xs">Region of HIGH pressure &amp; HIGH particle density. Particles are <em>pushed together</em>.</div>
+            </div>
+            <div class="formula-box p-4 rounded-lg text-center" style="background:rgba(209,188,255,0.07);border-color:rgba(209,188,255,0.3)">
+              <div class="text-tertiary-fixed-dim font-bold text-xs mb-1 font-label-caps">RAREFACTION</div>
+              <div class="text-on-surface text-xs">Region of LOW pressure &amp; LOW particle density. Particles are <em>pulled apart</em>.</div>
+            </div>
+          </div>
+          <p class="mt-2"><span class="text-primary font-semibold">Key Point:</span> Sound is a <span class="text-primary-container">longitudinal wave</span> — particles vibrate <strong>parallel</strong> to the direction of wave propagation (unlike transverse waves).</p>
+        </div>
+      </div>
+
+      <!-- Medium comparison -->
+      <div class="glass-panel p-6 rounded-xl bg-surface-container-lowest/50">
+        <h3 class="font-headline-lg text-base text-primary mb-4">Speed in Different Media</h3>
+        <div class="space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-on-surface-variant">Air (0°C)</span>
+            <div class="flex items-center gap-2">
+              <div class="w-24 h-1.5 bg-surface-variant rounded overflow-hidden">
+                <div class="h-full bg-primary/60 rounded" style="width:25%"></div>
+              </div>
+              <span class="font-data-mono text-xs text-primary">332 m/s</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-on-surface-variant">Air (22°C)</span>
+            <div class="flex items-center gap-2">
+              <div class="w-24 h-1.5 bg-surface-variant rounded overflow-hidden">
+                <div class="h-full bg-primary/70 rounded" style="width:28%"></div>
+              </div>
+              <span class="font-data-mono text-xs text-primary">344 m/s</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-on-surface-variant">Water (25°C)</span>
+            <div class="flex items-center gap-2">
+              <div class="w-24 h-1.5 bg-surface-variant rounded overflow-hidden">
+                <div class="h-full bg-secondary/70 rounded" style="width:60%"></div>
+              </div>
+              <span class="font-data-mono text-xs text-secondary">1500 m/s</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-on-surface-variant">Steel</span>
+            <div class="flex items-center gap-2">
+              <div class="w-24 h-1.5 bg-surface-variant rounded overflow-hidden">
+                <div class="h-full bg-tertiary-fixed-dim/80 rounded" style="width:100%"></div>
+              </div>
+              <span class="font-data-mono text-xs text-tertiary-fixed-dim">5100 m/s</span>
+            </div>
+          </div>
+          <p class="text-xs text-on-surface-variant mt-3 pt-3 border-t border-white/10">💡 Sound travels faster in <strong class="text-on-surface">solids &gt; liquids &gt; gases</strong> due to closer particle spacing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Compression-Rarefaction visual -->
+    <div class="glass-panel rounded-2xl p-6 bg-surface-container-low/40 overflow-hidden">
+      <h3 class="font-headline-lg text-base text-primary mb-2">Interactive: Longitudinal Wave Propagation</h3>
+      <p class="text-xs text-on-surface-variant mb-4">Drag the <span class="text-primary">Frequency</span> and <span class="text-tertiary-fixed-dim">Amplitude</span> sliders to see how the wave changes.</p>
+      <div class="grid md:grid-cols-4 gap-4 mb-4">
+        <div class="md:col-span-1 space-y-4">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-primary">Frequency</span><span class="font-data-mono text-primary" id="freqDisplay">2 Hz</span></div>
+            <input type="range" min="1" max="6" value="2" step="0.5" id="waveFreq" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-tertiary-fixed-dim">Amplitude</span><span class="font-data-mono text-tertiary-fixed-dim" id="ampDisplay">50</span></div>
+            <input type="range" min="10" max="80" value="50" id="waveAmp" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-secondary">Speed</span><span class="font-data-mono text-secondary" id="speedDisplay">344 m/s</span></div>
+            <select id="speedSelect" class="w-full bg-surface-container text-xs text-on-surface border border-outline-variant rounded px-2 py-1">
+              <option value="344">Air (22°C) — 344 m/s</option>
+              <option value="332">Air (0°C) — 332 m/s</option>
+              <option value="1500">Water — 1500 m/s</option>
+              <option value="5100">Steel — 5100 m/s</option>
+            </select>
+          </div>
+          <div class="formula-box p-3 rounded-lg text-center">
+            <div class="text-xs text-on-surface-variant mb-1">Wavelength λ = v / ν</div>
+            <div class="text-primary font-bold font-data-mono text-lg" id="lambdaResult">172 m</div>
+          </div>
+        </div>
+        <div class="md:col-span-3 rounded-xl bg-black/50 border border-white/5 oscilloscope-grid overflow-hidden relative" style="height:220px;">
+          <canvas id="longWaveCanvas" class="w-full h-full"></canvas>
+          <div class="absolute bottom-2 left-3 flex gap-3">
+            <div class="px-2 py-1 bg-white/5 rounded text-[10px] font-data-mono border border-white/10">COMPRESSION <span class="text-primary">▐▌</span></div>
+            <div class="px-2 py-1 bg-white/5 rounded text-[10px] font-data-mono border border-white/10">RAREFACTION <span class="text-tertiary-fixed-dim"> ▏  ▏</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 2: CHARACTERISTICS OF SOUND WAVE -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec2">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-primary">02</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Characteristics of a Sound Wave</h2>
+    </div>
+
+    <!-- Oscilloscope + Theory grid -->
+    <div class="grid md:grid-cols-12 gap-6 mb-6">
+      <!-- Virtual Oscilloscope -->
+      <div class="md:col-span-8 glass-panel rounded-2xl overflow-hidden relative flex flex-col p-6 bg-surface-container-low/40">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h3 class="font-headline-lg text-base text-primary">Live Oscilloscope — Transverse View</h3>
+            <p class="text-on-surface-variant font-label-caps text-xs">Adjust sliders to see how Frequency &amp; Amplitude affect the wave shape</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(0,218,243,1)]"></div>
+            <span class="text-[10px] font-data-mono">LIVE</span>
+          </div>
+        </div>
+        <div class="space-y-3 mb-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-24 text-on-surface-variant">Frequency (Hz)</span>
+            <input type="range" min="50" max="800" value="220" id="oscFreq" class="flex-1">
+            <span class="font-data-mono text-xs text-primary w-20 text-right" id="oscFreqVal">220 Hz</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-24 text-on-surface-variant">Amplitude</span>
+            <input type="range" min="10" max="90" value="50" id="oscAmp" class="flex-1">
+            <span class="font-data-mono text-xs text-tertiary-fixed-dim w-20 text-right" id="oscAmpVal">50</span>
+          </div>
+        </div>
+        <div class="flex-grow rounded-xl bg-black/50 border border-white/5 relative overflow-hidden oscilloscope-grid" style="height:180px;" id="oscilloscope">
+          <canvas class="w-full h-full" id="oscCanvas"></canvas>
+          <div class="absolute bottom-2 left-3 flex gap-3">
+            <div class="px-2 py-1 bg-white/5 rounded text-[10px] font-data-mono border border-white/10">FREQ: <span id="freqReadout">220</span> Hz</div>
+            <div class="px-2 py-1 bg-white/5 rounded text-[10px] font-data-mono border border-white/10">AMP: <span id="ampReadout">50</span></div>
+            <div class="px-2 py-1 bg-white/5 rounded text-[10px] font-data-mono border border-white/10">T: <span id="periodReadout">4.5</span> ms</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Characteristics cards -->
+      <div class="md:col-span-4 grid grid-rows-4 gap-3">
+        <div class="theory-card p-4 rounded-xl">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-primary text-sm font-bold">λ</span>
+            <span class="font-label-caps text-xs text-primary">WAVELENGTH</span>
+          </div>
+          <p class="text-xs text-on-surface-variant">Distance between two consecutive <strong class="text-on-surface">compressions</strong> or two consecutive <strong class="text-on-surface">rarefactions</strong>. SI Unit: <span class="font-data-mono text-primary">metre (m)</span></p>
+        </div>
+        <div class="theory-card p-4 rounded-xl" style="border-left-color:rgba(209,188,255,0.5)">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-tertiary-fixed-dim text-sm font-bold">ν</span>
+            <span class="font-label-caps text-xs text-tertiary-fixed-dim">FREQUENCY</span>
+          </div>
+          <p class="text-xs text-on-surface-variant">Number of complete oscillations per unit time. SI Unit: <span class="font-data-mono text-tertiary-fixed-dim">Hertz (Hz)</span>. Relation: <span class="font-data-mono text-on-surface">ν = 1/T</span></p>
+        </div>
+        <div class="theory-card p-4 rounded-xl" style="border-left-color:rgba(255,180,163,0.5)">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-secondary text-sm font-bold">A</span>
+            <span class="font-label-caps text-xs text-secondary">AMPLITUDE</span>
+          </div>
+          <p class="text-xs text-on-surface-variant">Maximum displacement of a vibrating particle from its mean position. Determines <strong class="text-on-surface">LOUDNESS</strong>: Loudness ∝ A²</p>
+        </div>
+        <div class="theory-card p-4 rounded-xl" style="border-left-color:rgba(0,218,243,0.3)">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-primary text-sm font-bold">T</span>
+            <span class="font-label-caps text-xs text-primary">TIME PERIOD</span>
+          </div>
+          <p class="text-xs text-on-surface-variant">Time taken for one complete oscillation. Relation: <span class="font-data-mono text-on-surface">T = 1/ν</span>. SI Unit: <span class="font-data-mono text-primary">second (s)</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Equation box -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="formula-box p-6 rounded-xl md:col-span-1 flex flex-col items-center justify-center text-center">
+        <div class="font-label-caps text-xs text-on-surface-variant mb-3">THE WAVE EQUATION</div>
+        <div class="text-2xl font-bold text-primary font-display-lg mb-2">v = νλ</div>
+        <div class="text-xs text-on-surface-variant">Speed of Sound = Frequency × Wavelength</div>
+        <div class="mt-4 text-xs text-on-surface-variant space-y-1">
+          <div><span class="text-primary font-data-mono">v</span> = speed of sound (m/s)</div>
+          <div><span class="text-tertiary-fixed-dim font-data-mono">ν</span> = frequency (Hz)</div>
+          <div><span class="text-secondary font-data-mono">λ</span> = wavelength (m)</div>
+        </div>
+      </div>
+      <div class="glass-panel p-6 rounded-xl md:col-span-2">
+        <h3 class="font-headline-lg text-base mb-4">Loudness vs Pitch — Key Difference</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-lg p-4 bg-surface-container">
+            <div class="font-label-caps text-xs text-secondary mb-2">LOUDNESS</div>
+            <p class="text-xs text-on-surface-variant mb-3">How loud or soft a sound seems. Determined by the <strong class="text-on-surface">Amplitude</strong> of the wave. Loudness ∝ A²</p>
+            <div class="h-12 relative">
+              <canvas id="loudCanvas" class="w-full h-full"></canvas>
+            </div>
+            <p class="text-[10px] text-on-surface-variant mt-1">↑ Higher amplitude = LOUDER sound</p>
+          </div>
+          <div class="rounded-lg p-4 bg-surface-container">
+            <div class="font-label-caps text-xs text-primary mb-2">PITCH</div>
+            <p class="text-xs text-on-surface-variant mb-3">How high or low a sound seems. Determined by the <strong class="text-on-surface">Frequency</strong> of the wave. Higher ν = Higher pitch</p>
+            <div class="h-12 relative">
+              <canvas id="pitchCanvas" class="w-full h-full"></canvas>
+            </div>
+            <p class="text-[10px] text-on-surface-variant mt-1">↑ Higher frequency = HIGHER pitch</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 3: CALCULATORS -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="calcSection">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-secondary/20 border border-secondary/40 flex items-center justify-center">
+        <span class="material-symbols-outlined text-xs text-secondary" style="font-size:14px">calculate</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Interactive Formula Calculators</h2>
+    </div>
+
+    <!-- Tab nav -->
+    <div class="flex gap-2 mb-6 flex-wrap">
+      <button class="tab-btn active px-4 py-2 text-xs font-label-caps border border-outline-variant rounded-lg" data-tab="calc-wave" onclick="switchTab('calc-wave')">WAVE SPEED</button>
+      <button class="tab-btn px-4 py-2 text-xs font-label-caps border border-outline-variant rounded-lg text-on-surface-variant" data-tab="calc-echo" onclick="switchTab('calc-echo')">ECHO / SONAR</button>
+      <button class="tab-btn px-4 py-2 text-xs font-label-caps border border-outline-variant rounded-lg text-on-surface-variant" data-tab="calc-period" onclick="switchTab('calc-period')">TIME PERIOD</button>
+    </div>
+
+    <!-- Wave Speed Calculator -->
+    <div id="calc-wave" class="tab-content active">
+      <div class="glass-panel rounded-2xl p-6 bg-surface-container-lowest/50 border border-primary/10">
+        <h3 class="font-headline-lg text-base text-primary mb-2">Wave Speed Calculator — v = νλ</h3>
+        <p class="text-xs text-on-surface-variant mb-6">Enter any TWO values to calculate the third.</p>
+        <div class="grid md:grid-cols-3 gap-6 items-end">
+          <div>
+            <label class="font-label-caps text-xs text-primary block mb-2">SPEED v (m/s)</label>
+            <input type="number" id="calc_v" placeholder="e.g. 344" class="w-full bg-surface-container border border-primary/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-primary transition-colors"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-xs text-tertiary-fixed-dim block mb-2">FREQUENCY ν (Hz)</label>
+            <input type="number" id="calc_f" placeholder="e.g. 440" class="w-full bg-surface-container border border-tertiary-fixed-dim/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-tertiary-fixed-dim transition-colors"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-xs text-secondary block mb-2">WAVELENGTH λ (m)</label>
+            <input type="number" id="calc_lam" placeholder="e.g. 0.78" class="w-full bg-surface-container border border-secondary/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-secondary transition-colors"/>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button onclick="calcWave()" class="px-6 py-3 bg-primary text-on-primary font-bold rounded-lg text-sm hover:brightness-110 transition-all">CALCULATE</button>
+          <button onclick="clearCalc('wave')" class="px-6 py-3 border border-outline-variant text-on-surface-variant rounded-lg text-sm hover:border-primary transition-colors">CLEAR</button>
+        </div>
+        <div id="waveResult" class="mt-4 hidden formula-box p-4 rounded-lg">
+          <span class="font-label-caps text-xs text-on-surface-variant">RESULT:</span>
+          <span class="font-data-mono text-primary text-lg ml-3" id="waveResultText"></span>
+        </div>
+        <div id="waveError" class="mt-4 hidden text-secondary text-sm font-data-mono"></div>
+      </div>
+    </div>
+
+    <!-- Echo / SONAR Calculator -->
+    <div id="calc-echo" class="tab-content">
+      <div class="glass-panel rounded-2xl p-6 bg-surface-container-lowest/50 border border-primary/10">
+        <h3 class="font-headline-lg text-base text-primary mb-2">Echo &amp; SONAR Calculator — 2d = v × t</h3>
+        <p class="text-xs text-on-surface-variant mb-6">Used to calculate depth of sea floor, location of submarines, etc. Enter any TWO values.</p>
+        <div class="grid md:grid-cols-3 gap-6 items-end">
+          <div>
+            <label class="font-label-caps text-xs text-primary block mb-2">DISTANCE d (m)</label>
+            <input type="number" id="echo_d" placeholder="e.g. 1500" class="w-full bg-surface-container border border-primary/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-primary transition-colors"/>
+            <p class="text-[10px] text-on-surface-variant mt-1">One-way distance to obstacle</p>
+          </div>
+          <div>
+            <label class="font-label-caps text-xs text-secondary block mb-2">SPEED v (m/s)</label>
+            <input type="number" id="echo_v" placeholder="e.g. 1500" class="w-full bg-surface-container border border-secondary/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-secondary transition-colors"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-xs text-tertiary-fixed-dim block mb-2">TIME t (s)</label>
+            <input type="number" id="echo_t" placeholder="e.g. 2.0" class="w-full bg-surface-container border border-tertiary-fixed-dim/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-tertiary-fixed-dim transition-colors"/>
+            <p class="text-[10px] text-on-surface-variant mt-1">Total round-trip time</p>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button onclick="calcEcho()" class="px-6 py-3 bg-primary text-on-primary font-bold rounded-lg text-sm hover:brightness-110 transition-all">CALCULATE</button>
+          <button onclick="clearCalc('echo')" class="px-6 py-3 border border-outline-variant text-on-surface-variant rounded-lg text-sm hover:border-primary transition-colors">CLEAR</button>
+        </div>
+        <div id="echoResult" class="mt-4 hidden formula-box p-4 rounded-lg">
+          <span class="font-label-caps text-xs text-on-surface-variant">RESULT:</span>
+          <span class="font-data-mono text-primary text-lg ml-3" id="echoResultText"></span>
+        </div>
+        <div id="echoError" class="mt-4 hidden text-secondary text-sm font-data-mono"></div>
+      </div>
+    </div>
+
+    <!-- Time Period Calculator -->
+    <div id="calc-period" class="tab-content">
+      <div class="glass-panel rounded-2xl p-6 bg-surface-container-lowest/50 border border-primary/10">
+        <h3 class="font-headline-lg text-base text-primary mb-2">Frequency ↔ Time Period — ν = 1/T</h3>
+        <p class="text-xs text-on-surface-variant mb-6">Convert between Frequency and Time Period instantly.</p>
+        <div class="grid md:grid-cols-2 gap-6 items-end">
+          <div>
+            <label class="font-label-caps text-xs text-tertiary-fixed-dim block mb-2">FREQUENCY ν (Hz)</label>
+            <input type="number" id="pt_f" placeholder="e.g. 500" oninput="calcPeriod(this.value, 'f')" class="w-full bg-surface-container border border-tertiary-fixed-dim/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-tertiary-fixed-dim transition-colors"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-xs text-primary block mb-2">TIME PERIOD T (s)</label>
+            <input type="number" id="pt_t" placeholder="e.g. 0.002" oninput="calcPeriod(this.value, 't')" class="w-full bg-surface-container border border-primary/30 rounded-lg px-4 py-3 text-on-surface font-data-mono text-sm focus:outline-none focus:border-primary transition-colors"/>
+          </div>
+        </div>
+        <div id="periodResult" class="mt-6 hidden formula-box p-4 rounded-lg">
+          <span class="font-label-caps text-xs text-on-surface-variant">CONVERSION:</span>
+          <span class="font-data-mono text-primary text-base ml-3" id="periodResultText"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 4: REFLECTION, ECHO, REVERBERATION -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec4">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-primary">03</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Reflection, Echo &amp; Reverberation</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <!-- Echo theory -->
+      <div class="theory-card p-6 rounded-xl">
+        <h3 class="font-headline-lg text-base text-primary mb-4">Echo</h3>
+        <p class="text-sm text-on-surface-variant mb-3">A reflection of sound that is heard <strong class="text-on-surface">distinctly</strong> from a reflecting surface after the original sound has stopped.</p>
+        <div class="formula-box p-4 rounded-lg mb-3">
+          <div class="font-label-caps text-xs text-on-surface-variant mb-1">MINIMUM DISTANCE FOR ECHO</div>
+          <div class="text-primary font-bold font-data-mono text-lg">d = 17.2 m</div>
+          <div class="text-xs text-on-surface-variant mt-1">Assuming air speed = 344 m/s at 22°C</div>
+        </div>
+        <p class="text-sm text-on-surface-variant"><strong class="text-on-surface">Why 17.2 m?</strong> The human brain retains a sound impression for <span class="text-primary font-data-mono">0.1 seconds</span> (persistence of hearing). In 0.1s, sound travels 344 × 0.1 = 34.4 m total (to wall &amp; back) → minimum wall distance = <strong class="text-primary">34.4 ÷ 2 = 17.2 m</strong>.</p>
+      </div>
+
+      <!-- Reverberation theory -->
+      <div class="theory-card p-6 rounded-xl" style="border-left-color:rgba(209,188,255,0.5)">
+        <h3 class="font-headline-lg text-base text-tertiary-fixed-dim mb-4">Reverberation</h3>
+        <p class="text-sm text-on-surface-variant mb-3">The persistence of sound caused by <strong class="text-on-surface">repeated multiple reflections</strong> in an enclosed space, creating a blurred, booming effect.</p>
+        <div class="bg-surface-container rounded-lg p-4 mb-3">
+          <div class="font-label-caps text-xs text-tertiary-fixed-dim mb-2">HOW TO REDUCE REVERBERATION</div>
+          <ul class="text-xs text-on-surface-variant space-y-1">
+            <li>• Covering walls &amp; ceilings with <strong class="text-on-surface">compressed fiberboard</strong></li>
+            <li>• Using <strong class="text-on-surface">heavy curtains</strong> to absorb sound</li>
+            <li>• Applying <strong class="text-on-surface">rough plaster</strong> on walls</li>
+            <li>• Using <strong class="text-on-surface">acoustic tiles</strong> in auditoriums &amp; cinema halls</li>
+          </ul>
+        </div>
+        <p class="text-xs text-on-surface-variant">💡 <strong class="text-on-surface">Difference:</strong> Echo = single distinct reflection after sound ends. Reverberation = continuous overlapping reflections while sound is still ongoing.</p>
+      </div>
+    </div>
+
+    <!-- Echo Simulator -->
+    <div class="glass-panel rounded-2xl p-6 bg-surface-container-lowest/50">
+      <h3 class="font-headline-lg text-base text-primary mb-4">SONAR / Echo Depth Finder — Live Simulation</h3>
+      <div class="grid md:grid-cols-3 gap-6 items-start">
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-on-surface-variant">Depth of Object (m)</span><span class="font-data-mono text-primary" id="simDepthLabel">500 m</span></div>
+            <input type="range" min="100" max="3000" value="500" id="simDepth" class="w-full" oninput="updateSonar()">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-on-surface-variant">Medium</span></div>
+            <select id="simMedium" class="w-full bg-surface-container text-xs text-on-surface border border-outline-variant rounded px-2 py-1" onchange="updateSonar()">
+              <option value="344">Air — 344 m/s</option>
+              <option value="1500" selected>Sea Water — 1500 m/s</option>
+              <option value="1480">Fresh Water — 1480 m/s</option>
+            </select>
+          </div>
+          <div class="formula-box p-4 rounded-lg space-y-2">
+            <div class="text-xs text-on-surface-variant">2d = v × t</div>
+            <div class="text-xs">Round-trip time: <span class="font-data-mono text-primary" id="sonarTime">0.67 s</span></div>
+            <div class="text-xs">Distance: <span class="font-data-mono text-primary" id="sonarDist">500 m</span></div>
+            <div class="text-xs">Speed: <span class="font-data-mono text-secondary" id="sonarSpeed">1500 m/s</span></div>
+          </div>
+          <button onclick="fireSonar()" class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg text-sm hover:brightness-110 transition-all">
+            EMIT SONAR PULSE 🔊
+          </button>
+        </div>
+        <!-- SONAR visual -->
+        <div class="md:col-span-2 rounded-xl overflow-hidden relative" style="height:280px; background:linear-gradient(to bottom, #0a1525 0%, #061030 50%, #04081a 100%)">
+          <canvas id="sonarCanvas" class="w-full h-full"></canvas>
+          <!-- Ocean layers -->
+          <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-yellow-900/40 to-transparent pointer-events-none"></div>
+          <div class="absolute top-2 left-3 font-label-caps text-[9px] text-primary/60">SURFACE</div>
+          <div class="absolute bottom-10 left-3 font-label-caps text-[9px] text-yellow-500/60">OCEAN FLOOR</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 5: RANGE OF HEARING -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec5">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-primary">04</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Range of Hearing &amp; Sound Categories</h2>
+    </div>
+
+    <!-- Frequency spectrum visual -->
+    <div class="glass-panel rounded-2xl p-6 mb-6">
+      <h3 class="font-headline-lg text-base mb-4">Interactive Frequency Spectrum</h3>
+      <div class="relative mb-8">
+        <!-- Spectrum bar -->
+        <div class="h-14 rounded-xl overflow-hidden flex">
+          <div class="flex-none flex items-center justify-center text-[9px] font-data-mono text-on-surface-variant" style="width:20%;background:linear-gradient(90deg,rgba(209,188,255,0.3),rgba(209,188,255,0.1))">
+            INFRASONIC<br/>&lt;20 Hz
+          </div>
+          <div class="flex-none flex items-center justify-center text-[9px] font-data-mono text-on-primary font-bold" style="width:45%;background:linear-gradient(90deg,rgba(0,218,243,0.5),rgba(0,218,243,0.3))">
+            AUDIBLE RANGE<br/>20 Hz — 20,000 Hz
+          </div>
+          <div class="flex-none flex items-center justify-center text-[9px] font-data-mono text-on-secondary" style="width:35%;background:linear-gradient(90deg,rgba(255,180,163,0.2),rgba(255,180,163,0.4))">
+            ULTRASONIC<br/>&gt;20 kHz
+          </div>
+        </div>
+        <div class="flex justify-between text-[9px] font-data-mono text-on-surface-variant mt-1">
+          <span>0 Hz</span><span>20 Hz</span><span>1 kHz</span><span>10 kHz</span><span>20 kHz</span><span>100 kHz+</span>
+        </div>
+      </div>
+
+      <!-- Frequency input -->
+      <div class="flex items-center gap-4 mb-6">
+        <span class="text-sm text-on-surface-variant">Test a frequency:</span>
+        <input type="number" id="freqTest" placeholder="Enter Hz..." class="bg-surface-container border border-outline-variant rounded-lg px-3 py-2 text-sm font-data-mono text-on-surface w-36 focus:outline-none focus:border-primary"/>
+        <button onclick="testFreq()" class="px-4 py-2 bg-primary/20 border border-primary/40 text-primary rounded-lg text-sm hover:bg-primary/30 transition-colors">CHECK</button>
+        <span id="freqTestResult" class="font-data-mono text-sm"></span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="rounded-xl p-4" style="background:rgba(209,188,255,0.07);border:1px solid rgba(209,188,255,0.2)">
+          <div class="font-label-caps text-xs text-tertiary-fixed-dim mb-3">INFRASONIC (&lt;20 Hz)</div>
+          <p class="text-xs text-on-surface-variant mb-3">Frequencies below the human hearing limit. Cannot be detected by humans.</p>
+          <div class="space-y-1">
+            <div class="text-xs flex items-center gap-2"><span class="text-tertiary-fixed-dim">🦏</span> Rhinoceros — communicates at ~5 Hz</div>
+            <div class="text-xs flex items-center gap-2"><span class="text-tertiary-fixed-dim">🐘</span> Elephants — ~14–16 Hz</div>
+            <div class="text-xs flex items-center gap-2"><span class="text-tertiary-fixed-dim">🐋</span> Blue Whales — ~10–40 Hz</div>
+          </div>
+        </div>
+        <div class="rounded-xl p-4" style="background:rgba(0,218,243,0.07);border:1px solid rgba(0,218,243,0.2)">
+          <div class="font-label-caps text-xs text-primary mb-3">AUDIBLE (20 Hz – 20 kHz)</div>
+          <p class="text-xs text-on-surface-variant mb-3">The range detectable by the human ear. Varies with age — elderly people may lose higher frequencies.</p>
+          <div class="space-y-1">
+            <div class="text-xs flex items-center gap-2"><span class="text-primary">🗣️</span> Human speech — 300–3000 Hz</div>
+            <div class="text-xs flex items-center gap-2"><span class="text-primary">🎵</span> Musical instruments — 20–5000 Hz</div>
+            <div class="text-xs flex items-center gap-2"><span class="text-primary">👂</span> Most sensitive — ~3000–4000 Hz</div>
+          </div>
+        </div>
+        <div class="rounded-xl p-4" style="background:rgba(255,180,163,0.07);border:1px solid rgba(255,180,163,0.2)">
+          <div class="font-label-caps text-xs text-secondary mb-3">ULTRASONIC (&gt;20 kHz)</div>
+          <p class="text-xs text-on-surface-variant mb-3">Frequencies above human hearing. Used extensively in technology and echolocation.</p>
+          <div class="space-y-1">
+            <div class="text-xs flex items-center gap-2"><span class="text-secondary">🦇</span> Bats — echolocation up to 100 kHz</div>
+            <div class="text-xs flex items-center gap-2"><span class="text-secondary">🐬</span> Dolphins — ~200 kHz</div>
+            <div class="text-xs flex items-center gap-2"><span class="text-secondary">🐕</span> Dogs — up to ~65 kHz</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 6: APPLICATIONS OF ULTRASOUND -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-secondary/20 border border-secondary/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-secondary">05</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Applications of Ultrasound &amp; SONAR</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <!-- Applications of Ultrasound -->
+      <div class="theory-card p-6 rounded-xl">
+        <h3 class="font-headline-lg text-base text-secondary mb-4">Ultrasound Applications</h3>
+        <div class="space-y-3">
+          <div class="accordion-item">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-sm text-on-surface py-2 border-b border-white/10 hover:text-primary transition-colors">
+              <span>🏭 Industrial Cleaning</span>
+              <span class="material-symbols-outlined text-base accordion-arrow">expand_more</span>
+            </button>
+            <div class="accordion-content px-2 py-0">
+              <p class="text-xs text-on-surface-variant py-3">Ultrasonic waves are passed through a cleaning solution. The vibrations dislodge dirt, grease, and oil from intricate parts like electronic components, spiral tubes, and odd-shaped machinery without disassembly.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-sm text-on-surface py-2 border-b border-white/10 hover:text-primary transition-colors">
+              <span>🔍 Detecting Metal Flaws</span>
+              <span class="material-symbols-outlined text-base accordion-arrow">expand_more</span>
+            </button>
+            <div class="accordion-content px-2 py-0">
+              <p class="text-xs text-on-surface-variant py-3">Ultrasonic pulses are sent through metal components. Internal cracks or flaws reflect the pulse back earlier than expected, revealing defects that are invisible to the naked eye in bridges, machines, and aircraft.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-sm text-on-surface py-2 border-b border-white/10 hover:text-primary transition-colors">
+              <span>🏥 Medical Imaging (Ultrasonography)</span>
+              <span class="material-symbols-outlined text-base accordion-arrow">expand_more</span>
+            </button>
+            <div class="accordion-content px-2 py-0">
+              <p class="text-xs text-on-surface-variant py-3">Ultrasound waves are reflected differently by tissues of varying densities. This creates real-time images of internal organs. Used for monitoring fetal development, detecting tumors, kidney stones, and liver conditions.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center text-sm text-on-surface py-2 border-b border-white/10 hover:text-primary transition-colors">
+              <span>❤️ Echocardiography</span>
+              <span class="material-symbols-outlined text-base accordion-arrow">expand_more</span>
+            </button>
+            <div class="accordion-content px-2 py-0">
+              <p class="text-xs text-on-surface-variant py-3">Uses ultrasonic waves to create real-time images of the heart and its motion. Helps diagnose heart conditions, valve problems, and check pumping function.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SONAR theory -->
+      <div class="glass-panel p-6 rounded-xl bg-surface-container-lowest/50">
+        <h3 class="font-headline-lg text-base text-primary mb-4">SONAR — Sound Navigation and Ranging</h3>
+        <p class="text-sm text-on-surface-variant mb-4">A device that uses <strong class="text-on-surface">ultrasonic waves</strong> to measure distances, detect objects underwater, and map the ocean floor.</p>
+        <div class="formula-box p-4 rounded-lg mb-4">
+          <div class="font-label-caps text-xs text-on-surface-variant mb-2">SONAR FORMULA</div>
+          <div class="text-xl font-bold text-primary font-display-lg mb-1">2d = v × t</div>
+          <div class="text-xs text-on-surface-variant space-y-1">
+            <div><span class="text-primary font-data-mono">d</span> = depth / distance to obstacle (m)</div>
+            <div><span class="text-secondary font-data-mono">v</span> = speed of ultrasound in water (m/s)</div>
+            <div><span class="text-tertiary-fixed-dim font-data-mono">t</span> = total round-trip time (s)</div>
+          </div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container">
+            <span class="text-xl">🚢</span>
+            <div>
+              <div class="font-label-caps text-xs text-on-surface-variant">SHIPS</div>
+              <div class="text-xs text-on-surface">Detect icebergs, submarines, and sunken ships</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container">
+            <span class="text-xl">🗺️</span>
+            <div>
+              <div class="font-label-caps text-xs text-on-surface-variant">OCEAN MAPPING</div>
+              <div class="text-xs text-on-surface">Map underwater valleys, trenches, and sea floor topology</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container">
+            <span class="text-xl">🐟</span>
+            <div>
+              <div class="font-label-caps text-xs text-on-surface-variant">FISHING</div>
+              <div class="text-xs text-on-surface">Locate schools of fish at depth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 7: HUMAN EAR -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec7">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim/20 border border-tertiary-fixed-dim/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-tertiary-fixed-dim">06</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Structure of the Human Ear</h2>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-7 glass-panel rounded-2xl p-6 relative" style="min-height:380px">
+        <h3 class="font-headline-lg text-base mb-4 text-tertiary-fixed-dim">Anatomy Diagram</h3>
+        <div class="relative" style="height:300px">
+          <canvas id="earCanvas" class="w-full h-full"></canvas>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-2">👆 Hover over colored dots to see labels. Click each section below to learn more.</p>
+      </div>
+
+      <!-- Ear zones accordion -->
+      <div class="md:col-span-5 space-y-3">
+        <div class="rounded-xl overflow-hidden border border-primary/20">
+          <button onclick="toggleEarSection('outer')" class="w-full flex justify-between items-center p-4 bg-surface-container hover:bg-surface-container-high transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm text-primary">hearing</span>
+              </div>
+              <div class="text-left">
+                <div class="font-label-caps text-xs text-primary">OUTER EAR</div>
+                <div class="text-xs text-on-surface-variant">Pinna + Auditory Canal + Eardrum</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-arrow" id="earArrow-outer">expand_more</span>
+          </button>
+          <div class="accordion-content" id="earContent-outer">
+            <div class="p-4 bg-surface-container-low text-xs text-on-surface-variant space-y-2">
+              <p>• <strong class="text-on-surface">Pinna (Auricle):</strong> The visible, cup-shaped outer flap that collects sound waves from the surroundings.</p>
+              <p>• <strong class="text-on-surface">Auditory Canal (Ear Canal):</strong> A tube-like passage (~2.5 cm long) that channels sound waves toward the eardrum.</p>
+              <p>• <strong class="text-on-surface">Tympanic Membrane (Eardrum):</strong> A thin, taut membrane that vibrates when sound waves strike it. Converts sound energy into mechanical vibrations.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-tertiary-fixed-dim/20">
+          <button onclick="toggleEarSection('middle')" class="w-full flex justify-between items-center p-4 bg-surface-container hover:bg-surface-container-high transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm text-tertiary-fixed-dim">hub</span>
+              </div>
+              <div class="text-left">
+                <div class="font-label-caps text-xs text-tertiary-fixed-dim">MIDDLE EAR</div>
+                <div class="text-xs text-on-surface-variant">Malleus + Incus + Stapes</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-arrow" id="earArrow-middle">expand_more</span>
+          </button>
+          <div class="accordion-content" id="earContent-middle">
+            <div class="p-4 bg-surface-container-low text-xs text-on-surface-variant space-y-2">
+              <p>Contains three tiny interconnected ossicle bones that <strong class="text-on-surface">amplify</strong> vibrations from the eardrum:</p>
+              <p>• <strong class="text-on-surface">Malleus (Hammer):</strong> Directly attached to the eardrum; receives vibrations first.</p>
+              <p>• <strong class="text-on-surface">Incus (Anvil):</strong> Transfers vibrations from malleus to stapes.</p>
+              <p>• <strong class="text-on-surface">Stapes (Stirrup):</strong> The smallest bone in the human body; transmits amplified vibrations to the oval window of the cochlea.</p>
+              <p class="text-tertiary-fixed-dim">These bones amplify sound pressure variations multiple times before passing to the inner ear.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-secondary/20">
+          <button onclick="toggleEarSection('inner')" class="w-full flex justify-between items-center p-4 bg-surface-container hover:bg-surface-container-high transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm text-secondary">memory</span>
+              </div>
+              <div class="text-left">
+                <div class="font-label-caps text-xs text-secondary">INNER EAR</div>
+                <div class="text-xs text-on-surface-variant">Cochlea + Auditory Nerve</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-arrow" id="earArrow-inner">expand_more</span>
+          </button>
+          <div class="accordion-content" id="earContent-inner">
+            <div class="p-4 bg-surface-container-low text-xs text-on-surface-variant space-y-2">
+              <p>• <strong class="text-on-surface">Cochlea (Snail Shell):</strong> A fluid-filled, coiled structure. Pressure changes in the fluid cause tiny hair cells to move, converting mechanical vibrations into <strong class="text-secondary">electrical nerve signals</strong>.</p>
+              <p>• <strong class="text-on-surface">Auditory Nerve:</strong> Carries the electrical signals from the cochlea to the <strong class="text-secondary">brain</strong> for final interpretation and perception of sound.</p>
+              <p class="text-secondary">The brain processes these signals to identify the sound's pitch, loudness, and source direction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 8: QUICK REVISION -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-16 section-reveal" id="sec8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+        <span class="font-label-caps text-xs text-primary">07</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Quick Revision — All Formulas</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="formula-box p-5 rounded-xl text-center">
+        <div class="font-label-caps text-xs text-on-surface-variant mb-2">WAVE SPEED</div>
+        <div class="text-2xl font-bold text-primary font-display-lg">v = νλ</div>
+        <div class="text-xs text-on-surface-variant mt-2">Speed = Frequency × Wavelength</div>
+      </div>
+      <div class="formula-box p-5 rounded-xl text-center" style="background:rgba(209,188,255,0.07);border-color:rgba(209,188,255,0.3)">
+        <div class="font-label-caps text-xs text-on-surface-variant mb-2">TIME PERIOD</div>
+        <div class="text-2xl font-bold text-tertiary-fixed-dim font-display-lg">T = 1/ν</div>
+        <div class="text-xs text-on-surface-variant mt-2">Period = 1 / Frequency</div>
+      </div>
+      <div class="formula-box p-5 rounded-xl text-center" style="background:rgba(255,180,163,0.07);border-color:rgba(255,180,163,0.3)">
+        <div class="font-label-caps text-xs text-on-surface-variant mb-2">SONAR / ECHO</div>
+        <div class="text-2xl font-bold text-secondary font-display-lg">2d = v × t</div>
+        <div class="text-xs text-on-surface-variant mt-2">2 × Depth = Speed × Time</div>
+      </div>
+    </div>
+    <!-- key facts grid -->
+    <div class="glass-panel rounded-2xl p-6 bg-surface-container-lowest/50">
+      <h3 class="font-headline-lg text-base mb-4">Key Facts Flashcards</h3>
+      <div class="grid md:grid-cols-2 gap-3" id="flashcardGrid">
+        <!-- generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 9: MINI QUIZ -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <section class="mb-24 section-reveal" id="sec9">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-8 h-8 rounded-full bg-secondary/20 border border-secondary/40 flex items-center justify-center">
+        <span class="material-symbols-outlined text-xs text-secondary" style="font-size:14px">quiz</span>
+      </div>
+      <h2 class="font-headline-lg text-2xl">Quick Quiz — Test Yourself</h2>
+    </div>
+    <div class="glass-panel rounded-2xl p-6 bg-surface-container-lowest/50 border border-primary/10">
+      <div id="quizContainer">
+        <div id="quizQuestion" class="font-headline-lg text-base text-on-surface mb-6"></div>
+        <div id="quizOptions" class="space-y-3 mb-6"></div>
+        <div id="quizFeedback" class="hidden p-4 rounded-lg text-sm mb-4 font-data-mono"></div>
+        <div class="flex items-center justify-between">
+          <div class="font-label-caps text-xs text-on-surface-variant">Question <span id="qNum">1</span> of <span id="qTotal">8</span></div>
+          <div class="flex gap-3">
+            <button id="nextBtn" onclick="nextQuestion()" class="hidden px-5 py-2 bg-primary text-on-primary rounded-lg text-sm font-bold hover:brightness-110">NEXT →</button>
+          </div>
+        </div>
+        <div class="w-full h-1 bg-surface-variant rounded mt-4 overflow-hidden">
+          <div id="quizProgress" class="h-full xp-bar rounded transition-all" style="width:12.5%"></div>
+        </div>
+      </div>
+      <div id="quizResult" class="hidden text-center py-8">
+        <div class="text-5xl mb-4" id="quizEmoji">🎉</div>
+        <div class="font-display-lg text-3xl text-primary mb-2" id="quizScore"></div>
+        <div class="text-on-surface-variant mb-6" id="quizMessage"></div>
+        <button onclick="restartQuiz()" class="px-6 py-3 bg-primary text-on-primary font-bold rounded-lg text-sm">RETRY QUIZ</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Nav (mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-lowest/60 rounded-t-full backdrop-blur-2xl border-t border-primary/20 shadow-[0_-8px_30px_rgb(0,218,243,0.15)] md:hidden">
+  <a class="flex flex-col items-center text-on-surface-variant p-2" href="#">
+    <span class="material-symbols-outlined">hub</span>
+    <span class="font-label-caps text-[10px] mt-1">Home</span>
+  </a>
+  <a class="flex flex-col items-center bg-primary text-on-primary rounded-full px-5 py-2 shadow-[0_0_15px_rgba(0,218,243,0.5)] animate-pulse" href="#">
+    <span class="material-symbols-outlined">waves</span>
+    <span class="font-label-caps text-[10px] mt-1">Sound</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant p-2" href="#">
+    <span class="material-symbols-outlined">quiz</span>
+    <span class="font-label-caps text-[10px] mt-1">Quiz</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant p-2" href="#">
+    <span class="material-symbols-outlined">settings</span>
+    <span class="font-label-caps text-[10px] mt-1">Settings</span>
+  </a>
+</nav>
+
+<!-- ── JAVASCRIPT ─────────────────────────────────────────── -->
+<script>
+// ── Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+
+// ── Accordion
+function toggleAccordion(btn) {
+  const content = btn.nextElementSibling;
+  const arrow = btn.querySelector('.accordion-arrow');
+  content.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// ── Ear accordion
+function toggleEarSection(id) {
+  const content = document.getElementById('earContent-' + id);
+  const arrow = document.getElementById('earArrow-' + id);
+  content.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// ── Tab switcher
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.classList.add('text-on-surface-variant');
+  });
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+  document.querySelector(`[data-tab="${id}"]`).classList.remove('text-on-surface-variant');
+}
+
+// ── Oscilloscope (transverse wave)
+const osc = document.getElementById('oscCanvas');
+const oscCtx = osc.getContext('2d');
+let oscTime = 0;
+let oscFreqVal = 220, oscAmpVal = 50;
+
+document.getElementById('oscFreq').addEventListener('input', function() {
+  oscFreqVal = +this.value;
+  document.getElementById('oscFreqVal').textContent = this.value + ' Hz';
+  document.getElementById('freqReadout').textContent = this.value;
+  document.getElementById('periodReadout').textContent = (1000 / this.value).toFixed(2);
+});
+document.getElementById('oscAmp').addEventListener('input', function() {
+  oscAmpVal = +this.value;
+  document.getElementById('oscAmpVal').textContent = this.value;
+  document.getElementById('ampReadout').textContent = this.value;
+});
+
+function drawOsc() {
+  const W = osc.parentElement.clientWidth, H = osc.parentElement.clientHeight;
+  osc.width = W; osc.height = H;
+  oscCtx.clearRect(0, 0, W, H);
+  // grid already via CSS
+  // Center line
+  oscCtx.strokeStyle = 'rgba(0,218,243,0.1)';
+  oscCtx.lineWidth = 1;
+  oscCtx.beginPath(); oscCtx.moveTo(0, H/2); oscCtx.lineTo(W, H/2); oscCtx.stroke();
+  // Wave
+  const freq = oscFreqVal / 2000;
+  const amp = oscAmpVal * 0.8;
+  oscCtx.strokeStyle = '#00daf3';
+  oscCtx.lineWidth = 2.5;
+  oscCtx.shadowBlur = 12; oscCtx.shadowColor = '#00daf3';
+  oscCtx.beginPath();
+  for(let x = 0; x < W; x++) {
+    const y = H/2 + Math.sin(x * freq * 0.06 + oscTime) * amp;
+    x === 0 ? oscCtx.moveTo(x, y) : oscCtx.lineTo(x, y);
+  }
+  oscCtx.stroke();
+  // Ghost harmonic
+  oscCtx.strokeStyle = 'rgba(209,188,255,0.3)';
+  oscCtx.lineWidth = 1;
+  oscCtx.shadowBlur = 5; oscCtx.shadowColor = '#d1bcff';
+  oscCtx.beginPath();
+  for(let x = 0; x < W; x++) {
+    const y = H/2 + Math.sin(x * freq * 0.12 + oscTime * 1.2) * (amp * 0.35);
+    x === 0 ? oscCtx.moveTo(x, y) : oscCtx.lineTo(x, y);
+  }
+  oscCtx.stroke();
+  oscCtx.shadowBlur = 0;
+  oscTime += 0.06;
+  requestAnimationFrame(drawOsc);
+}
+drawOsc();
+
+// ── Longitudinal wave (compression/rarefaction)
+const lwc = document.getElementById('longWaveCanvas');
+const lwCtx = lwc.getContext('2d');
+let lwTime = 0;
+let lwFreq = 2, lwAmp = 50;
+
+document.getElementById('waveFreq').addEventListener('input', function() {
+  lwFreq = +this.value;
+  document.getElementById('freqDisplay').textContent = this.value + ' Hz';
+  updateLambda();
+});
+document.getElementById('waveAmp').addEventListener('input', function() {
+  lwAmp = +this.value;
+  document.getElementById('ampDisplay').textContent = this.value;
+});
+document.getElementById('speedSelect').addEventListener('change', function() {
+  document.getElementById('speedDisplay').textContent = this.value + ' m/s';
+  updateLambda();
+});
+function updateLambda() {
+  const v = +document.getElementById('speedSelect').value;
+  const f = lwFreq;
+  const lam = (v / f).toFixed(2);
+  document.getElementById('lambdaResult').textContent = lam + ' m';
+}
+updateLambda();
+
+function drawLongWave() {
+  const W = lwc.parentElement.clientWidth, H = lwc.parentElement.clientHeight;
+  lwc.width = W; lwc.height = H;
+  lwCtx.clearRect(0, 0, W, H);
+  const numDots = 60;
+  const dotSpacing = W / numDots;
+  const dotRadius = 5;
+  // Draw particles
+  for(let i = 0; i < numDots; i++) {
+    const baseX = i * dotSpacing + dotSpacing / 2;
+    const displacement = Math.sin(i * lwFreq * 0.25 + lwTime) * lwAmp * 0.3;
+    const x = baseX + displacement;
+    const density = Math.abs(Math.sin(i * lwFreq * 0.25 + lwTime));
+    const r = dotRadius * (0.6 + density * 0.7);
+    const g = lwCtx.createRadialGradient(x, H/2, 0, x, H/2, r * 2);
+    g.addColorStop(0, `rgba(0,218,243,${0.4 + density * 0.6})`);
+    g.addColorStop(1, 'rgba(0,218,243,0)');
+    lwCtx.beginPath();
+    lwCtx.arc(x, H/2, r, 0, Math.PI * 2);
+    lwCtx.fillStyle = g;
+    lwCtx.fill();
+  }
+  // Draw sine reference below
+  lwCtx.strokeStyle = 'rgba(209,188,255,0.5)';
+  lwCtx.lineWidth = 1.5;
+  lwCtx.beginPath();
+  for(let x = 0; x < W; x++) {
+    const y = H * 0.8 + Math.sin(x * lwFreq * 0.015 + lwTime) * lwAmp * 0.15;
+    x === 0 ? lwCtx.moveTo(x, y) : lwCtx.lineTo(x, y);
+  }
+  lwCtx.stroke();
+  lwTime += 0.05;
+  requestAnimationFrame(drawLongWave);
+}
+drawLongWave();
+
+// ── Loudness & Pitch mini canvases
+function drawCompareWaves() {
+  const lc = document.getElementById('loudCanvas');
+  const pc = document.getElementById('pitchCanvas');
+  if(!lc || !pc) return;
+  [lc, pc].forEach(c => { c.width = c.parentElement.clientWidth; c.height = c.parentElement.clientHeight; });
+  // Loudness: same freq, high amp
+  const lCtx = lc.getContext('2d');
+  lCtx.strokeStyle = '#ffb4a3'; lCtx.lineWidth = 2;
+  lCtx.beginPath();
+  for(let x=0;x<lc.width;x++){
+    const y=lc.height/2+Math.sin(x*0.05)*lc.height*0.42;
+    x===0?lCtx.moveTo(x,y):lCtx.lineTo(x,y);
+  }
+  lCtx.stroke();
+  // Pitch: high freq, low amp
+  const pCtx = pc.getContext('2d');
+  pCtx.strokeStyle = '#c3f5ff'; pCtx.lineWidth = 2;
+  pCtx.beginPath();
+  for(let x=0;x<pc.width;x++){
+    const y=pc.height/2+Math.sin(x*0.2)*pc.height*0.2;
+    x===0?pCtx.moveTo(x,y):pCtx.lineTo(x,y);
+  }
+  pCtx.stroke();
+}
+drawCompareWaves();
+
+// ── SONAR Simulator
+let sonarPulseY = -1, sonarActive = false, sonarTime2 = 0;
+const sonarC = document.getElementById('sonarCanvas');
+const sonarCtx = sonarC.getContext('2d');
+let sonarDepthPx = 0;
+
+function updateSonar() {
+  const d = +document.getElementById('simDepth').value;
+  const v = +document.getElementById('simMedium').value;
+  const t = (2 * d / v).toFixed(4);
+  document.getElementById('simDepthLabel').textContent = d + ' m';
+  document.getElementById('sonarTime').textContent = t + ' s';
+  document.getElementById('sonarDist').textContent = d + ' m';
+  document.getElementById('sonarSpeed').textContent = v + ' m/s';
+}
+updateSonar();
+
+function fireSonar() {
+  sonarActive = true; sonarPulseY = 0; sonarTime2 = 0;
+}
+
+function drawSonar() {
+  const W = sonarC.parentElement.clientWidth, H = sonarC.parentElement.clientHeight;
+  sonarC.width = W; sonarC.height = H;
+  sonarCtx.clearRect(0, 0, W, H);
+
+  const d = +document.getElementById('simDepth').value;
+  const maxD = 3000;
+  sonarDepthPx = (d / maxD) * (H - 40);
+
+  // Ocean floor
+  sonarCtx.fillStyle = 'rgba(120,80,30,0.4)';
+  sonarCtx.fillRect(0, H - 30, W, 30);
+  // Floor line
+  sonarCtx.strokeStyle = 'rgba(180,120,40,0.6)'; sonarCtx.lineWidth = 2;
+  sonarCtx.beginPath(); sonarCtx.moveTo(0, H - 30); sonarCtx.lineTo(W, H - 30); sonarCtx.stroke();
+  // Depth indicator
+  const floorY = 20 + sonarDepthPx;
+  sonarCtx.strokeStyle = 'rgba(255,180,40,0.5)'; sonarCtx.lineWidth = 1; sonarCtx.setLineDash([4,4]);
+  sonarCtx.beginPath(); sonarCtx.moveTo(W*0.5, 20); sonarCtx.lineTo(W*0.5, floorY); sonarCtx.stroke();
+  sonarCtx.setLineDash([]);
+  // Ship at top
+  sonarCtx.fillStyle = '#c3f5ff';
+  sonarCtx.font = '24px sans-serif';
+  sonarCtx.fillText('🚢', W/2 - 15, 22);
+  // Ocean object
+  sonarCtx.fillStyle = 'rgba(255,180,40,0.7)';
+  sonarCtx.beginPath(); sonarCtx.arc(W/2, floorY, 8, 0, Math.PI*2); sonarCtx.fill();
+  sonarCtx.fillStyle = '#f0c040'; sonarCtx.font = '10px JetBrains Mono';
+  sonarCtx.fillText('TARGET', W/2 + 12, floorY + 4);
+
+  // Pulse animation
+  if(sonarActive) {
+    sonarTime2 += 0.025;
+    const py = 20 + sonarTime2 * (floorY - 20) * 0.8;
+    if(py < floorY) {
+      // Going down
+      sonarCtx.strokeStyle = `rgba(0,218,243,${1 - sonarTime2 * 0.4})`;
+      sonarCtx.lineWidth = 3;
+      sonarCtx.shadowBlur = 15; sonarCtx.shadowColor = '#00daf3';
+      sonarCtx.beginPath(); sonarCtx.moveTo(W/2 - 20, py); sonarCtx.lineTo(W/2 + 20, py); sonarCtx.stroke();
+      sonarCtx.shadowBlur = 0;
+    } else if(sonarTime2 < 2.2) {
+      // Reflection - going up
+      const rpy = floorY - (sonarTime2 - 1.25) * (floorY - 20) * 0.8;
+      sonarCtx.strokeStyle = `rgba(255,180,163,0.8)`;
+      sonarCtx.lineWidth = 2;
+      sonarCtx.shadowBlur = 10; sonarCtx.shadowColor = '#ffb4a3';
+      sonarCtx.beginPath(); sonarCtx.moveTo(W/2 - 15, rpy); sonarCtx.lineTo(W/2 + 15, rpy); sonarCtx.stroke();
+      sonarCtx.shadowBlur = 0;
+    } else {
+      sonarActive = false;
+    }
+  }
+  requestAnimationFrame(drawSonar);
+}
+drawSonar();
+
+// ── Ear anatomy canvas
+const earC = document.getElementById('earCanvas');
+const earCtx = earC.getContext('2d');
+function drawEar() {
+  const W = earC.parentElement.clientWidth, H = 300;
+  earC.width = W; earC.height = H;
+  earCtx.clearRect(0, 0, W, H);
+  const cx = W * 0.45, cy = H * 0.5;
+
+  // Background glow
+  const bg = earCtx.createRadialGradient(cx, cy, 0, cx, cy, H * 0.7);
+  bg.addColorStop(0, 'rgba(0,218,243,0.03)');
+  bg.addColorStop(1, 'transparent');
+  earCtx.fillStyle = bg; earCtx.fillRect(0, 0, W, H);
+
+  // ── OUTER EAR: Pinna (simplified curved shape)
+  earCtx.strokeStyle = 'rgba(0,218,243,0.6)'; earCtx.lineWidth = 2.5;
+  earCtx.beginPath();
+  earCtx.ellipse(cx - 90, cy, 35, 70, 0, 0, Math.PI * 2);
+  earCtx.stroke();
+  // Auditory canal
+  earCtx.strokeStyle = 'rgba(0,218,243,0.5)'; earCtx.lineWidth = 12;
+  earCtx.beginPath(); earCtx.moveTo(cx - 60, cy); earCtx.lineTo(cx - 10, cy); earCtx.stroke();
+  earCtx.font = '10px JetBrains Mono'; earCtx.fillStyle = '#00daf3';
+  earCtx.fillText('PINNA', cx - 130, cy - 78);
+  earCtx.fillText('CANAL', cx - 70, cy + 24);
+
+  // ── EARDRUM
+  earCtx.strokeStyle = 'rgba(195,245,255,0.9)'; earCtx.lineWidth = 3;
+  earCtx.beginPath(); earCtx.moveTo(cx - 10, cy - 40); earCtx.lineTo(cx - 10, cy + 40); earCtx.stroke();
+  earCtx.fillStyle = '#c3f5ff'; earCtx.font = '9px JetBrains Mono';
+  earCtx.fillText('EARDRUM', cx - 8, cy - 45);
+
+  // ── OSSICLES (middle ear): 3 small bones
+  const ossColors = ['#d1bcff', '#c3f5ff', '#ffb4a3'];
+  const ossX = [cx + 15, cx + 40, cx + 65];
+  const ossLabel = ['MALLEUS', 'INCUS', 'STAPES'];
+  ossX.forEach((ox, i) => {
+    earCtx.strokeStyle = ossColors[i]; earCtx.lineWidth = 3;
+    earCtx.shadowBlur = 8; earCtx.shadowColor = ossColors[i];
+    earCtx.beginPath();
+    earCtx.moveTo(ox - 10, cy - 20);
+    earCtx.bezierCurveTo(ox - 5, cy - 5, ox + 5, cy + 5, ox + 10, cy + 20);
+    earCtx.stroke();
+    earCtx.shadowBlur = 0;
+    // Connecting line to next
+    if(i < 2) {
+      earCtx.strokeStyle = 'rgba(255,255,255,0.2)'; earCtx.lineWidth = 1;
+      earCtx.beginPath(); earCtx.moveTo(ox + 10, cy); earCtx.lineTo(ossX[i+1] - 10, cy); earCtx.stroke();
+    }
+    // Dot
+    earCtx.fillStyle = ossColors[i];
+    earCtx.beginPath(); earCtx.arc(ox, cy, 5, 0, Math.PI * 2); earCtx.fill();
+  });
+  earCtx.shadowBlur = 0;
+
+  // Middle ear box
+  earCtx.strokeStyle = 'rgba(209,188,255,0.25)'; earCtx.lineWidth = 1; earCtx.setLineDash([4,4]);
+  earCtx.strokeRect(cx - 5, cy - 55, 90, 110);
+  earCtx.setLineDash([]);
+  earCtx.fillStyle = 'rgba(209,188,255,0.8)'; earCtx.font = '9px JetBrains Mono';
+  earCtx.fillText('MIDDLE EAR', cx + 5, cy - 60);
+
+  // ── COCHLEA (inner ear)
+  earCtx.strokeStyle = 'rgba(255,180,163,0.8)'; earCtx.lineWidth = 2.5;
+  for(let i = 0; i < 3; i++) {
+    earCtx.beginPath();
+    earCtx.arc(cx + 105, cy, 35 - i * 10, 0.3, Math.PI * 1.85);
+    earCtx.stroke();
+  }
+  earCtx.fillStyle = '#ffb4a3'; earCtx.font = '9px JetBrains Mono';
+  earCtx.fillText('COCHLEA', cx + 78, cy - 42);
+
+  // ── Auditory nerve
+  earCtx.strokeStyle = 'rgba(255,200,100,0.7)'; earCtx.lineWidth = 2; earCtx.setLineDash([3,3]);
+  earCtx.beginPath();
+  earCtx.moveTo(cx + 135, cy); earCtx.bezierCurveTo(cx + 155, cy - 20, cx + 175, cy - 30, cx + 190, cy - 10);
+  earCtx.stroke(); earCtx.setLineDash([]);
+  earCtx.fillStyle = 'rgba(255,200,100,0.9)'; earCtx.font = '8px JetBrains Mono';
+  earCtx.fillText('AUDITORY NERVE → BRAIN', cx + 80, cy + 60);
+}
+drawEar();
+
+// ── Wave calc
+function calcWave() {
+  const v = parseFloat(document.getElementById('calc_v').value);
+  const f = parseFloat(document.getElementById('calc_f').value);
+  const lam = parseFloat(document.getElementById('calc_lam').value);
+  const res = document.getElementById('waveResult');
+  const err = document.getElementById('waveError');
+  res.classList.add('hidden'); err.classList.add('hidden');
+  let result = '';
+  if(!isNaN(f) && !isNaN(lam)) { result = `Speed v = ${f} × ${lam} = ${(f*lam).toFixed(3)} m/s`; }
+  else if(!isNaN(v) && !isNaN(lam)) { result = `Frequency ν = ${v} / ${lam} = ${(v/lam).toFixed(3)} Hz`; }
+  else if(!isNaN(v) && !isNaN(f)) { result = `Wavelength λ = ${v} / ${f} = ${(v/f).toFixed(4)} m`; }
+  else { err.textContent = '⚠ Please enter exactly two values.'; err.classList.remove('hidden'); return; }
+  document.getElementById('waveResultText').textContent = result;
+  res.classList.remove('hidden');
+}
+
+function calcEcho() {
+  const d = parseFloat(document.getElementById('echo_d').value);
+  const v = parseFloat(document.getElementById('echo_v').value);
+  const t = parseFloat(document.getElementById('echo_t').value);
+  const res = document.getElementById('echoResult');
+  const err = document.getElementById('echoError');
+  res.classList.add('hidden'); err.classList.add('hidden');
+  let result = '';
+  if(!isNaN(v) && !isNaN(t)) { result = `Depth d = (${v} × ${t}) / 2 = ${(v*t/2).toFixed(2)} m`; }
+  else if(!isNaN(d) && !isNaN(t)) { result = `Speed v = (2 × ${d}) / ${t} = ${(2*d/t).toFixed(2)} m/s`; }
+  else if(!isNaN(d) && !isNaN(v)) { result = `Time t = (2 × ${d}) / ${v} = ${(2*d/v).toFixed(4)} s`; }
+  else { err.textContent = '⚠ Please enter exactly two values.'; err.classList.remove('hidden'); return; }
+  document.getElementById('echoResultText').textContent = result;
+  res.classList.remove('hidden');
+}
+
+function calcPeriod(val, type) {
+  const n = parseFloat(val);
+  const res = document.getElementById('periodResult');
+  const txt = document.getElementById('periodResultText');
+  if(isNaN(n) || n <= 0) { res.classList.add('hidden'); return; }
+  if(type === 'f') {
+    const T = (1 / n).toExponential(4);
+    txt.textContent = `T = 1/${n} = ${T} s`;
+    document.getElementById('pt_t').value = (1/n).toFixed(6);
+  } else {
+    const f = (1 / n).toFixed(3);
+    txt.textContent = `ν = 1/${n} = ${f} Hz`;
+    document.getElementById('pt_f').value = f;
+  }
+  res.classList.remove('hidden');
+}
+
+function clearCalc(type) {
+  if(type === 'wave') { ['calc_v','calc_f','calc_lam'].forEach(id => document.getElementById(id).value = ''); document.getElementById('waveResult').classList.add('hidden'); document.getElementById('waveError').classList.add('hidden'); }
+  if(type === 'echo') { ['echo_d','echo_v','echo_t'].forEach(id => document.getElementById(id).value = ''); document.getElementById('echoResult').classList.add('hidden'); document.getElementById('echoError').classList.add('hidden'); }
+}
+
+// ── Frequency tester
+function testFreq() {
+  const f = parseFloat(document.getElementById('freqTest').value);
+  const res = document.getElementById('freqTestResult');
+  if(isNaN(f)) { res.textContent = '⚠ Enter a number'; res.className = 'font-data-mono text-sm text-secondary'; return; }
+  if(f < 20) { res.textContent = `${f} Hz → INFRASONIC 🐘 (below human hearing)`; res.className = 'font-data-mono text-sm text-tertiary-fixed-dim'; }
+  else if(f <= 20000) { res.textContent = `${f} Hz → AUDIBLE ✅ (humans can hear this)`; res.className = 'font-data-mono text-sm text-primary'; }
+  else { res.textContent = `${f} Hz → ULTRASONIC 🦇 (above human hearing)`; res.className = 'font-data-mono text-sm text-secondary'; }
+}
+
+// ── Flashcards
+const facts = [
+  ['Sound is a', 'Mechanical longitudinal wave', 'primary'],
+  ['Sound needs', 'A material medium (cannot travel through vacuum)', 'secondary'],
+  ['Audible range', '20 Hz to 20,000 Hz', 'primary'],
+  ['Infrasonic', 'Below 20 Hz — Rhinos, Elephants, Whales', 'tertiary-fixed-dim'],
+  ['Ultrasonic', 'Above 20,000 Hz — Bats, Dolphins', 'secondary'],
+  ['Min. echo distance', '17.2 m (at 22°C in air)', 'primary'],
+  ['Persistence of hearing', '0.1 seconds (human brain)', 'tertiary-fixed-dim'],
+  ['Loudness depends on', 'Amplitude — Loudness ∝ A²', 'secondary'],
+  ['Pitch depends on', 'Frequency — High ν = High Pitch', 'primary'],
+  ['SONAR stands for', 'Sound Navigation and Ranging', 'tertiary-fixed-dim'],
+  ['Cochlea function', 'Converts mechanical vibrations to electrical nerve signals', 'secondary'],
+  ['Speed in air at 22°C', '344 m/s', 'primary'],
+];
+const grid = document.getElementById('flashcardGrid');
+facts.forEach(([q, a, color]) => {
+  const d = document.createElement('div');
+  d.className = `theory-card p-4 rounded-xl cursor-pointer select-none`;
+  d.style.borderLeftColor = `rgba(0,218,243,0.4)`;
+  d.innerHTML = `<div class="font-label-caps text-xs text-on-surface-variant mb-1">${q}</div><div class="font-data-mono text-sm text-${color} flashcard-answer hidden">${a}</div><div class="text-xs text-on-surface-variant flashcard-hint">(click to reveal)</div>`;
+  d.addEventListener('click', () => {
+    const ans = d.querySelector('.flashcard-answer');
+    const hint = d.querySelector('.flashcard-hint');
+    ans.classList.toggle('hidden');
+    hint.textContent = ans.classList.contains('hidden') ? '(click to reveal)' : '(click to hide)';
+  });
+  grid.appendChild(d);
+});
+
+// ── Quiz
+const questions = [
+  { q: 'What type of wave is sound?', opts: ['Transverse wave', 'Electromagnetic wave', 'Mechanical longitudinal wave', 'Surface wave'], ans: 2 },
+  { q: 'What is the audible range for humans?', opts: ['10 Hz – 10 kHz', '20 Hz – 20 kHz', '0 Hz – 100 kHz', '5 Hz – 50 kHz'], ans: 1 },
+  { q: 'What is the minimum distance from a wall to hear a distinct echo (at 22°C)?', opts: ['8.6 m', '17.2 m', '34.4 m', '25 m'], ans: 1 },
+  { q: 'What does SONAR stand for?', opts: ['Sound Oscillation Navigation And Range', 'Sound Navigation And Ranging', 'Sonar Optical Navigation And Ranging', 'Sound Normal Amplitude Ranging'], ans: 1 },
+  { q: 'Which property of a sound wave determines its LOUDNESS?', opts: ['Frequency', 'Wavelength', 'Amplitude', 'Speed'], ans: 2 },
+  { q: 'What is the speed of sound in air at 22°C?', opts: ['220 m/s', '440 m/s', '344 m/s', '1500 m/s'], ans: 2 },
+  { q: 'Which ossicle bone is directly attached to the eardrum?', opts: ['Incus (Anvil)', 'Stapes (Stirrup)', 'Malleus (Hammer)', 'Cochlea'], ans: 2 },
+  { q: 'In the SONAR formula 2d = v × t, what does "t" represent?', opts: ['One-way travel time', 'Time for sound to leave source', 'Total round-trip time', 'Time period of the wave'], ans: 2 },
+];
+let qIndex = 0, score = 0, answered = false;
+document.getElementById('qTotal').textContent = questions.length;
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[qIndex];
+  document.getElementById('qNum').textContent = qIndex + 1;
+  document.getElementById('quizProgress').style.width = ((qIndex + 1) / questions.length * 100) + '%';
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-outline-variant text-sm hover:border-primary hover:bg-primary/5 transition-all font-body-md';
+    btn.textContent = o;
+    btn.onclick = () => selectAnswer(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(i, btn) {
+  if(answered) return;
+  answered = true;
+  const q = questions[qIndex];
+  const fb = document.getElementById('quizFeedback');
+  document.querySelectorAll('#quizOptions button').forEach((b, idx) => {
+    if(idx === q.ans) { b.classList.add('border-primary', 'bg-primary/10', 'text-primary'); }
+    else { b.classList.add('opacity-40'); }
+  });
+  if(i === q.ans) {
+    score++;
+    fb.textContent = '✅ Correct! Well done.';
+    fb.className = 'p-4 rounded-lg text-sm mb-4 font-data-mono bg-primary/10 text-primary border border-primary/30';
+  } else {
+    fb.textContent = `❌ Incorrect. The answer is: "${q.opts[q.ans]}"`;
+    fb.className = 'p-4 rounded-lg text-sm mb-4 font-data-mono bg-secondary/10 text-secondary border border-secondary/30';
+  }
+  fb.classList.remove('hidden');
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  qIndex++;
+  if(qIndex >= questions.length) {
+    document.getElementById('quizContainer').classList.add('hidden');
+    const res = document.getElementById('quizResult');
+    res.classList.remove('hidden');
+    document.getElementById('quizScore').textContent = `${score} / ${questions.length}`;
+    const pct = score / questions.length;
+    document.getElementById('quizEmoji').textContent = pct >= 0.8 ? '🏆' : pct >= 0.5 ? '🎓' : '📚';
+    document.getElementById('quizMessage').textContent = pct >= 0.8 ? 'Outstanding! You mastered Chapter 12.' : pct >= 0.5 ? 'Good effort! Review the topics you missed.' : 'Keep studying — you\'ll ace it next time!';
+    // XP
+    const gained = score * 50;
+    document.getElementById('xpCount').textContent = (1250 + gained) + ' XP';
+  } else {
+    loadQuestion();
+  }
+}
+
+function restartQuiz() {
+  qIndex = 0; score = 0; answered = false;
+  document.getElementById('quizContainer').classList.remove('hidden');
+  document.getElementById('quizResult').classList.add('hidden');
+  loadQuestion();
+}
+
+loadQuestion();
+
+// ── Ripple effect on buttons
+document.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.className = 'ripple-effect';
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    this.style.position = 'relative'; this.style.overflow = 'hidden';
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 800);
+  });
+});
+</script>
+</body>
+</html>
